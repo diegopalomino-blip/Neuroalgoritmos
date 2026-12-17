@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Neurobot Academy - Programación por Bloques</title>
+  <link rel="stylesheet" href="style.css" />
+
+  <!-- Google Blockly desde CDN -->
+  <script src="https://unpkg.com/blockly/blockly.min.js"></script>
+  <script src="https://unpkg.com/blockly/javascript_compressed.js"></script>
+  <script src="https://unpkg.com/blockly/msg/es.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand" id="goHomeBtn" role="button" tabindex="0">
+      <span class="logo">🤖</span>
+      <h1>Neurobot Academy</h1>
+    </div>
+    <nav class="top-nav">
+      <button class="nav-btn active" data-view="welcome">Inicio</button>
+      <button class="nav-btn" data-view="levels">Temario (3 Niveles)</button>
+      <button class="nav-btn" id="openLabBtn" data-view="classroom" style="display:none;">Aula Actual</button>
+    </nav>
+    <div class="progress-pill" id="globalProgress">0 / 30 Sesiones</div>
+  </header>
+
+  <!-- VISTA 1: BIENVENIDA -->
+  <main id="view-welcome" class="view active">
+    <section class="hero">
+      <div class="hero-content">
+        <span class="badge">Manual Teórico y Práctico • Primaria</span>
+        <h2>Aprende Algoritmos y Programación por Bloques</h2>
+        <p>
+          Bienvenido a <strong>Neurobot Academy</strong>: <strong>30 sesiones</strong> estructuradas en
+          dos fases claras: <strong>Teoría con ejemplos cotidianos</strong> y
+          <strong>Práctica interactiva con bloques</strong>.
+        </p>
+        <div class="hero-actions">
+          <button id="startCourseBtn" class="btn btn-primary">🚀 Explorar los 3 Niveles</button>
+          <button id="resumeBtn" class="btn btn-secondary">▶ Ir a la Sesión 1</button>
+        </div>
+      </div>
+
+      <!-- Tarjetas interactivas de los 3 niveles -->
+      <div class="hero-cards">
+        <button class="mini-card" data-open-level="1" type="button">
+          <span>🧱</span>
+          <strong>Nivel 1 (Sesiones 1–10)</strong>
+          <small>Fundamentos y Pensamiento Lógico →</small>
+        </button>
+        <button class="mini-card" data-open-level="2" type="button">
+          <span>🧠</span>
+          <strong>Nivel 2 (Sesiones 11–20)</strong>
+          <small>Lógica de Decisiones y Datos →</small>
+        </button>
+        <button class="mini-card" data-open-level="3" type="button">
+          <span>⚙️</span>
+          <strong>Nivel 3 (Sesiones 21–30)</strong>
+          <small>Estructuras, Modularidad y Algoritmos Clásicos →</small>
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <!-- VISTA 2: SELECTOR DE 3 NIVELES Y 30 SESIONES -->
+  <main id="view-levels" class="view">
+    <div class="container">
+      <div class="section-header">
+        <h2>Temario Completo del Curso (30 Sesiones)</h2>
+        <p>Selecciona un nivel para explorar sus sesiones y objetivos.</p>
+      </div>
+      <div id="levelTabs" class="level-tabs"></div>
+      <div id="levelBanner" class="level-banner"></div>
+      <div id="sessionsGrid" class="sessions-grid"></div>
+    </div>
+  </main>
+
+  <!-- VISTA 3: AULA INTERACTIVA (SOLO TEORÍA Y PRÁCTICA) -->
+  <main id="view-classroom" class="view">
+    <div class="classroom-header">
+      <button id="backToLevelsBtn" class="btn-back">← Volver al Temario</button>
+      <div class="classroom-title">
+        <span id="classLevelTag" class="tag">Nivel 1</span>
+        <h2 id="classSessionTitle">1. ¿Qué es un Algoritmo?</h2>
+      </div>
+      <div class="classroom-actions">
+        <span id="sessionStatusBadge" class="status-badge">🔒 Pendiente de programar</span>
+        <button id="nextSessionBtn" class="btn btn-next" style="display:none;">Ir a la siguiente sesión ➡</button>
+      </div>
+    </div>
+
+    <div class="class-tabs">
+      <button class="tab-btn active" data-tab="theory">📖 1. Teoría</button>
+      <button class="tab-btn" data-tab="practice">🧩 2. Práctica con Bloques</button>
+    </div>
+
+    <div class="class-body">
+      <!-- FASE 1: TEORÍA -->
+      <section id="tab-theory" class="tab-panel active">
+        <div class="theory-card">
+          <h3>1. Teoría</h3>
+          <div id="theoryText" class="theory-content"></div>
+
+          <div class="example-box">
+            <strong>💡 2. Ejemplo:</strong>
+            <div id="theoryExample" class="theory-content"></div>
+          </div>
+
+          <div class="practice-preview">
+            <strong>🎯 3. Resumen de la Práctica con Bloques:</strong>
+            <p><strong>Reto guiado:</strong> <span id="theoryPracticePreview"></span></p>
+            <p><strong>Desafío extra:</strong> <span id="theoryExtraPreview"></span></p>
+          </div>
+
+          <button class="btn btn-primary" data-goto-tab="practice">Ir a la Práctica con Bloques →</button>
+        </div>
+      </section>
+
+      <!-- FASE 2: PRÁCTICA BLOCKLY -->
+      <section id="tab-practice" class="tab-panel">
+        <div class="lab-layout">
+          <div class="stage-panel">
+            <div class="stage-hint">
+              <div><strong>🎯 Reto guiado:</strong> <span id="labHint"></span></div>
+              <div class="extra-challenge"><strong>⭐ Desafío extra:</strong> <span id="labExtra"></span></div>
+            </div>
+            <canvas id="gameCanvas" width="380" height="380"></canvas>
+            <div class="controls">
+              <button id="runBtn" class="btn btn-run">▶ Ejecutar</button>
+              <button id="resetBtn" class="btn btn-secondary">↺ Reiniciar</button>
+            </div>
+            <div id="statusMessage" class="status-msg"></div>
+            <button id="nextSessionLabBtn" class="btn btn-next" style="display:none; width:100%;">
+              Ir a la siguiente sesión ➡
+            </button>
+          </div>
+          <div class="editor-panel">
+            <div id="blocklyDiv"></div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script src="curriculum.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
