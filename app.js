@@ -1,23 +1,32 @@
 /**
  * app.js - Neurobot Academy
- * Solo 2 fases por sesión: 1. Teoría y 2. Práctica con Bloques (Blockly)
- * - Tarjetas de bienvenida interactivas hacia los 3 niveles
+ * Flujo progresivo de 3 pestañas: 1. Teoría -> 2. Ejemplos -> 3. Programación (Blockly)
+ * - Guardado automático en localStorage (sesiones completadas e intentos)
+ * - Pistas progresivas por sesión
  * - Validación de bloques sueltos antes de ejecutar / avanzar
- * - Botón "Ir a la siguiente sesión" habilitado únicamente al llegar a la meta
  */
 
 let activeLevelFilter = 1;
 let currentSession = null;
 let completedSessions = new Set();
+let sessionAttempts = {};
+let currentHintIndex = 0;
+
+// Estado de navegación progresiva en la sesión actual
+let unlockedExamples = false;
+let unlockedPractice = false;
 
 try {
-  const saved = localStorage.getItem("neurobot_academy_done");
-  if (saved) completedSessions = new Set(JSON.parse(saved));
+  const savedDone = localStorage.getItem("neurobot_academy_done");
+  if (savedDone) completedSessions = new Set(JSON.parse(savedDone));
+  const savedAttempts = localStorage.getItem("neurobot_academy_attempts");
+  if (savedAttempts) sessionAttempts = JSON.parse(savedAttempts);
 } catch (e) {}
 
 function saveProgress() {
   try {
     localStorage.setItem("neurobot_academy_done", JSON.stringify([...completedSessions]));
+    localStorage.setItem("neurobot_academy_attempts", JSON.stringify(sessionAttempts));
   } catch (e) {}
   document.getElementById("globalProgress").textContent = `${completedSessions.size} / 30 Sesiones`;
 }
@@ -60,7 +69,7 @@ function goToNextSession() {
   else showView("levels");
 }
 document.getElementById("nextSessionBtn").addEventListener("click", goToNextSession);
-document.getElementById("nextSessionLabBtn").addEventListener("click", goToNextSession);
+document.getElementById("finishSessionBtn").addEventListener("click", goToNextSession);
 
 // -----------------------------------------------------------------------------
 // LISTADO DE NIVELES Y 30 SESIONES
@@ -74,7 +83,7 @@ function renderLevelsView() {
   COURSE_LEVELS.forEach(lvl => {
     const btn = document.createElement("button");
     btn.className = `level-tab ${lvl.id === activeLevelFilter ? "active" : ""}`;
-    btn.textContent = `${lvl.name} (${lvl.range})`;
+    btn.textContent = `Nivel ${lvl.id} (${lvl.range})`;
     btn.onclick = () => {
       activeLevelFilter = lvl.id;
       renderLevelsView();
@@ -83,20 +92,28 @@ function renderLevelsView() {
   });
 
   const currentLvl = COURSE_LEVELS.find(l => l.id === activeLevelFilter);
-  bannerEl.innerHTML = `<h3>${currentLvl.name} • ${currentLvl.range}</h3><p>${currentLvl.objective}</p>`;
+  bannerEl.innerHTML = `
+    <h3>${currentLvl.name} • ${currentLvl.range}</h3>
+    <p>${currentLvl.objective}</p>
+    <a href="${currentLvl.platformUrl}" target="_blank" rel="noopener noreferrer">
+      🌐 Plataforma: ${currentLvl.platform} ↗
+    </a>
+  `;
 
   gridEl.innerHTML = "";
   SESSIONS.filter(s => s.level === activeLevelFilter).forEach(s => {
     const isDone = completedSessions.has(s.id);
+    const tries = sessionAttempts[s.id] || 0;
     const card = document.createElement("div");
     card.className = `session-card ${isDone ? "done" : ""}`;
     card.innerHTML = `
       <div>
         <div class="session-meta">
           <span class="session-num">Sesión ${s.id}</span>
+          <span class="session-num">${tries > 0 ? `Intentos: ${tries}` : ""}</span>
         </div>
         <h4>${s.title}</h4>
-        <p>${s.theory.replace(/\n/g, " ").slice(0, 95)}...</p>
+        <p>${s.topic}</p>
       </div>
       <div class="session-status">${isDone ? "✅ Completada" : "▶ Abrir sesión"}</div>
     `;
@@ -106,7 +123,7 @@ function renderLevelsView() {
 }
 
 // -----------------------------------------------------------------------------
-// MAPAS PROGRESIVOS PARA LA PRÁCTICA
+// MAPAS PROGRESIVOS PARA EL SIMULADOR
 // -----------------------------------------------------------------------------
 const STAGE_TEMPLATES = [
   { start: { x: 1, y: 2, dir: 1 }, goal: { x: 3, y: 2 }, map: [[1,1,1,1,1],[1,1,1,1,1],[1,0,0,0,1],[1,1,1,1,1],[1,1,1,1,1]] },
@@ -119,7 +136,7 @@ const STAGE_TEMPLATES = [
 let activeStage = STAGE_TEMPLATES[0];
 
 // -----------------------------------------------------------------------------
-// AULA VIRTUAL (SOLO TEORÍA Y PRÁCTICA)
+// AULA VIRTUAL (3 PESTAÑAS CON NAVEGACIÓN PROGRESIVA)
 // -----------------------------------------------------------------------------
 function openSession(sessionId) {
   currentSession = SESSIONS.find(s => s.id === sessionId);
@@ -127,20 +144,69 @@ function openSession(sessionId) {
 
   activeLevelFilter = currentSession.level;
   activeStage = STAGE_TEMPLATES[(currentSession.id - 1) % STAGE_TEMPLATES.length];
+  currentHintIndex = 0;
+
+  const lvl = COURSE_LEVELS.find(l => l.id === currentSession.level);
+  const isAlreadyDone = completedSessions.has(currentSession.id);
+
+  // Si ya estaba completada, las 3 pestañas aparecen desbloqueadas
+  unlockedExamples = isAlreadyDone;
+  unlockedPractice = isAlreadyDone;
 
   document.getElementById("openLabBtn").style.display = "inline-block";
   document.getElementById("classLevelTag").textContent = `Nivel ${currentSession.level}`;
   document.getElementById("classSessionTitle").textContent = `${currentSession.id}. ${currentSession.title}`;
 
-  // Fase 1: Teoría
-  document.getElementById("theoryText").textContent = currentSession.theory;
-  document.getElementById("theoryExample").textContent = currentSession.example;
-  document.getElementById("theoryPracticePreview").textContent = currentSession.practice;
-  document.getElementById("theoryExtraPreview").textContent = currentSession.extra;
+  const platLink = document.getElementById("platformLink");
+  platLink.href = lvl.platformUrl;
+  platLink.textContent = `🌐 ${lvl.platform} ↗`;
 
-  // Fase 2: Práctica
-  document.getElementById("labHint").textContent = currentSession.practice;
+  // Pestaña 1: Teoría
+  document.getElementById("theoryTopicTitle").textContent = currentSession.topic;
+  document.getElementById("theoryText").textContent = currentSession.theory;
+  document.getElementById("theoryExample").textContent = currentSession.dailyExample;
+
+  const qList = document.getElementById("theoryQuestions");
+  qList.innerHTML = "";
+  currentSession.questions.forEach(q => {
+    const li = document.createElement("li");
+    li.textContent = q;
+    qList.appendChild(li);
+  });
+
+  // Pestaña 2: Ejemplos
+  document.getElementById("exampleProblem").textContent = currentSession.exampleProblem;
+  document.getElementById("exampleSteps").textContent = currentSession.exampleSteps;
+
+  const bList = document.getElementById("exampleBlocks");
+  bList.innerHTML = "";
+  currentSession.exampleBlocks.forEach(b => {
+    const li = document.createElement("li");
+    li.textContent = b;
+    bList.appendChild(li);
+  });
+
+  // Pestaña 3: Programación
+  document.getElementById("labChallengeTitle").textContent = currentSession.challengeTitle;
+  document.getElementById("labObjective").textContent = currentSession.objective;
+  document.getElementById("labInstructions").textContent = currentSession.instructions;
   document.getElementById("labExtra").textContent = currentSession.extra;
+
+  const hintBox = document.getElementById("hintBox");
+  hintBox.style.display = "none";
+  hintBox.textContent = "";
+
+  // Reiniciar checkboxes de comprensión
+  const checkTheory = document.getElementById("confirmTheoryCheck");
+  const checkExamples = document.getElementById("confirmExamplesCheck");
+  checkTheory.checked = isAlreadyDone;
+  checkExamples.checked = isAlreadyDone;
+  document.getElementById("toExamplesBtn").disabled = !isAlreadyDone;
+  document.getElementById("toPracticeBtn").disabled = !isAlreadyDone;
+
+  updateTabLocks();
+  updateAttemptsUI();
+  updateCompletionUI();
 
   workspace.updateToolbox({
     kind: "flyoutToolbox",
@@ -148,26 +214,49 @@ function openSession(sessionId) {
   });
   workspace.clear();
 
-  updateCompletionUI();
   switchClassTab("theory");
   showView("classroom");
   resetStage();
 }
 
+function updateTabLocks() {
+  const exBtn = document.getElementById("tabBtnExamples");
+  const prBtn = document.getElementById("tabBtnPractice");
+
+  exBtn.disabled = !unlockedExamples;
+  exBtn.classList.toggle("locked", !unlockedExamples);
+  exBtn.textContent = unlockedExamples ? "💡 2. Ejemplos (10 min)" : "🔒 2. Ejemplos (10 min)";
+
+  prBtn.disabled = !unlockedPractice;
+  prBtn.classList.toggle("locked", !unlockedPractice);
+  prBtn.textContent = unlockedPractice ? "🧩 3. Programación (35 min)" : "🔒 3. Programación (35 min)";
+}
+
+function updateAttemptsUI() {
+  const tries = currentSession ? (sessionAttempts[currentSession.id] || 0) : 0;
+  document.getElementById("attemptsBadge").textContent = `Intentos: ${tries}`;
+}
+
 function updateCompletionUI() {
   const badge = document.getElementById("sessionStatusBadge");
   const nextTop = document.getElementById("nextSessionBtn");
-  const nextLab = document.getElementById("nextSessionLabBtn");
+  const finishBtn = document.getElementById("finishSessionBtn");
   const isDone = currentSession && completedSessions.has(currentSession.id);
   const hasNext = currentSession && currentSession.id < SESSIONS.length;
 
-  badge.textContent = isDone ? "✅ Sesión Completada" : "🔒 Pendiente de programar";
+  badge.textContent = isDone ? "✅ Completada" : "🔒 Pendiente";
   badge.classList.toggle("done", isDone);
   nextTop.style.display = isDone && hasNext ? "inline-block" : "none";
-  nextLab.style.display = isDone && hasNext ? "block" : "none";
+  finishBtn.style.display = isDone ? "block" : "none";
+  finishBtn.textContent = hasNext
+    ? "Finalizar sesión e ir a la siguiente ➡"
+    : "🎉 Finalizar curso y volver al temario";
 }
 
 function switchClassTab(tabName) {
+  if (tabName === "examples" && !unlockedExamples) return;
+  if (tabName === "practice" && !unlockedPractice) return;
+
   document.querySelectorAll(".tab-btn").forEach(b => {
     b.classList.toggle("active", b.dataset.tab === tabName);
   });
@@ -184,6 +273,35 @@ document.querySelectorAll(".tab-btn").forEach(btn => {
 });
 document.querySelectorAll("[data-goto-tab]").forEach(btn => {
   btn.addEventListener("click", () => switchClassTab(btn.dataset.gotoTab));
+});
+
+// Desbloqueo progresivo mediante checkboxes
+document.getElementById("confirmTheoryCheck").addEventListener("change", (e) => {
+  document.getElementById("toExamplesBtn").disabled = !e.target.checked;
+});
+document.getElementById("toExamplesBtn").addEventListener("click", () => {
+  unlockedExamples = true;
+  updateTabLocks();
+  switchClassTab("examples");
+});
+
+document.getElementById("confirmExamplesCheck").addEventListener("change", (e) => {
+  document.getElementById("toPracticeBtn").disabled = !e.target.checked;
+});
+document.getElementById("toPracticeBtn").addEventListener("click", () => {
+  unlockedPractice = true;
+  updateTabLocks();
+  switchClassTab("practice");
+});
+
+// Sistema de pistas progresivas
+document.getElementById("hintBtn").addEventListener("click", () => {
+  if (!currentSession || !currentSession.hints || currentSession.hints.length === 0) return;
+  const hintBox = document.getElementById("hintBox");
+  const hintText = currentSession.hints[currentHintIndex % currentSession.hints.length];
+  hintBox.style.display = "block";
+  hintBox.textContent = `💡 Pista ${currentHintIndex + 1} de ${currentSession.hints.length}: ${hintText}`;
+  currentHintIndex = (currentHintIndex + 1) % currentSession.hints.length;
 });
 
 // -----------------------------------------------------------------------------
@@ -333,6 +451,11 @@ document.getElementById("runBtn").addEventListener("click", async () => {
     return;
   }
 
+  // Registrar intento
+  sessionAttempts[currentSession.id] = (sessionAttempts[currentSession.id] || 0) + 1;
+  saveProgress();
+  updateAttemptsUI();
+
   resetStage();
   running = true;
   msg.className = "status-msg status-info";
@@ -347,18 +470,18 @@ document.getElementById("runBtn").addEventListener("click", async () => {
 
     if (robot.x === activeStage.goal.x && robot.y === activeStage.goal.y) {
       msg.className = "status-msg status-success";
-      msg.textContent = `¡Excelente! Llegaste a ${currentSession.goalIcon} y desbloqueaste la siguiente sesión.`;
+      msg.textContent = `¡Excelente! Llegaste a ${currentSession.goalIcon} y completaste la sesión.`;
       completedSessions.add(currentSession.id);
       saveProgress();
       updateCompletionUI();
     } else {
       msg.className = "status-msg status-error";
-      msg.textContent = "El robot se detuvo antes de la meta. ¡Revisa tus bloques!";
+      msg.textContent = "El robot se detuvo antes de la meta. ¡Revisa tus bloques o pide una pista!";
     }
   } catch (e) {
     msg.className = "status-msg status-error";
     msg.textContent = e.message === "WALL"
-      ? "¡Cuidado! Chocaste con una pared 🧱"
+      ? "¡Cuidado! Chocaste con una pared 🧱. Ajusta tu giro o pide una pista."
       : "Error al ejecutar.";
   } finally {
     running = false;
