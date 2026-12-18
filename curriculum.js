@@ -1,362 +1,851 @@
 /**
- * curriculum.js - Manual de Algoritmos y Programación por Bloques para Primaria
- * 3 Niveles • 30 Sesiones completas (Teoría, Ejemplo, Reto Guiado y Desafío Extra)
+ * curriculum.js - Neurobot Academy
+ * Curso: Algoritmos y Programación por Bloques (3 Niveles • 30 Sesiones de 60 min)
+ * Estructura: Teoría (10 min) -> Ejemplos (10 min) -> Programación (35 min)
  */
 
 const COURSE_LEVELS = [
   {
     id: 1,
-    name: "Nivel 1: Fundamentos y Pensamiento Lógico",
+    name: "Nivel 1: Pensamiento Lógico y Construcción de Algoritmos",
     range: "Sesiones 1–10",
-    objective: "Comprender que una computadora es una máquina precisa que obedece instrucciones exactas, aprender a dividir problemas en pasos pequeños y dominar el control básico del movimiento y la repetición."
+    platform: "Blockly Games",
+    platformUrl: "https://blockly.games/",
+    objective: "Desarrollar el pensamiento lógico y comprender cómo se construyen los algoritmos mediante instrucciones ordenadas, secuencias, movimientos, repeticiones y condiciones."
   },
   {
     id: 2,
-    name: "Nivel 2: Lógica de Decisiones y Datos",
+    name: "Nivel 2: Desarrollo de Videojuegos con Programación por Bloques",
     range: "Sesiones 11–20",
-    objective: "Dotar de memoria a los algoritmos mediante variables, enseñar a los programas a tomar decisiones lógicas con condicionales y construir videojuegos interactivos con reglas claras."
+    platform: "Microsoft MakeCode Arcade",
+    platformUrl: "https://arcade.makecode.com/",
+    objective: "Aprender a crear videojuegos 2D utilizando programación por bloques, incorporando personajes, escenarios, eventos, controles, coordenadas, variables, condiciones, colisiones y temporizadores."
   },
   {
     id: 3,
-    name: "Nivel 3: Estructuras, Modularidad y Algoritmos Clásicos",
+    name: "Nivel 3: Programación Aplicada y Automatización",
     range: "Sesiones 21–30",
-    objective: "Dar el salto al pensamiento de ingeniería de software aprendiendo a manejar colecciones de datos, crear funciones reutilizables y comprender los algoritmos clásicos de búsqueda, ordenamiento y recursividad."
+    platform: "Minecraft MakeCode",
+    platformUrl: "https://minecraft.makecode.com/",
+    objective: "Aplicar algoritmos para controlar un agente, construir estructuras, utilizar coordenadas, automatizar tareas, organizar información y crear funciones reutilizables."
   }
 ];
 
 const SESSIONS = [
-  // ================= NIVEL 1 =================
+  // ================= NIVEL 1: BLOCKLY GAMES =================
   {
     id: 1,
     level: 1,
-    title: "¿Qué es un Algoritmo?",
-    theory: "Un algoritmo es una secuencia ordenada, finita y clara de pasos diseñados para resolver un problema o realizar una tarea. Todos los algoritmos comparten tres características fundamentales:\n• Precisión: Cada paso debe ser claro y no dejar lugar a dudas.\n• Orden: La secuencia importa; alterar el orden cambia el resultado o provoca un error.\n• Finitud: Debe tener un inicio y un final definidos.\n\nAdemás, todo algoritmo sigue el ciclo básico de la informática: Entrada (los datos o materiales que necesitamos), Proceso (los pasos que realizamos) y Salida (el resultado final).",
-    example: "Algoritmo: Lavarse los dientes\n• Entrada: Cepillo, pasta dental, agua.\n• Proceso:\n  1. Abrir la llave del agua y mojar el cepillo.\n  2. Colocar un poco de pasta dental sobre las cerdas.\n  3. Cepillar los dientes superiores e inferiores durante dos minutos.\n  4. Enjuagar la boca con agua.\n  5. Enjuagar y guardar el cepillo.\n• Salida: Dientes limpios.",
-    practice: "Ordenar una secuencia de 3 bloques de flecha (Avanzar derecha, Avanzar arriba) para llevar a un personaje desde la casilla de inicio hasta su objetivo en línea recta y con un solo giro.",
-    extra: "Resolver el mismo camino evitando un obstáculo intermedio, agregando un paso adicional para rodearlo sin tocarlo.",
+    title: "Introducción a los Algoritmos",
+    topic: "¿Qué es un algoritmo y cómo funciona la programación?",
+    theory: "Un algoritmo es una secuencia ordenada de pasos que permite resolver un problema o realizar una tarea.\n• ¿Para qué sirven los algoritmos?: Para dar soluciones claras y organizadas.\n• Características de un algoritmo: Inicio, proceso y resultado.\n• ¿Qué es la programación por bloques?: Es una forma visual de programar conectando piezas llamadas bloques.\n• Diferencia entre algoritmo y programa: El algoritmo es la idea paso a paso; el programa es ese algoritmo traducido a bloques o código para la computadora.",
+    dailyExample: "Preparar un sándwich siguiendo instrucciones ordenadas.",
+    questions: [
+      "¿Qué es un algoritmo?",
+      "¿Por qué las instrucciones deben tener un orden?",
+      "¿Qué sucede cuando falta un paso?"
+    ],
+    exampleProblem: "Un personaje necesita llegar desde una casilla inicial hasta una casilla de destino.",
+    exampleSteps: "1. Identificar dónde comienza el personaje.\n2. Observar dónde está la meta.\n3. Identificar el recorrido.\n4. Ordenar las instrucciones.\n5. Ejecutar el algoritmo.\n6. Comprobar si llegó al destino.",
+    exampleBlocks: ["Avanzar", "Girar a la izquierda", "Girar a la derecha"],
+    challengeTitle: "Reto: Mi primer algoritmo",
+    objective: "Guiar a un personaje hasta la meta utilizando bloques.",
+    instructions: "1. Observa el punto de inicio.\n2. Identifica la ubicación de la meta.\n3. Arrastra los bloques necesarios.\n4. Conecta las instrucciones.\n5. Ejecuta el programa.\n6. Comprueba si el personaje llega al destino.",
+    extra: "Resolver un segundo recorrido que tenga un giro y un obstáculo.",
+    hints: [
+      "Cuenta cuántas casillas separan al robot de la meta.",
+      "Conecta todos los bloques en una sola torre sin dejar piezas sueltas.",
+      "Usa el bloque 'avanzar ⬆' una vez por cada casilla."
+    ],
     goalIcon: "⚡",
     tools: ["robot_move", "robot_turn_left", "robot_turn_right"]
   },
   {
     id: 2,
     level: 1,
-    title: "Secuenciación e Instrucciones Exactas",
-    theory: "En el lenguaje humano solemos usar instrucciones ambiguas (por ejemplo: 've hacia allá' o 'camina un poquito'). Las computadoras no pueden adivinar ni interpretar intenciones; necesitan instrucciones atómicas, es decir, órdenes mínimas, exactas y medibles. A la acción de encadenar estas instrucciones una detrás de otra se le llama secuenciación.",
-    example: "• Instrucción ambigua: 'Dibuja una esquina.'\n• Instrucciones exactas:\n  1. Avanzar 3 casillas hacia adelante.\n  2. Girar 90 grados a la derecha.\n  3. Avanzar 2 casillas hacia adelante.",
-    practice: "Programar una secuencia de bloques de Avanzar, Girar derecha y Girar izquierda para cruzar un laberinto sencillo de 6 casillas sin chocar contra las paredes.",
-    extra: "Recoger un objeto ubicado en una desviación del laberinto antes de llegar a la meta final.",
+    title: "Secuencia y Orden de Instrucciones",
+    topic: "La importancia del orden en un algoritmo",
+    theory: "Una secuencia es el orden exacto en el que se ejecutan las instrucciones de principio a fin.\n• Instrucciones correctas e incorrectas.\n• Inicio y final de un algoritmo.\n• Consecuencias de cambiar el orden.\n• Importancia de usar instrucciones precisas.",
+    dailyExample: "Los pasos para cepillarse los dientes.",
+    questions: [
+      "¿Qué es una secuencia?",
+      "¿Por qué no debemos cambiar el orden?",
+      "¿Qué sucede si ejecutamos primero el último paso?"
+    ],
+    exampleProblem: "Un personaje debe avanzar, girar y continuar hasta llegar a una meta.",
+    exampleSteps: "1. Identificar el primer movimiento.\n2. Determinar cuándo debe girar.\n3. Identificar el último movimiento.\n4. Organizar las instrucciones.\n5. Ejecutar el algoritmo.",
+    exampleBlocks: ["Avanzar", "Girar a la izquierda", "Girar a la derecha"],
+    challengeTitle: "Reto: Ordena las instrucciones",
+    objective: "Organizar correctamente los bloques para completar un recorrido.",
+    instructions: "1. Observa las instrucciones disponibles.\n2. Identifica cuál debe ejecutarse primero.\n3. Organiza los bloques.\n4. Ejecuta el programa.\n5. Corrige los errores de secuencia.",
+    extra: "Resolver un recorrido utilizando más instrucciones y dos cambios de dirección.",
+    hints: [
+      "Revisa hacia dónde mira la punta amarilla del robot al inicio.",
+      "Cuando llegues a una esquina, gira antes de seguir avanzando.",
+      "Prueba tu programa y observa en qué paso exacto necesitas cambiar el orden."
+    ],
     goalIcon: "🏁",
     tools: ["robot_move", "robot_turn_left", "robot_turn_right"]
   },
   {
     id: 3,
     level: 1,
-    title: "Eventos y Disparadores (Triggers)",
-    theory: "Un programa no siempre empieza a ejecutarse por sí solo ni hace todo al mismo tiempo. La mayoría de los programas modernos funcionan mediante eventos (también llamados disparadores o triggers). Un evento es una acción externa que despierta una parte del código. Sin un evento inicial, una pila de bloques permanece inactiva.\n\nLos eventos más comunes son:\n• Iniciar el programa (por ejemplo, pulsar una bandera verde o el botón Jugar).\n• Presionar una tecla específica del teclado.\n• Hacer clic o tocar un objeto en la pantalla.",
-    example: "• En la vida real: El timbre de una casa es un evento. Solo suena cuando alguien presiona el botón.\n• En bloques:\n  - Al presionar la tecla [Flecha derecha] → Mover 10 pasos.\n  - Al presionar la tecla [Espacio] → Saltar.",
-    practice: "Asignar controles básicos a un personaje utilizando cuatro eventos de teclado (arriba, abajo, izquierda y derecha) para moverlo libremente por el escenario.",
-    extra: "Añadir el evento Al hacer clic en este objeto para que el personaje emita un sonido o muestre un saludo.",
+    title: "Direcciones y Movimientos",
+    topic: "Cómo controlar los movimientos de un personaje",
+    theory: "Para mover un personaje en un escenario debemos indicar claramente su dirección:\n• Dirección hacia adelante y hacia atrás.\n• Movimiento hacia la izquierda y hacia la derecha.\n• Giros y cambios de dirección.\n• Diferencia entre avanzar (cambia de casilla) y girar (solo cambia la orientación del personaje).",
+    dailyExample: "Seguir las indicaciones para llegar a una dirección.",
+    questions: [
+      "¿Qué diferencia existe entre avanzar y girar?",
+      "¿Qué sucede si giramos hacia el lado incorrecto?",
+      "¿Cómo podemos cambiar la dirección de un personaje?"
+    ],
+    exampleProblem: "Un personaje debe recorrer un camino con varios giros.",
+    exampleSteps: "1. Identificar la dirección inicial.\n2. Avanzar hasta el primer giro.\n3. Girar en la dirección indicada.\n4. Continuar avanzando.\n5. Repetir hasta llegar a la meta.",
+    exampleBlocks: ["Avanzar", "Girar a la izquierda", "Girar a la derecha", "Retroceder (cuando esté disponible)"],
+    challengeTitle: "Reto: Guía al personaje",
+    objective: "Controlar un personaje para recorrer un laberinto con diferentes direcciones.",
+    instructions: "1. Observa el camino.\n2. Identifica los cambios de dirección.\n3. Selecciona los bloques necesarios.\n4. Organiza las instrucciones.\n5. Ejecuta el recorrido.\n6. Corrige los giros incorrectos.",
+    extra: "Llegar a la meta recogiendo un objeto ubicado en un camino alternativo.",
+    hints: [
+      "Imagina que estás parado sobre el robot mirando hacia donde apunta su flecha.",
+      "Un giro NO hace avanzar al robot; después de girar debes colocar 'avanzar ⬆'.",
+      "Verifica cada giro: ¿es hacia tu izquierda (↺) o hacia tu derecha (↻)?"
+    ],
     goalIcon: "🚀",
     tools: ["robot_move", "robot_turn_left", "robot_turn_right"]
   },
   {
     id: 4,
     level: 1,
-    title: "Coordenadas Cartesianas (Ejes X y Y)",
-    theory: "Para ubicar cualquier objeto en una pantalla digital, los programadores utilizan el plano cartesiano. Está formado por dos líneas imaginarias que se cruzan en el centro:\n• Eje X (horizontal): Controla el movimiento de izquierda a derecha. Los valores negativos están a la izquierda y los positivos a la derecha.\n• Eje Y (vertical): Controla el movimiento de arriba hacia abajo. Los valores negativos están abajo y los positivos arriba.\n• Origen (0, 0): Es el punto exacto en el centro de la pantalla.\n\nDiferencia clave: el movimiento absoluto envía al objeto a un punto exacto sin importar dónde estaba (Ir a X: 50, Y: 0), mientras que el movimiento relativo lo desplaza desde su posición actual (Sumar 10 a X).",
-    example: "Si un personaje está en (0, 0) y queremos llevarlo a la esquina superior derecha, necesitamos un valor positivo en X y un valor positivo en Y, por ejemplo: (150, 120).",
-    practice: "Utilizar el bloque Ir a X: [ ] Y: [ ] para teletransportar a un personaje exactamente sobre tres puntos marcados en el escenario.",
-    extra: "Configurar un evento de reinicio para que, al comenzar el programa, el personaje siempre regrese a la coordenada central (0, 0).",
-    goalIcon: "💰",
+    title: "Planificación y Descomposición",
+    topic: "Cómo dividir un problema en pasos pequeños",
+    theory: "La descomposición consiste en dividir un problema grande en tareas más pequeñas y fáciles de resolver.\n• Identificación del objetivo.\n• Planificación de instrucciones.\n• Análisis del recorrido.\n• Anticipación de posibles errores antes de programar.",
+    dailyExample: "Organizar los pasos necesarios para preparar una mochila.",
+    questions: [
+      "¿Qué significa dividir un problema?",
+      "¿Por qué es importante planificar antes de programar?",
+      "¿Cómo podemos identificar los pasos necesarios?"
+    ],
+    exampleProblem: "Resolver un laberinto que contiene obstáculos y objetos que deben recogerse.",
+    exampleSteps: "1. Observar el escenario completo.\n2. Identificar el inicio y el destino.\n3. Localizar los obstáculos.\n4. Dividir el recorrido en pequeñas partes.\n5. Planificar cada movimiento.\n6. Construir el algoritmo.",
+    exampleBlocks: ["Avanzar", "Girar", "Recoger objeto (cuando esté disponible)"],
+    challengeTitle: "Reto: Planifica antes de programar",
+    objective: "Resolver un recorrido mediante la planificación de instrucciones.",
+    instructions: "1. Analiza el escenario.\n2. Identifica los obstáculos.\n3. Determina una ruta.\n4. Divide el recorrido en pasos.\n5. Construye el algoritmo.\n6. Ejecuta el programa.",
+    extra: "Encontrar una ruta alternativa que permita recoger todos los objetos disponibles.",
+    hints: [
+      "Divide el camino en tramos rectos y resuélvelos uno por uno.",
+      "Antes de pulsar Ejecutar, sigue tu ruta con el dedo sobre la pantalla.",
+      "Si chocas con un muro, ajusta solo el tramo donde ocurrió el choque."
+    ],
+    goalIcon: "🗺️",
     tools: ["robot_move", "robot_turn_left", "robot_turn_right"]
   },
   {
     id: 5,
     level: 1,
-    title: "Depuración (Debugging)",
-    theory: "En programación, un error recibe el nombre de bug (bicho o defecto). La historia cuenta que en los inicios de la computación una polilla real quedó atrapada en una máquina y provocó un fallo. Al proceso sistemático de encontrar y corregir estos errores se le denomina depuración (debugging).\n\nExisten dos tipos principales de errores:\n• Error de sintaxis: Usar un bloque incorrecto o no conectar bien las piezas.\n• Error lógico: El programa funciona sin detenerse, pero hace algo diferente a lo que esperábamos (por ejemplo, girar a la izquierda cuando debíamos ir a la derecha).\n\nLa mejor estrategia para depurar es ejecutar el algoritmo paso a paso, observando exactamente en qué instrucción ocurre el fallo.",
-    example: "Si un personaje debe dibujar un cuadrado pero termina haciendo una línea recta en zigzag, el error lógico probablemente está en la dirección o en el ángulo de giro (por ejemplo, girar 45° en lugar de 90°).",
-    practice: "Analizar un algoritmo ya construido con un error oculto (un giro invertido) que impide llegar a la meta, identificar el bloque culpable y reemplazarlo.",
-    extra: "Depurar una secuencia que contiene dos errores simultáneos: una coordenada inicial equivocada y un paso de avance extra.",
+    title: "Identificación y Corrección de Errores",
+    topic: "¿Qué es un error de programación?",
+    theory: "Un error de programación (bug) es un fallo que impide que el algoritmo logre su objetivo. Al proceso de encontrarlo y arreglarlo lo llamamos depuración.\n• Errores de secuencia.\n• Errores de dirección.\n• Errores en la cantidad de movimientos.\n• Pruebas del algoritmo: ejecutar, observar, corregir y volver a ejecutar.",
+    dailyExample: "Seguir una receta y descubrir que falta un ingrediente.",
+    questions: [
+      "¿Qué es un error de programación?",
+      "¿Qué significa depurar?",
+      "¿Por qué debemos probar un programa?"
+    ],
+    exampleProblem: "Un personaje debe llegar a la meta, pero el programa contiene un giro incorrecto.",
+    exampleSteps: "1. Ejecutar el algoritmo.\n2. Observar dónde ocurre el error.\n3. Identificar el bloque incorrecto.\n4. Cambiar la instrucción.\n5. Volver a ejecutar.\n6. Comprobar el resultado.",
+    exampleBlocks: ["Avanzar", "Girar a la izquierda", "Girar a la derecha"],
+    challengeTitle: "Reto: Encuentra el error",
+    objective: "Identificar y corregir un algoritmo que no funciona.",
+    instructions: "1. Abre el programa con errores.\n2. Ejecuta el algoritmo.\n3. Observa el comportamiento del personaje.\n4. Identifica el bloque incorrecto.\n5. Corrige la instrucción.\n6. Ejecuta nuevamente.",
+    extra: "Resolver un programa que contiene dos errores en diferentes partes del recorrido.",
+    hints: [
+      "No borres todo si algo falla; observa en qué paso exacto ocurre el error.",
+      "Cuenta si te falta o te sobra un bloque de 'avanzar ⬆'.",
+      "Asegúrate de no tener bloques sueltos en el área de trabajo."
+    ],
     goalIcon: "🐛",
     tools: ["robot_move", "robot_turn_left", "robot_turn_right"]
   },
   {
     id: 6,
     level: 1,
-    title: "Bucles Finitos (Repetición Controlada)",
-    theory: "Uno de los principios más importantes en programación es evitar la repetición innecesaria (conocido en ingeniería como DRY: Do not Repeat Yourself). Cuando una secuencia de instrucciones debe realizarse exactamente igual varias veces, utilizamos un bucle finito (Repetir [N] veces).\n\nLas ventajas de usar bucles son:\n• El código es más corto y fácil de leer.\n• Es más rápido de modificar (si cambias un paso dentro del bucle, cambia para todas las repeticiones).\n• Se cometen menos errores al programar.",
-    example: "• Sin bucle (8 bloques): Avanzar, girar 90°, avanzar, girar 90°, avanzar, girar 90°, avanzar, girar 90°.\n• Con bucle (3 bloques): Repetir [4] veces: { Avanzar, Girar 90° }.",
-    practice: "Dibujar un cuadrado utilizando el lápiz digital y un bucle Repetir [4] veces.",
-    extra: "Modificar el número de repeticiones y el ángulo (recordando que la suma de los giros exteriores de un polígono regular es 360°) para dibujar un triángulo equilátero (3 veces, 120°) y un hexágono (6 veces, 60°).",
+    title: "Repeticiones y Bucles Finitos",
+    topic: "¿Cómo repetir instrucciones automáticamente?",
+    theory: "Un bucle finito es una estructura que repite un conjunto de instrucciones un número exacto de veces.\n• Bloque repetir.\n• Número de repeticiones.\n• Instrucciones dentro de un bucle.\n• Ventajas: código más corto, ordenado y fácil de cambiar que escribir las mismas instrucciones muchas veces.",
+    dailyExample: "Subir diez escalones realizando el mismo movimiento.",
+    questions: [
+      "¿Qué es un bucle?",
+      "¿Para qué sirve repetir?",
+      "¿Qué significa repetir una instrucción cuatro veces?"
+    ],
+    exampleProblem: "Un personaje necesita avanzar ocho casillas.",
+    exampleSteps: "Sin bucle: Escribir ocho bloques de avanzar.\nCon bucle: Utilizar un bloque 'repetir 8 veces' y colocar dentro la instrucción 'avanzar'.",
+    exampleBlocks: ["Repetir", "Avanzar", "Girar"],
+    challengeTitle: "Reto: Repite y llega a la meta",
+    objective: "Resolver un recorrido utilizando bucles finitos.",
+    instructions: "1. Observa qué movimientos se repiten.\n2. Identifica cuántas veces deben realizarse.\n3. Coloca el bloque repetir.\n4. Introduce la cantidad de repeticiones.\n5. Coloca dentro los movimientos.\n6. Ejecuta el programa.",
+    extra: "Resolver un recorrido utilizando dos bloques de repetición para reducir la cantidad de instrucciones.",
+    hints: [
+      "Busca una instrucción que se repita varias veces seguidas.",
+      "Arrastra el bloque 'repetir' y coloca 'avanzar ⬆' DENTRO de él.",
+      "Cambia el número dentro del bloque 'repetir' según cuántas casillas necesites avanzar."
+    ],
     goalIcon: "⭐",
     tools: ["robot_move", "robot_turn_left", "robot_turn_right", "robot_repeat"]
   },
   {
     id: 7,
     level: 1,
-    title: "Bucles Infinitos (Por siempre)",
-    theory: "Un bucle infinito es una estructura que repite un conjunto de instrucciones de manera continua mientras el programa o videojuego esté encendido. A diferencia del bucle finito, no tiene un contador fijo de vueltas. En el desarrollo de software y videojuegos, este ciclo principal se conoce como Game Loop (bucle del juego) y es lo que mantiene el programa vivo, revisando constantemente si el usuario presiona una tecla o si un objeto se mueve.",
-    example: "Un semáforo en la calle ejecuta un bucle infinito: luz verde → luz amarilla → luz roja → y vuelve a empezar con la luz verde sin detenerse.",
-    practice: "Colocar los bloques Mover 10 pasos y Rebotar si toca un borde dentro de un bloque Por siempre para lograr un movimiento continuo.",
-    extra: "Incorporar un cambio suave de color o tamaño dentro del mismo ciclo infinito.",
+    title: "Repeticiones Continuas",
+    topic: "¿Cómo funciona una repetición por siempre?",
+    theory: "A diferencia de la repetición finita (que tiene un número fijo), el bucle 'por siempre' ejecuta acciones de manera continua mientras el programa esté encendido.\n• Ejecución continua.\n• Condiciones para detener una acción.\n• Uso frecuente de repeticiones en videojuegos.",
+    dailyExample: "Un ventilador que continúa girando mientras permanece encendido.",
+    questions: [
+      "¿Qué diferencia existe entre repetir cinco veces y repetir por siempre?",
+      "¿Dónde encontramos repeticiones continuas?",
+      "¿Por qué algunas acciones deben detenerse?"
+    ],
+    exampleProblem: "Un personaje se mueve continuamente dentro de un escenario.",
+    exampleSteps: "1. Iniciar el programa.\n2. Activar el bloque por siempre.\n3. Colocar una instrucción de movimiento.\n4. Ejecutar el programa.\n5. Observar cómo se repite la acción.",
+    exampleBlocks: ["Por siempre", "Mover", "Rebotar en el borde", "Esperar"],
+    challengeTitle: "Reto: Movimiento continuo",
+    objective: "Crear un personaje que se mueva constantemente.",
+    instructions: "1. Selecciona un personaje.\n2. Coloca un evento de inicio.\n3. Agrega el bloque por siempre.\n4. Inserta una instrucción de movimiento.\n5. Ejecuta el programa.\n6. Observa el movimiento continuo.",
+    extra: "Incorporar una segunda acción que se repita dentro del mismo ciclo.",
+    hints: [
+      "Usa el bloque 'repetir' para mantener el avance en nuestro simulador.",
+      "Asegúrate de colocar el movimiento dentro del ciclo.",
+      "Cuenta exactamente cuántas casillas hay antes del muro."
+    ],
     goalIcon: "♾️",
     tools: ["robot_move", "robot_turn_left", "robot_turn_right", "robot_repeat"]
   },
   {
     id: 8,
     level: 1,
-    title: "Bucles Anidados",
-    theory: "Un bucle anidado ocurre cuando colocamos un bucle completo dentro de otro bucle.\n• El bucle externo controla las repeticiones generales o grandes.\n• El bucle interno ejecuta todas sus repeticiones completas por cada una de las vueltas del bucle externo.\n\nSi el bucle externo se repite A veces y el interno se repite B veces, la acción interior se ejecutará un total de A × B veces.",
-    example: "El funcionamiento de un reloj: por cada hora que avanza la aguja pequeña (bucle externo), el minutero debe dar una vuelta completa de 60 minutos (bucle interno).\n\nEn geometría con bloques:\n• Repetir [6] veces: (bucle externo)\n  - Repetir [4] veces: { Avanzar 50, Girar 90° } (bucle interno que dibuja un cuadrado)\n  - Girar 60°\nResultado: 6 cuadrados acomodados formando una flor geométrica.",
-    practice: "Replicar el algoritmo anterior de dos bucles anidados para dibujar un patrón floral de 6 cuadrados.",
-    extra: "Experimentar cambiando el bucle externo a 12 repeticiones y un giro de 30° para crear una mandala más compleja.",
-    goalIcon: "🌸",
-    tools: ["robot_move", "robot_turn_left", "robot_turn_right", "robot_repeat"]
+    title: "Condiciones y Toma de Decisiones",
+    topic: "¿Cómo puede un algoritmo tomar decisiones?",
+    theory: "Una condición permite que un programa evalúe si algo es verdadero o falso y actúe en consecuencia.\n• Bloque si.\n• Evaluación de una condición.\n• Acciones que dependen de una condición.\n• Uso de condiciones en videojuegos.",
+    dailyExample: "Si está lloviendo, utilizar un paraguas.",
+    questions: [
+      "¿Qué es una condición?",
+      "¿Qué significa verdadero?",
+      "¿Qué sucede cuando una condición es falsa?"
+    ],
+    exampleProblem: "Un personaje debe recoger un objeto cuando lo encuentra.",
+    exampleSteps: "1. Observar el objeto.\n2. Evaluar si el personaje está tocándolo.\n3. Si la condición se cumple, recoger el objeto.\n4. Si no se cumple, continuar el recorrido.",
+    exampleBlocks: ["Si", "Tocar objeto", "Recoger objeto", "Movimiento"],
+    challengeTitle: "Reto: Decide y avanza",
+    objective: "Crear un algoritmo que realice una acción cuando se cumpla una condición.",
+    instructions: "1. Selecciona un personaje.\n2. Identifica el objeto del escenario.\n3. Coloca un bloque de condición.\n4. Configura la condición correspondiente.\n5. Agrega una acción dentro del bloque si.\n6. Ejecuta y comprueba.",
+    extra: "Incorporar una segunda condición para que el personaje realice otra acción cuando encuentre un obstáculo.",
+    hints: [
+      "Usa el bloque 'si hay camino adelante'.",
+      "Coloca 'avanzar ⬆' dentro del bloque condicional.",
+      "Si el camino está bloqueado, el robot deberá girar."
+    ],
+    goalIcon: "🔀",
+    tools: ["robot_move", "robot_turn_left", "robot_turn_right", "robot_if_path"]
   },
   {
     id: 9,
     level: 1,
-    title: "Apariencia, Disfraces y Temporizadores",
-    theory: "Las computadoras ejecutan millones de operaciones por segundo. Si le pedimos a un programa que cambie la imagen (o disfraz) de un personaje varias veces sin ninguna pausa, lo hará tan rápido que el ojo humano solo verá la última imagen o un parpadeo confuso.\n\nLa animación digital funciona igual que el cine o los dibujos animados: mostrando una serie de imágenes estáticas consecutivas a una velocidad controlada (medida en cuadros por segundo o FPS). El bloque Esperar [X] segundos actúa como temporizador para regular el ritmo y crear una ilusión de movimiento natural.",
-    example: "Para simular que un personaje camina con dos disfraces (pierna izquierda adelante y pierna derecha adelante):\n• Por siempre:\n  - Siguiente disfraz\n  - Esperar [0.2] segundos",
-    practice: "Animar a un personaje alternando entre sus disfraces con una pausa equilibrada de 0.2 segundos mientras avanza.",
-    extra: "Agregar un diálogo inicial (Decir ¡Hola! por 2 segundos) antes de comenzar el ciclo de caminata.",
-    goalIcon: "🏆",
-    tools: ["robot_move", "robot_turn_left", "robot_turn_right", "robot_repeat"]
+    title: "Bucles y Condiciones Combinadas",
+    topic: "Combinar repeticiones y decisiones",
+    theory: "Al combinar bucles y condiciones creamos algoritmos inteligentes que pueden adaptarse al camino.\n• Uso de condiciones dentro de repeticiones.\n• Repetir hasta que.\n• Evaluación continua de una condición.",
+    dailyExample: "Caminar hasta llegar a una puerta, observando continuamente si el camino está libre.",
+    questions: [
+      "¿Qué sucede cuando colocamos una condición dentro de un bucle?",
+      "¿Para qué sirve repetir hasta que?",
+      "¿Cómo podemos combinar diferentes instrucciones?"
+    ],
+    exampleProblem: "Un personaje debe avanzar hasta encontrar una meta.",
+    exampleSteps: "1. Iniciar el algoritmo.\n2. Ejecutar el bucle.\n3. Comprobar la condición.\n4. Continuar avanzando mientras corresponda.\n5. Detener la repetición al cumplir el objetivo.",
+    exampleBlocks: ["Repetir hasta que", "Si", "Avanzar", "Detectar obstáculo"],
+    challengeTitle: "Reto: Supera el recorrido inteligente",
+    objective: "Resolver un laberinto combinando bucles y condiciones.",
+    instructions: "1. Observa el laberinto.\n2. Identifica la condición que indica que llegaste al destino.\n3. Selecciona el bucle adecuado.\n4. Incorpora las condiciones necesarias.\n5. Programa los movimientos.\n6. Ejecuta y corrige el algoritmo.",
+    extra: "Resolver un recorrido diferente utilizando menos bloques.",
+    hints: [
+      "Coloca el bloque 'si hay camino adelante / si no' DENTRO de un bloque 'repetir'.",
+      "En la parte 'hacer', pon 'avanzar ⬆'.",
+      "En la parte 'si no', pon el giro correcto para esquivar el muro."
+    ],
+    goalIcon: "🧩",
+    tools: ["robot_move", "robot_turn_left", "robot_turn_right", "robot_repeat", "robot_if_else_path"]
   },
   {
     id: 10,
     level: 1,
-    title: "Proyecto Integrador Nivel 1 — Escena Animada Interactiva",
-    theory: "Antes de comenzar a programar un proyecto más grande, los desarrolladores realizan una planificación previa utilizando un diagrama de flujo o una lista de requisitos. Planificar permite organizar las ideas, decidir qué personajes participarán y saber qué bloques se necesitarán antes de arrastrarlos al área de trabajo.",
-    example: "Ejemplo de planificación:\n• Escenario: Un bosque o el espacio exterior.\n• Personaje principal: Se mueve con las flechas del teclado (Eventos + Coordenadas).\n• Elemento secundario: Se desplaza automáticamente de lado a lado (Bucle infinito + Rebote).\n• Efecto visual: Ambos cambian de disfraz con temporizador (Animación).",
-    practice: "Diseñar una escena animada completa que incluya obligatoriamente: 1. Evento de inicio en coordenadas iniciales. 2. Personaje controlado con teclado. 3. Objeto con movimiento automático en bucle Por siempre. 4. Animación de disfraces con Esperar.",
-    extra: "Optimizar la escena usando el menor número de bloques posible y sin dejar bloques sueltos.",
-    goalIcon: "🎬",
-    tools: ["robot_move", "robot_turn_left", "robot_turn_right", "robot_repeat"]
+    title: "Proyecto Integrador del Nivel 1",
+    topic: "Planificación y construcción de un algoritmo completo",
+    theory: "Un proyecto de programación integra todo lo aprendido en el nivel:\n• Análisis del problema.\n• Identificación de entradas y resultados.\n• Planificación de instrucciones.\n• Secuencias, repeticiones, condiciones y depuración.",
+    dailyExample: "Un personaje necesita atravesar un laberinto, recoger tres objetos y llegar a una salida.",
+    questions: [
+      "¿Qué debemos hacer antes de programar?",
+      "¿Qué bloques podemos utilizar?",
+      "¿Cómo comprobamos que el algoritmo funciona?"
+    ],
+    exampleProblem: "Laberinto con punto de inicio, obstáculos, objetos recolectables, camino con giros y meta final.",
+    exampleSteps: "1. Planificar el recorrido.\n2. Combinar secuencias, bucles y condiciones.\n3. Ejecutar y probar.\n4. Depurar cualquier error encontrado.",
+    exampleBlocks: ["Avanzar", "Girar", "Repetir", "Si / Si no"],
+    challengeTitle: "PROYECTO: AVENTURA EN EL LABERINTO",
+    objective: "Crear un algoritmo que permita completar un laberinto y recolectar objetos antes de llegar a la meta.",
+    instructions: "1. Utilizar un evento de inicio.\n2. Programar una secuencia de movimientos.\n3. Incorporar al menos un bucle.\n4. Utilizar una condición.\n5. Recoger los objetos indicados.\n6. Llegar al destino.\n7. Comprobar que el programa funciona.",
+    extra: "Resolver un segundo laberinto con una ruta diferente y reducir los bloques utilizados.",
+    hints: [
+      "Aplica la misma estrategia: usa 'repetir' con un condicional adentro.",
+      "Revisa que no queden bloques desconectados.",
+      "¡Completa la ruta para obtener el producto final del Nivel 1!"
+    ],
+    goalIcon: "🏆",
+    tools: ["robot_move", "robot_turn_left", "robot_turn_right", "robot_repeat", "robot_if_else_path"]
   },
 
-  // ================= NIVEL 2 =================
+  // ================= NIVEL 2: MAKECODE ARCADE =================
   {
     id: 11,
     level: 2,
-    title: "Variables (La Memoria del Algoritmo)",
-    theory: "Una variable es un espacio en la memoria de la computadora que tiene un nombre único (etiqueta) y almacena un dato que puede cambiar durante la ejecución del programa.\n\nToda variable atraviesa tres momentos importantes:\n1. Declaración / Creación: Elegir un nombre claro y descriptivo (ejemplo: Puntos, Vidas, Tiempo).\n2. Inicialización: Darle un valor inicial al comenzar el programa (por ejemplo, Dar a [Puntos] el valor 0).\n3. Modificación: Cambiar su valor cuando ocurre un evento (por ejemplo, Sumar 1 a [Puntos]).",
-    example: "En un partido de fútbol, el marcador funciona como dos variables (Goles_Local y Goles_Visitante). Al inicio del partido ambas se inicializan en 0 y se incrementan en 1 cada vez que el balón entra en la portería.",
-    practice: "Crear la variable Puntos, inicializarla en 0 al pulsar la bandera verde y aumentarla en 1 cada vez que el usuario haga clic sobre una estrella.",
-    extra: "Hacer que la estrella se teletransporte a una nueva coordenada después de cada clic.",
-    goalIcon: "🪙",
-    tools: ["robot_move", "robot_turn_left", "robot_turn_right", "robot_repeat", "robot_if_path"]
+    title: "Conociendo MakeCode Arcade",
+    topic: "Introducción al entorno de programación MakeCode Arcade",
+    theory: "MakeCode Arcade es una plataforma para crear videojuegos 2D mediante bloques.\n• Interfaz del editor y área de programación.\n• Categorías de bloques.\n• Simulador del videojuego.\n• Botones ejecutar, detener, reiniciar y guardado del proyecto.",
+    dailyExample: "Explorar el control y la pantalla de una consola portátil antes de empezar a jugar.",
+    questions: [
+      "¿Qué es MakeCode Arcade?",
+      "¿Para qué sirve el simulador?",
+      "¿Dónde se encuentran los bloques?"
+    ],
+    exampleProblem: "Crear un proyecto nuevo y mostrar un mensaje inicial.",
+    exampleSteps: "1. Crear un proyecto.\n2. Identificar el bloque de inicio.\n3. Agregar un bloque de mensaje.\n4. Escribir un texto.\n5. Ejecutar el programa.\n6. Observar el resultado.",
+    exampleBlocks: ["Al iniciar", "Mostrar texto", "Mostrar icono o imagen"],
+    challengeTitle: "Reto: Mi primer programa en Arcade",
+    objective: "Crear un proyecto inicial que muestre un mensaje de bienvenida.",
+    instructions: "1. Ingresa al editor de MakeCode Arcade.\n2. Crea un proyecto nuevo.\n3. Identifica las categorías de bloques.\n4. Programa un mensaje de bienvenida.\n5. Ejecuta el programa.\n6. Comprueba el resultado en el simulador.",
+    extra: "Crear una pantalla de bienvenida con un título y un mensaje adicional.",
+    hints: [
+      "Usa el botón 'Abrir plataforma' en la parte superior si deseas probar MakeCode Arcade.",
+      "En el simulador integrado, lleva al robot hasta la meta para registrar tu sesión.",
+      "Usa 'avanzar ⬆' y 'girar' según el camino."
+    ],
+    goalIcon: "🎮",
+    tools: ["robot_move", "robot_turn_left", "robot_turn_right", "robot_repeat"]
   },
   {
     id: 12,
     level: 2,
-    title: "Tipos de Datos",
-    theory: "No toda la información que guarda una computadora es del mismo tipo. Para procesarla correctamente, los datos se clasifican en tres categorías básicas:\n• Numéricos (Números): Cantidades con las que se puede sumar, restar, multiplicar o dividir (ej. 10, 0, -5, 3.5).\n• Cadenas de texto (Strings): Palabras, frases o símbolos encerrados entre comillas (ej. 'Hola', 'Ana', 'Nivel 1'). No se pueden multiplicar matemáticamente, pero sí unir (concatenar).\n• Booleanos: Datos lógicos que solo pueden tener uno de dos valores posibles: Verdadero (True) o Falso (False).",
-    example: "• Edad: 9 (Número).\n• Nombre: 'Sofía' (Texto).\n• ¿Está lloviendo?: Falso (Booleano).\n• Concatenación: Unir '¡Hola, ' + 'Sofía' produce '¡Hola, Sofía'.",
-    practice: "Programar un asistente interactivo que pregunte el nombre del usuario, guarde la respuesta y muestre un saludo personalizado usando el bloque Unir [ ] y [ ].",
-    extra: "Realizar una segunda pregunta (por ejemplo, sobre su pasatiempo favorito) e incluir ambas respuestas en una misma frase final.",
-    goalIcon: "📘",
-    tools: ["robot_move", "robot_turn_left", "robot_turn_right", "robot_if_path"]
+    title: "Personajes y Escenarios",
+    topic: "Crear personajes y diseñar escenarios",
+    theory: "En un videojuego 2D:\n• Un sprite es un personaje u objeto programable.\n• El escenario es el fondo donde ocurre la acción.\n• Con el editor de imágenes puedes diseñar y personalizar tu propia imagen digital.",
+    dailyExample: "Los actores y la escenografía en una obra de teatro.",
+    questions: [
+      "¿Qué es un sprite?",
+      "¿Para qué sirve un escenario?",
+      "¿Cómo podemos personalizar un personaje?"
+    ],
+    exampleProblem: "Crear un videojuego donde un explorador aparece en un bosque.",
+    exampleSteps: "1. Crear el personaje.\n2. Seleccionar o dibujar su imagen.\n3. Configurar el fondo.\n4. Crear el evento de inicio.\n5. Mostrar el personaje en el escenario.\n6. Ejecutar el videojuego.",
+    exampleBlocks: ["Crear sprite", "Establecer fondo", "Al iniciar", "Mostrar personaje"],
+    challengeTitle: "Reto: Diseña tu primer escenario",
+    objective: "Crear un escenario con un personaje principal.",
+    instructions: "1. Crea un proyecto.\n2. Diseña un personaje.\n3. Selecciona un fondo.\n4. Configura la aparición del personaje.\n5. Ejecuta el videojuego.\n6. Comprueba que el personaje aparece correctamente.",
+    extra: "Agregar un segundo personaje que represente un objeto o elemento del escenario.",
+    hints: [
+      "Identifica el punto de inicio y la meta.",
+      "Usa giros para orientar al robot antes de avanzar.",
+      "Asegúrate de no dejar bloques sueltos."
+    ],
+    goalIcon: "🖼️",
+    tools: ["robot_move", "robot_turn_left", "robot_turn_right", "robot_repeat"]
   },
   {
     id: 13,
     level: 2,
-    title: "Condicionales Simples (Si... entonces)",
-    theory: "Hasta ahora los programas seguían un único camino recto. Un condicional simple permite que el algoritmo tome una decisión y ejecute un bloque de código únicamente si se cumple una condición booleana (Verdadero). Si la condición es Falsa, el programa simplemente ignora esas instrucciones y continúa.\n\nEstructura: Si <condición> entonces [acción]",
-    example: "• En la vida real: Si está lloviendo, entonces abre el paraguas. (Si no llueve, no haces nada).\n• En un videojuego: Si el personaje toca una moneda, entonces suma 1 punto y reproduce un sonido.",
-    practice: "Dentro de un bucle Por siempre, colocar el condicional Si <tocando [manzana]?> entonces para sumar 1 a la variable Puntos y ocultar la manzana.",
-    extra: "Añadir un mensaje breve ('¡Muy bien!') que aparezca solo en el instante en que se recoge el objeto.",
-    goalIcon: "🍎",
+    title: "Eventos y Controles del Jugador",
+    topic: "Controlar un videojuego mediante eventos",
+    theory: "Un evento es una acción que dispara código en respuesta al usuario:\n• Eventos de inicio.\n• Eventos de teclado o botones.\n• Diferencia entre movimiento automático y movimiento controlado por el jugador.",
+    dailyExample: "Presionar los botones de un control para hacer saltar a un personaje.",
+    questions: [
+      "¿Qué es un evento?",
+      "¿Qué sucede cuando presionamos un botón?",
+      "¿Cómo podemos controlar un personaje?"
+    ],
+    exampleProblem: "Un personaje se mueve utilizando los controles del simulador.",
+    exampleSteps: "1. Crear un personaje.\n2. Identificar el bloque de control.\n3. Configurar el movimiento.\n4. Ejecutar el videojuego.\n5. Presionar los controles.\n6. Observar el movimiento.",
+    exampleBlocks: ["Mover con botones", "Al presionar botón", "Movimiento del sprite"],
+    challengeTitle: "Reto: Controla a tu personaje",
+    objective: "Programar un personaje que se mueva utilizando los controles del videojuego.",
+    instructions: "1. Crea un personaje.\n2. Configura el movimiento.\n3. Asigna los controles.\n4. Ejecuta el videojuego.\n5. Presiona los diferentes botones.\n6. Comprueba que el personaje responde correctamente.",
+    extra: "Agregar un segundo control para que el personaje realice una acción diferente.",
+    hints: [
+      "Combina 'avanzar ⬆' con giros precisos.",
+      "Verifica cuántas veces debes avanzar en cada tramo.",
+      "Ejecuta para comprobar tu ruta."
+    ],
+    goalIcon: "🕹️",
     tools: ["robot_move", "robot_turn_left", "robot_turn_right", "robot_repeat", "robot_if_path"]
   },
   {
     id: 14,
     level: 2,
-    title: "Condicionales Dobles (Si... entonces... si no)",
-    theory: "A veces no basta con actuar solo cuando la condición es verdadera; también necesitamos definir una respuesta alternativa cuando es falsa. El condicional doble ofrece dos caminos mutuamente excluyentes (el programa siempre tomará uno de los dos, nunca ambos a la vez).\n\nEstructura: Si <condición> entonces [acción A] si no [acción B]",
-    example: "• En la vida real: Si tienes la llave, entonces abres la puerta; si no, tocas el timbre.\n• En una trivia: Si la respuesta del usuario es 'París', entonces decir '¡Correcto!'; si no, decir 'Respuesta incorrecta'.",
-    practice: "Crear una pregunta matemática usando Preguntar [ ] y esperar y evaluar el resultado con un bloque Si... entonces... si no.",
-    extra: "Sumar 1 a Puntos cuando el usuario acierte y restar 1 a la variable Vidas cuando se equivoque.",
-    goalIcon: "💎",
-    tools: ["robot_move", "robot_turn_left", "robot_turn_right", "robot_repeat", "robot_if_else_path"]
+    title: "Coordenadas y Movimiento",
+    topic: "Ubicación de personajes mediante coordenadas X e Y",
+    theory: "Las coordenadas indican la posición exacta de un personaje en pantalla:\n• Eje horizontal X (izquierda / derecha).\n• Eje vertical Y (arriba / abajo).\n• Límites del escenario y ubicación inicial.",
+    dailyExample: "Encontrar una casilla en un tablero usando su fila y su columna.",
+    questions: [
+      "¿Qué representa el eje X?",
+      "¿Qué representa el eje Y?",
+      "¿Cómo podemos cambiar la posición de un personaje?"
+    ],
+    exampleProblem: "Colocar un personaje en el centro del escenario y moverlo hacia una posición determinada.",
+    exampleSteps: "1. Crear un personaje.\n2. Identificar su posición inicial.\n3. Observar los valores X e Y.\n4. Modificar su posición.\n5. Ejecutar el programa.\n6. Comprobar el desplazamiento.",
+    exampleBlocks: ["Establecer posición X", "Establecer posición Y", "Cambiar X", "Cambiar Y"],
+    challengeTitle: "Reto: Ubica al personaje",
+    objective: "Controlar la ubicación de un personaje mediante coordenadas.",
+    instructions: "1. Crea un personaje.\n2. Configura su posición inicial.\n3. Cambia el valor de X.\n4. Modifica el valor de Y.\n5. Ejecuta el videojuego.\n6. Observa cómo cambia su ubicación.",
+    extra: "Programar el desplazamiento del personaje entre tres posiciones diferentes.",
+    hints: [
+      "Observa cómo cada 'avanzar ⬆' cambia la coordenada X o Y del robot.",
+      "Usa 'repetir' si tienes que moverte varias casillas seguidas.",
+      "Comprueba no salirte del camino."
+    ],
+    goalIcon: "🎯",
+    tools: ["robot_move", "robot_turn_left", "robot_turn_right", "robot_repeat"]
   },
   {
     id: 15,
     level: 2,
-    title: "Operadores Matemáticos y Relacionales",
-    theory: "Los operadores son herramientas que permiten transformar o comparar datos:\n• Operadores matemáticos: Realizan cálculos (+ suma, - resta, * multiplicación, / división y módulo que calcula el residuo de una división).\n• Operadores relacionales: Comparan dos valores y siempre devuelven un resultado booleano (Verdadero o Falso):\n  - > (Mayor que)\n  - < (Menor que)\n  - = (Igual a)",
-    example: "• 10 > 5 devuelve Verdadero.\n• 3 = 7 devuelve Falso.\n• 10 módulo 2 es 0 (sirve para saber si un número es par).",
-    practice: "Programar el sistema de una tienda virtual: solo se puede comprar un objeto si Monedas > 4. Si la condición se cumple, se restan 5 monedas al saldo.",
-    extra: "Utilizar la rama si no para informar al usuario cuántas monedas le faltan para realizar la compra.",
-    goalIcon: "🧪",
-    tools: ["robot_move", "robot_turn_left", "robot_turn_right", "robot_repeat", "robot_if_else_path"]
+    title: "Colisiones e Interacciones",
+    topic: "¿Cómo interactúan los personajes y objetos?",
+    theory: "Una colisión ocurre cuando dos sprites entran en contacto en el escenario.\n• Detección de contacto.\n• Acciones al tocar un objeto.\n• Recolección de elementos y respuesta del videojuego.",
+    dailyExample: "Un jugador que atrapa una pelota con sus manos.",
+    questions: [
+      "¿Qué es una colisión?",
+      "¿Qué sucede cuando dos personajes se encuentran?",
+      "¿Cómo podemos detectar que un objeto fue recogido?"
+    ],
+    exampleProblem: "Un personaje recoge una moneda cuando entra en contacto con ella.",
+    exampleSteps: "1. Crear un personaje.\n2. Crear una moneda.\n3. Detectar el contacto entre ambos.\n4. Programar una acción.\n5. Ocultar o retirar la moneda.\n6. Ejecutar el videojuego.",
+    exampleBlocks: ["Al ocurrir una superposición", "Sprite", "Destruir sprite", "Mostrar efecto o sonido"],
+    challengeTitle: "Reto: Recoge las monedas",
+    objective: "Crear un videojuego donde el personaje recolecte objetos mediante colisiones.",
+    instructions: "1. Crea un personaje.\n2. Crea tres monedas.\n3. Configura el movimiento.\n4. Detecta el contacto entre el personaje y las monedas.\n5. Programa la acción de recoger.\n6. Comprueba que los objetos desaparecen al recogerlos.",
+    extra: "Agregar un objeto especial que produzca una reacción diferente cuando el personaje lo toque.",
+    hints: [
+      "Lleva al robot hasta la moneda para simular la colisión.",
+      "Puedes usar un bucle 'repetir' para ahorrar bloques.",
+      "Verifica la dirección antes de cada movimiento."
+    ],
+    goalIcon: "🪙",
+    tools: ["robot_move", "robot_turn_left", "robot_turn_right", "robot_repeat", "robot_if_path"]
   },
   {
     id: 16,
     level: 2,
-    title: "Operadores Lógicos (Y, O, NO)",
-    theory: "Cuando necesitamos evaluar más de una condición al mismo tiempo, combinamos expresiones booleanas usando operadores lógicos:\n• Y (AND): El resultado es verdadero solo si ambas condiciones son verdaderas.\n• O (OR): El resultado es verdadero si al menos una de las condiciones es verdadera.\n• NO (NOT): Invierte el resultado (lo verdadero se vuelve falso y viceversa).",
-    example: "• Operador Y: Para entrar a la montaña rusa debes tener altura > 120 Y boleto = Verdadero.\n• Operador O: Puedes pagar con efectivo = Verdadero O tarjeta = Verdadero.\n• Operador NO: Avanza mientras NO <tocando la pared>.",
-    practice: "Programar una puerta secreta que solo se abra si el jugador cumple dos requisitos a la vez: <Llave = 1> Y <Nivel > 1>.",
-    extra: "Programar un peligro ambiental donde el jugador pierda una vida si toca el agua O toca el fuego.",
-    goalIcon: "🔐",
+    title: "Variables y Sistema de Puntuación",
+    topic: "Guardar y modificar información mediante variables",
+    theory: "Una variable permite guardar información que puede cambiar mientras se ejecuta el juego.\n• Nombre de la variable y valor inicial.\n• Incrementar y disminuir valores.\n• Uso de variables numéricas para sistemas de puntuación.",
+    dailyExample: "El marcador de goles en un partido de fútbol.",
+    questions: [
+      "¿Qué es una variable?",
+      "¿Por qué debemos asignarle un valor inicial?",
+      "¿Cómo podemos aumentar una puntuación?"
+    ],
+    exampleProblem: "Un videojuego donde el jugador gana puntos al recoger monedas.",
+    exampleSteps: "1. Crear la variable Puntos.\n2. Inicializarla en cero.\n3. Detectar cuando se recoge una moneda.\n4. Sumar un punto.\n5. Mostrar la puntuación.\n6. Comprobar el resultado.",
+    exampleBlocks: ["Establecer variable", "Cambiar variable", "Mostrar puntuación", "Al ocurrir una superposición"],
+    challengeTitle: "Reto: Crea un contador de puntos",
+    objective: "Crear un sistema de puntuación que aumente cada vez que el personaje recolecta un objeto.",
+    instructions: "1. Crea la variable Puntos.\n2. Configura su valor inicial en cero.\n3. Crea los objetos recolectables.\n4. Programa las colisiones.\n5. Aumenta un punto por cada objeto recogido.\n6. Muestra la puntuación en pantalla.",
+    extra: "Crear una segunda variable llamada Bonificación y aumentar dos puntos cuando se recoja un objeto especial.",
+    hints: [
+      "Recuerda llegar a la meta usando la ruta más corta.",
+      "Puedes combinar 'repetir' con 'avanzar ⬆'.",
+      "Asegúrate de conectar todos los bloques."
+    ],
+    goalIcon: "💯",
     tools: ["robot_move", "robot_turn_left", "robot_turn_right", "robot_repeat", "robot_if_else_path"]
   },
   {
     id: 17,
     level: 2,
-    title: "Bucle Condicional (Repetir hasta que)",
-    theory: "Existen situaciones en las que no sabemos de antemano cuántas repeticiones serán necesarias para completar una tarea. Para estos casos utilizamos el bucle controlado por condición: Repetir hasta que <condición>. El ciclo continuará ejecutándose mientras la condición sea falsa y se detendrá exactamente en el momento en que se vuelva verdadera.",
-    example: "• Bucle finito: 'Camina 10 pasos.'\n• Bucle condicional: 'Camina hasta que llegues a la puerta.'",
-    practice: "Hacer que una abeja avance hacia la derecha utilizando Repetir hasta que <tocando [flor]?> y que diga '¡Llegué!' al salir del bucle.",
-    extra: "Combinar el desplazamiento con un cambio de disfraz dentro del mismo bucle para que mueva sus alas durante el vuelo.",
-    goalIcon: "🌻",
+    title: "Condicionales y Reglas del Videojuego",
+    topic: "Crear reglas mediante condiciones",
+    theory: "Los condicionales permiten programar las reglas del juego:\n• Si... entonces y Si... entonces... si no.\n• Comparación de valores: mayor que (>), menor que (<) e igual a (=).\n• Resultados verdaderos y falsos.",
+    dailyExample: "Solo puedes abrir una puerta cerrada si tienes la llave.",
+    questions: [
+      "¿Qué es un condicional?",
+      "¿Qué diferencia existe entre si y si no?",
+      "¿Cómo podemos comprobar si un jugador tiene suficientes puntos?"
+    ],
+    exampleProblem: "Un personaje necesita cinco monedas para abrir una puerta.",
+    exampleSteps: "1. Crear la variable Puntos.\n2. Establecer un valor inicial.\n3. Obtener las monedas.\n4. Comprobar si Puntos es mayor o igual a cinco.\n5. Si se cumple, abrir la puerta.\n6. Si no se cumple, mostrar un mensaje.",
+    exampleBlocks: ["Si", "Si... si no", "Comparación", "Variable", "Mostrar mensaje"],
+    challengeTitle: "Reto: Abre la puerta secreta",
+    objective: "Crear una regla que permita abrir una puerta cuando se cumpla una condición.",
+    instructions: "1. Crea una variable Puntos.\n2. Configura un personaje.\n3. Crea una puerta.\n4. Programa una condición.\n5. Comprueba si el jugador tiene cinco puntos.\n6. Si cumple la condición, permite abrir la puerta.\n7. Si no cumple, muestra un mensaje.",
+    extra: "Incorporar una segunda puerta que necesite una cantidad diferente de puntos.",
+    hints: [
+      "Usa el bloque 'si hay camino adelante / si no'.",
+      "Colócalo dentro de un bucle 'repetir' para revisar cada casilla.",
+      "En 'si no', gira hacia el lado libre."
+    ],
+    goalIcon: "🚪",
     tools: ["robot_move", "robot_turn_left", "robot_turn_right", "robot_repeat", "robot_if_else_path"]
   },
   {
     id: 18,
     level: 2,
-    title: "Eventos de Mensajería (Broadcast)",
-    theory: "En proyectos con varios personajes o escenarios, los objetos necesitan comunicarse y coordinarse entre sí. La mensajería (o broadcast) funciona como una señal invisible enviada a todo el programa: un objeto emite un mensaje con un nombre clave y cualquier otro objeto que tenga el bloque Al recibir [mensaje] reaccionará al instante.",
-    example: "Cuando el árbitro hace sonar el silbato (emite el mensaje '¡Fin del partido!'), todos los jugadores se detienen, el cronómetro se apaga y el marcador muestra el resultado final al mismo tiempo.",
-    practice: "Programar un botón de Nivel 2 que, al ser presionado, envíe el mensaje 'CambiarNivel'. El escenario recibe el mensaje para cambiar el fondo y el propio botón se oculta.",
-    extra: "Hacer que un personaje enemigo también escuche 'CambiarNivel' para aumentar su velocidad de movimiento.",
-    goalIcon: "🔔",
+    title: "Temporizadores y Control del Tiempo",
+    topic: "Controlar el tiempo en un videojuego",
+    theory: "Un temporizador mide el tiempo disponible en una partida.\n• Cuenta regresiva.\n• Esperar una cantidad de segundos.\n• Eventos temporizados y tiempo límite en un videojuego.",
+    dailyExample: "El cronómetro que marca el final de un partido o de una prueba.",
+    questions: [
+      "¿Qué es un temporizador?",
+      "¿Para qué sirve una cuenta regresiva?",
+      "¿Qué sucede cuando el tiempo llega a cero?"
+    ],
+    exampleProblem: "Un jugador debe recoger objetos antes de que termine una cuenta regresiva.",
+    exampleSteps: "1. Crear una variable Tiempo.\n2. Establecer un valor inicial.\n3. Iniciar el temporizador.\n4. Disminuir el tiempo.\n5. Comprobar cuándo llega a cero.\n6. Finalizar el juego.",
+    exampleBlocks: ["Variable Tiempo", "Esperar", "Repetir", "Cambiar variable", "Si", "Detener juego"],
+    challengeTitle: "Reto: Juega contra el tiempo",
+    objective: "Crear un videojuego donde el jugador tenga un tiempo limitado para recoger objetos.",
+    instructions: "1. Crear un personaje.\n2. Crear objetos recolectables.\n3. Crear la variable Tiempo.\n4. Establecer un tiempo inicial.\n5. Programar la cuenta regresiva.\n6. Permitir que el personaje recoja objetos.\n7. Finalizar el juego cuando el tiempo llegue a cero.",
+    extra: "Mostrar un mensaje diferente cuando el jugador consiga una puntuación determinada antes de terminar el tiempo.",
+    hints: [
+      "Usa bucles para hacer tu código más rápido y limpio.",
+      "Observa el camino antes de ejecutar.",
+      "Conecta todas las piezas en una sola torre."
+    ],
+    goalIcon: "⏱️",
     tools: ["robot_move", "robot_turn_left", "robot_turn_right", "robot_repeat", "robot_if_path"]
   },
   {
     id: 19,
     level: 2,
-    title: "Números Aleatorios",
-    theory: "En informática, la aleatoriedad (técnicamente pseudoaleatoriedad) permite generar un número impredecible dentro de un rango mínimo y máximo. Es una herramienta esencial en videojuegos y simulaciones para evitar que todas las partidas sean exactamente iguales.",
-    example: "• El lanzamiento de un dado se simula con Número al azar entre [1] y [6].\n• Para que un objeto aparezca en cualquier punto horizontal de una pantalla de 400 píxeles de ancho centrada en 0, usamos Número al azar entre [-200] y [200].",
-    practice: "Hacer que una fruta aparezca en la parte superior de la pantalla (Y: 160) pero con una coordenada X aleatoria en cada repetición.",
-    extra: "Hacer que la fruta caiga verticalmente y, al tocar el suelo, vuelva a subir a una nueva posición X aleatoria.",
-    goalIcon: "🎁",
+    title: "Aleatoriedad, Enemigos y Obstáculos",
+    topic: "Crear elementos que aparecen en lugares diferentes",
+    theory: "Un número aleatorio genera un valor impredecible dentro de un rango.\n• Objetos y enemigos en diferentes posiciones.\n• Movimiento automático y colisiones.\n• Pérdida de vidas y dificultad del videojuego.",
+    dailyExample: "Lanzar un dado para saber qué número saldrá en un juego de mesa.",
+    questions: [
+      "¿Qué significa aleatorio?",
+      "¿Por qué los objetos pueden aparecer en diferentes posiciones?",
+      "¿Qué sucede cuando el personaje toca un enemigo?"
+    ],
+    exampleProblem: "Un objeto aparece en una posición aleatoria cada vez que inicia una nueva ronda.",
+    exampleSteps: "1. Crear el objeto.\n2. Identificar los límites del escenario.\n3. Generar una posición aleatoria.\n4. Colocar el objeto.\n5. Repetir el proceso.\n6. Comprobar el resultado.",
+    exampleBlocks: ["Número aleatorio", "Establecer posición", "Crear sprite", "Por siempre", "Si", "Colisión"],
+    challengeTitle: "Reto: Evita los obstáculos",
+    objective: "Crear un videojuego con obstáculos que aparecen en diferentes posiciones.",
+    instructions: "1. Crea un personaje.\n2. Crea un obstáculo.\n3. Configura una posición aleatoria.\n4. Programa la aparición del obstáculo.\n5. Detecta las colisiones.\n6. Configura la pérdida de vidas.\n7. Ejecuta el videojuego.",
+    extra: "Aumentar progresivamente la dificultad del videojuego mediante la velocidad o frecuencia de aparición de los obstáculos.",
+    hints: [
+      "Esquiva las paredes grises del mapa.",
+      "Prueba usando un condicional dentro de un bucle.",
+      "Revisa cada giro antes de pulsar Ejecutar."
+    ],
+    goalIcon: "🎲",
     tools: ["robot_move", "robot_turn_left", "robot_turn_right", "robot_repeat", "robot_if_else_path"]
   },
   {
     id: 20,
     level: 2,
-    title: "Proyecto Integrador Nivel 2 — Videojuego de Recolección",
-    theory: "La mayoría de los videojuegos se organizan mediante una Máquina de Estados Finitos, que divide la experiencia en fases claras:\n1. Estado Inicio: Muestra el título, instrucciones y botón de jugar; reinicia las variables.\n2. Estado Jugando: Activa los controles, la aparición aleatoria de objetos y la suma/resta de puntos y vidas.\n3. Estado Fin (Game Over): Se activa cuando Vidas = 0; detiene el movimiento y muestra el puntaje final.",
-    example: "Ejemplo de flujo de variables:\nAl iniciar: Puntos = 0, Vidas = 3.\nDurante el juego: Si atrapa una fruta → Puntos + 1. Si la fruta cae al suelo → Vidas - 1.\nCondición de fin: Si Vidas = 0 → Enviar mensaje 'GameOver'.",
-    practice: "Construir un videojuego completo ('Atrapa la Fruta') que integre: 1. Canasta controlada por teclado. 2. Frutas que caen desde coordenadas X aleatorias. 3. Contadores visibles de Puntos y Vidas. 4. Pantalla de Game Over cuando Vidas = 0.",
-    extra: "Optimizar la estructura lógica utilizando bloques condicionales y repeticiones.",
+    title: "Proyecto Integrador del Nivel 2",
+    topic: "Planificación y desarrollo de un videojuego completo",
+    theory: "Un videojuego completo reúne:\n• Personajes, escenarios y controles.\n• Eventos, variables y puntuación.\n• Colisiones, condiciones y temporizadores.\n• Reglas de victoria, derrota y pruebas.",
+    dailyExample: "Un videojuego donde un personaje recoge frutas, evita enemigos y consigue puntos antes de que termine el tiempo.",
+    questions: [
+      "¿Qué elementos componen un videojuego completo?",
+      "¿Cómo se relacionan las variables con la victoria o derrota?",
+      "¿Por qué es importante probar el juego antes de publicarlo?"
+    ],
+    exampleProblem: "Proyecto modelo: Atrapa los objetos.",
+    exampleSteps: "1. El jugador controla un personaje.\n2. Los objetos aparecen en el escenario.\n3. El jugador recoge objetos.\n4. Cada objeto aumenta la puntuación.\n5. Los obstáculos provocan pérdida de vidas.\n6. El tiempo controla la duración.\n7. El juego termina por victoria o derrota.",
+    exampleBlocks: ["Sprites", "Controles", "Variables", "Colisiones", "Condiciones", "Temporizador"],
+    challengeTitle: "PROYECTO: ATRAPA LOS OBJETOS",
+    objective: "Desarrollar un videojuego 2D utilizando los conceptos aprendidos durante el nivel.",
+    instructions: "1. Crear un escenario.\n2. Crear un personaje principal.\n3. Configurar los controles.\n4. Crear objetos recolectables.\n5. Programar las colisiones.\n6. Crear una variable Puntos y mostrarla.\n7. Incorporar al menos una condición y un temporizador.\n8. Establecer una condición de victoria o derrota.",
+    extra: "Agregar un enemigo con movimiento automático, vidas y un sistema de dificultad progresiva.",
+    hints: [
+      "Usa el enlace de MakeCode Arcade para armar tu juego completo.",
+      "Resuelve el reto del simulador para completar el Nivel 2.",
+      "¡Felicidades por llegar a la sesión 20!"
+    ],
     goalIcon: "🍓",
     tools: ["robot_move", "robot_turn_left", "robot_turn_right", "robot_repeat", "robot_if_else_path"]
   },
 
-  // ================= NIVEL 3 =================
+  // ================= NIVEL 3: MINECRAFT MAKECODE =================
   {
     id: 21,
     level: 3,
-    title: "Listas (Arreglos / Arrays)",
-    theory: "Cuando necesitamos guardar muchos datos relacionados (por ejemplo, 20 puntajes o los objetos de una mochila), crear 20 variables distintas sería muy desordenado. Una lista (o arreglo) permite almacenar múltiples valores bajo un solo nombre, organizados en casilleros numerados.\n\nConceptos clave de una lista:\n• Índice: El número de posición que ocupa cada elemento (1, 2, 3...).\n• Longitud: La cantidad total de elementos guardados en la lista actualmente.\n• Operaciones básicas: Añadir al final, insertar en una posición, eliminar un elemento y leer un elemento según su índice.",
-    example: "Lista Inventario:\n• Posición 1: 'Llave dorada'\n• Posición 2: 'Poción'\n• Posición 3: 'Mapa'\nLongitud de la lista = 3.",
-    practice: "Crear una lista llamada Inventario y programar que, cada vez que el personaje toque un objeto coleccionable, su nombre se añada a la lista.",
-    extra: "Asegurarse de que la lista se vacíe por completo (Eliminar todos de [Inventario]) al reiniciar el juego.",
-    goalIcon: "🎒",
+    title: "Conociendo Minecraft MakeCode",
+    topic: "Introducción a la programación en Minecraft MakeCode",
+    theory: "Minecraft MakeCode permite programar en un mundo virtual 3D.\n• Interfaz del editor y categorías de bloques.\n• Eventos, chat y comandos.\n• Ejecución de programas.\n• Introducción al agente de Minecraft.",
+    dailyExample: "Usar un asistente virtual que obedece órdenes escritas por ti.",
+    questions: [
+      "¿Qué es Minecraft MakeCode?",
+      "¿Qué podemos programar en Minecraft?",
+      "¿Para qué sirve un evento?"
+    ],
+    exampleProblem: "Crear un comando que muestre un mensaje en el mundo.",
+    exampleSteps: "1. Abrir el entorno compatible.\n2. Crear un proyecto.\n3. Seleccionar un evento de chat.\n4. Configurar una palabra de activación.\n5. Agregar una instrucción de mensaje.\n6. Ejecutar el programa.\n7. Comprobar el resultado.",
+    exampleBlocks: ["Al escribir comando en el chat", "Mostrar mensaje", "Ejecutar instrucción"],
+    challengeTitle: "Reto: Mi primer comando",
+    objective: "Crear un comando personalizado que ejecute una acción en Minecraft.",
+    instructions: "1. Crea un nuevo proyecto.\n2. Selecciona el evento de chat.\n3. Configura el nombre del comando.\n4. Agrega un bloque para mostrar un mensaje.\n5. Ejecuta el comando.\n6. Comprueba que aparece el mensaje.",
+    extra: "Crear dos comandos diferentes que muestren mensajes distintos.",
+    hints: [
+      "Abre Minecraft MakeCode con el enlace superior si dispones de una versión compatible.",
+      "En el simulador integrado, lleva al robot hasta la meta para registrar la sesión.",
+      "Usa 'avanzar ⬆' y 'girar' según corresponda."
+    ],
+    goalIcon: "⛏️",
     tools: ["robot_move", "robot_turn_left", "robot_turn_right", "robot_repeat", "robot_if_else_path"]
   },
   {
     id: 22,
     level: 3,
-    title: "Recorrido de Listas e Iteradores",
-    theory: "Recorrer una lista significa visitar cada uno de sus elementos desde el primero hasta el último para leerlos, sumarlos, filtrarlos o buscar un valor específico. Para hacerlo automáticamente, combinamos un bucle con una variable llamada iterador (o índice) que empieza en 1 y aumenta de 1 en 1 hasta alcanzar la longitud de la lista.",
-    example: "Algoritmo para sumar una lista de 4 números [5, 10, 3, 2]:\n1. Total = 0, índice = 1.\n2. Repetir (longitud de lista) veces:\n   • Total = Total + elemento (índice) de [lista]\n   • índice = índice + 1\nResultado final: Total = 20.",
-    practice: "Crear una lista con 5 calificaciones y usar un iterador para que el personaje las lea y muestre una por una.",
-    extra: "Modificar el recorrido usando un condicional Si > para descubrir y mostrar cuál es el número más alto guardado en la lista.",
-    goalIcon: "🔍",
-    tools: ["robot_move", "robot_turn_left", "robot_turn_right", "robot_repeat", "robot_if_else_path"]
+    title: "El Agente: Movimiento y Orientación",
+    topic: "Controlar un agente mediante instrucciones",
+    theory: "El agente es un robot programable dentro de Minecraft.\n• Movimiento hacia adelante y hacia atrás.\n• Giros y orientación.\n• Distancia de desplazamiento.\n• Secuencia de movimientos y automatización de recorridos.",
+    dailyExample: "Programar un robot aspiradora para que recorra una habitación.",
+    questions: [
+      "¿Qué es el agente?",
+      "¿Qué instrucciones permiten moverlo?",
+      "¿Por qué debemos indicar correctamente su dirección?"
+    ],
+    exampleProblem: "Un agente debe avanzar, girar y regresar a su posición inicial.",
+    exampleSteps: "1. Activar el agente.\n2. Indicar la dirección.\n3. Programar el avance.\n4. Realizar un giro.\n5. Programar el regreso.\n6. Ejecutar el algoritmo.",
+    exampleBlocks: ["Agente mover", "Agente girar", "Agente avanzar", "Agente retroceder"],
+    challengeTitle: "Reto: Guía al agente",
+    objective: "Programar un recorrido utilizando instrucciones de movimiento.",
+    instructions: "1. Identifica la posición del agente.\n2. Programa un desplazamiento.\n3. Incorpora un giro.\n4. Programa un segundo desplazamiento.\n5. Ejecuta el programa.\n6. Comprueba que el agente llegue al destino.",
+    extra: "Programar un recorrido que forme un cuadrado utilizando instrucciones de movimiento.",
+    hints: [
+      "Recuerda que un giro cambia la orientación del agente.",
+      "Combina 'avanzar ⬆' con bucles si el tramo es largo.",
+      "Comprueba tu ruta paso a paso."
+    ],
+    goalIcon: "🤖",
+    tools: ["robot_move", "robot_turn_left", "robot_turn_right", "robot_repeat"]
   },
   {
     id: 23,
     level: 3,
-    title: "Funciones y Bloques Personalizados (Modularidad)",
-    theory: "La modularidad consiste en dividir un problema grande en subproblemas pequeños y manejables. En programación por bloques, esto se logra creando funciones o bloques personalizados. Una vez que defines un bloque nuevo con un conjunto de instrucciones internas, puedes llamarlo (usarlo) tantas veces como necesites con una sola pieza.\n\nVentajas principales:\n• Abstracción: Simplifica la lectura del programa principal.\n• Reutilización: Evita copiar y pegar la misma pila de bloques en varios lugares.\n• Mantenimiento: Si deseas mejorar una acción, solo la editas dentro de su definición.",
-    example: "En lugar de repetir 5 bloques cada vez que un personaje debe saltar, creamos el bloque Saltar que contiene: subir en Y, esperar un instante y bajar en Y.",
-    practice: "Definir un bloque personalizado llamado Celebrar (que haga girar al personaje, cambiar de color y decir '¡Bien!') y llamarlo al presionar una tecla.",
-    extra: "Reutilizar el mismo bloque Celebrar dentro del condicional que ocurre cuando el jugador alcanza 5 puntos.",
-    goalIcon: "⚙️",
-    tools: ["robot_move", "robot_turn_left", "robot_turn_right", "robot_repeat", "robot_if_else_path"]
+    title: "Coordenadas Tridimensionales X, Y y Z",
+    topic: "Ubicar objetos y agentes en un espacio tridimensional",
+    theory: "En un mundo 3D necesitamos tres coordenadas:\n• Eje X: dirección horizontal.\n• Eje Y: altura.\n• Eje Z: profundidad.\n• Coordenadas absolutas y relativas.",
+    dailyExample: "Ubicar un apartamento en una ciudad: calle (X), piso (Y) y avenida (Z).",
+    questions: [
+      "¿Qué representa el eje X?",
+      "¿Qué representa el eje Y?",
+      "¿Qué representa el eje Z?",
+      "¿Cómo podemos indicar una ubicación exacta?"
+    ],
+    exampleProblem: "Colocar un bloque en una posición determinada del mundo virtual.",
+    exampleSteps: "1. Identificar las coordenadas iniciales.\n2. Seleccionar el bloque.\n3. Establecer los valores X, Y y Z.\n4. Ejecutar la instrucción.\n5. Observar dónde aparece el bloque.\n6. Modificar una coordenada para comprobar cómo cambia la ubicación.",
+    exampleBlocks: ["Posición", "Coordenadas X, Y y Z", "Colocar bloque", "Agente establecer posición"],
+    challengeTitle: "Reto: Construye en las coordenadas indicadas",
+    objective: "Colocar bloques en diferentes posiciones del mundo virtual.",
+    instructions: "1. Identifica las coordenadas indicadas.\n2. Selecciona un tipo de bloque.\n3. Configura X, Y y Z.\n4. Programa la colocación.\n5. Ejecuta el algoritmo.\n6. Comprueba las ubicaciones.",
+    extra: "Construir una figura utilizando cinco posiciones diferentes.",
+    hints: [
+      "Observa el plano del simulador antes de ejecutar.",
+      "Usa 'avanzar ⬆' y giros para llegar a la meta.",
+      "Evita dejar bloques sueltos."
+    ],
+    goalIcon: "🧊",
+    tools: ["robot_move", "robot_turn_left", "robot_turn_right", "robot_repeat"]
   },
   {
     id: 24,
     level: 3,
-    title: "Parámetros y Argumentos",
-    theory: "Una función se vuelve mucho más poderosa cuando puede recibir datos de entrada para adaptarse a distintas situaciones.\n• Parámetro: Es la variable de entrada que se define dentro del título del bloque personalizado (por ejemplo, lados o tamaño).\n• Argumento: Es el valor real que le entregamos cuando usamos ese bloque (por ejemplo, 3 y 100).",
-    example: "Definición: DibujarPoligono (lados, tamaño)\n• Repetir (lados) veces:\n  - Mover (tamaño) pasos\n  - Girar (360 / lados) grados\nAl llamar a DibujarPoligono (4, 80) dibuja un cuadrado mediano; al llamar a DibujarPoligono (8, 40) dibuja un octágono pequeño.",
-    practice: "Crear el bloque DibujarPoligono (lados, tamaño) utilizando la fórmula 360 / lados para el ángulo de giro.",
-    extra: "Llamar al bloque tres veces seguidas con distintos argumentos para dibujar un triángulo, un cuadrado y un pentágono en la misma pantalla.",
-    goalIcon: "🎨",
-    tools: ["robot_move", "robot_turn_left", "robot_turn_right", "robot_repeat", "robot_if_else_path"]
+    title: "Construcción mediante Instrucciones",
+    topic: "Automatizar la colocación y modificación de bloques",
+    theory: "Podemos construir automáticamente:\n• Colocar, retirar y reemplazar bloques.\n• Seleccionar materiales.\n• Secuencia de construcción y posición de las estructuras.",
+    dailyExample: "Un albañil que coloca ladrillos uno al lado del otro siguiendo un plano.",
+    questions: [
+      "¿Cómo podemos colocar un bloque mediante código?",
+      "¿Qué diferencia existe entre colocar y reemplazar?",
+      "¿Por qué es importante planificar una construcción?"
+    ],
+    exampleProblem: "Construir una pared utilizando instrucciones.",
+    exampleSteps: "1. Seleccionar el material.\n2. Identificar la posición inicial.\n3. Determinar el largo y la altura.\n4. Programar la colocación.\n5. Ejecutar el algoritmo.\n6. Comprobar la pared construida.",
+    exampleBlocks: ["Colocar bloque", "Establecer posición", "Agente colocar bloque", "Retirar bloque"],
+    challengeTitle: "Reto: Construye una pared automática",
+    objective: "Crear un programa que construya una pared mediante instrucciones.",
+    instructions: "1. Selecciona el material.\n2. Define la posición inicial.\n3. Determina el largo de la pared.\n4. Programa la colocación de los bloques.\n5. Ejecuta el algoritmo.\n6. Comprueba el resultado.",
+    extra: "Construir una pared que tenga dos niveles de altura y una abertura para una puerta.",
+    hints: [
+      "Planifica los pasos antes de arrastrar los bloques.",
+      "Usa 'repetir' para no escribir los mismos pasos varias veces.",
+      "Prueba tu código con el botón Ejecutar."
+    ],
+    goalIcon: "🧱",
+    tools: ["robot_move", "robot_turn_left", "robot_turn_right", "robot_repeat"]
   },
   {
     id: 25,
     level: 3,
-    title: "Clonación e Instancias",
-    theory: "En videojuegos y simulaciones es común necesitar decenas de objetos idénticos al mismo tiempo (como balas, asteroides, burbujas o gotas de lluvia). En lugar de duplicar el código en 20 personajes distintos, utilizamos clonación:\n• El personaje original actúa como un molde o plantilla (suele mantenerse oculto).\n• Cada clon es una instancia independiente que nace con el evento Al comenzar como clon y tiene su propio ciclo de vida.\n• Siempre es buena práctica usar Eliminar este clon cuando el objeto deja de ser necesario para no saturar la memoria.",
-    example: "Una nave espacial clona un único objeto llamado Láser cada vez que el jugador presiona la barra espaciadora. Cada clon del láser sube verticalmente hasta tocar el borde superior y se destruye a sí mismo.",
-    practice: "Programar un sistema de disparos usando Crear clon de mí mismo, Al comenzar como clon y Eliminar este clon.",
-    extra: "Crear una lluvia continua de estrellas que caen desde posiciones aleatorias en la parte superior cada 0.5 segundos.",
-    goalIcon: "🛸",
+    title: "Repeticiones y Bucles Anidados",
+    topic: "Construir estructuras utilizando repeticiones",
+    theory: "Un bucle anidado es un bucle dentro de otro bucle:\n• El bucle externo controla las filas.\n• El bucle interno construye cada columna.\n• Permiten crear plataformas y patrones usando muy pocos bloques.",
+    dailyExample: "Llenar una caja de huevos recorriendo cada fila y cada espacio.",
+    questions: [
+      "¿Para qué sirve un bucle?",
+      "¿Qué es un bucle anidado?",
+      "¿Cómo podemos construir una estructura utilizando menos instrucciones?"
+    ],
+    exampleProblem: "Construir una plataforma cuadrada.",
+    exampleSteps: "1. Identificar el tamaño de la plataforma.\n2. Determinar cuántas filas necesita.\n3. Programar el recorrido de cada fila.\n4. Repetir el procedimiento.\n5. Ejecutar la construcción.\n6. Comprobar el resultado.",
+    exampleBlocks: ["Repetir", "Colocar bloque", "Avanzar", "Girar", "Bucles anidados"],
+    challengeTitle: "Reto: Construye una plataforma automática",
+    objective: "Crear una plataforma utilizando bucles.",
+    instructions: "1. Selecciona un material.\n2. Determina el tamaño de la plataforma.\n3. Identifica las instrucciones que se repiten.\n4. Utiliza un bucle para construir una fila.\n5. Utiliza otro bucle para repetir las filas.\n6. Ejecuta el programa y comprueba la estructura.",
+    extra: "Construir una plataforma rectangular con dimensiones diferentes de largo y ancho.",
+    hints: [
+      "Encuentra el patrón que se repite en el camino.",
+      "Usa un bloque 'repetir' para reducir tu código.",
+      "Asegúrate de girar en la dirección correcta."
+    ],
+    goalIcon: "🏗️",
     tools: ["robot_move", "robot_turn_left", "robot_turn_right", "robot_repeat", "robot_if_else_path"]
   },
   {
     id: 26,
     level: 3,
-    title: "Búsqueda Lineal vs. Búsqueda Binaria",
-    theory: "Encontrar un dato específico dentro de una lista es uno de los problemas clásicos de la informática. Existen dos estrategias fundamentales:\n• Búsqueda Lineal: Revisar los elementos uno por uno desde el inicio hasta encontrar el buscado. Funciona en listas desordenadas, pero si la lista es muy grande puede tardar mucho tiempo.\n• Búsqueda Binaria: Requiere que la lista esté ordenada. Consiste en ir siempre al elemento del medio: si el número buscado es mayor, se descarta toda la mitad izquierda; si es menor, se descarta toda la mitad derecha. Es muchísimo más rápida porque divide el problema a la mitad en cada paso.",
-    example: "Para adivinar un número entre 1 y 100:\n• Lineal: En el peor caso necesita hasta 100 intentos.\n• Binaria: En el peor caso necesita como máximo 7 intentos (100 → 50 → 25 → 12 → 6 → 3 → 1).",
-    practice: "Programar el juego 'Adivina mi número' (del 1 al 20): el programa elige un número al azar y le indica al jugador si su intento es 'Más alto' o 'Más bajo' hasta acertar.",
-    extra: "Añadir una variable Intentos para contar e informar en cuántos pasos se logró encontrar el número.",
-    goalIcon: "🔑",
+    title: "Condiciones y Detección de Bloques",
+    topic: "Tomar decisiones según las características del entorno",
+    theory: "El agente puede analizar su entorno:\n• Condiciones Si... entonces y Si... entonces... si no.\n• Detección de bloques e identificación de materiales.\n• Resolución de obstáculos según el resultado.",
+    dailyExample: "Una máquina recicladora que separa plástico y papel automáticamente.",
+    questions: [
+      "¿Qué es una condición?",
+      "¿Cómo podemos identificar un bloque?",
+      "¿Qué sucede cuando una condición no se cumple?"
+    ],
+    exampleProblem: "Un agente debe comprobar si encuentra un bloque determinado antes de realizar una acción.",
+    exampleSteps: "1. Identificar el bloque que debe detectar.\n2. Programar la condición.\n3. Comprobar si el bloque coincide.\n4. Si coincide, ejecutar una acción.\n5. Si no coincide, realizar otra acción.\n6. Ejecutar el programa.",
+    exampleBlocks: ["Si", "Comparación", "Detectar bloque", "Agente", "Colocar bloque"],
+    challengeTitle: "Reto: Identifica y reemplaza bloques",
+    objective: "Programar un agente que identifique un tipo de bloque y realice una acción cuando lo encuentre.",
+    instructions: "1. Selecciona el material que debe identificar.\n2. Configura la condición.\n3. Programa la detección.\n4. Establece la acción cuando se cumpla.\n5. Configura una acción alternativa.\n6. Ejecuta y comprueba.",
+    extra: "Crear un programa que diferencie dos tipos de materiales y realice una acción distinta para cada uno.",
+    hints: [
+      "Utiliza el bloque 'si hay camino adelante / si no'.",
+      "Envuelve tu condicional dentro de un bloque 'repetir'.",
+      "Revisa qué ocurre en cada rama del condicional."
+    ],
+    goalIcon: "🔍",
     tools: ["robot_move", "robot_turn_left", "robot_turn_right", "robot_repeat", "robot_if_else_path"]
   },
   {
     id: 27,
     level: 3,
-    title: "Algoritmo de Ordenamiento Burbuja (Bubble Sort)",
-    theory: "El ordenamiento burbuja es un algoritmo clásico para organizar una lista de números de menor a mayor. Su principio es muy sencillo:\n1. Comparar dos elementos vecinos (posición i y posición i + 1).\n2. Si el de la izquierda es mayor que el de la derecha, intercambiarlos de lugar.\n3. Repetir el recorrido hasta que toda la lista quede ordenada. Se llama burbuja porque los números más grandes flotan poco a poco hacia el final de la lista.\n\nPara intercambiar dos valores sin perder ninguno en el proceso, siempre se necesita una tercera variable auxiliar llamada Temporal.",
-    example: "Ejemplo de intercambio con Temporal:\nSi A = 9 y B = 3:\n1. Temporal = A (Temporal guarda el 9).\n2. A = B (A ahora vale 3).\n3. B = Temporal (B ahora vale 9).",
-    practice: "Practicar el intercambio correcto de dos variables (A y B) utilizando una variable Temporal.",
-    extra: "Aplicar esta misma lógica de comparación e intercambio para ordenar dos casilleros vecinos dentro de una lista de puntajes.",
-    goalIcon: "🥇",
+    title: "Variables y Listas de Materiales",
+    topic: "Almacenar y organizar información",
+    theory: "Una variable guarda un solo dato; una lista almacena muchos datos ordenados en posiciones.\n• Agregar y consultar elementos.\n• Longitud de una lista.\n• Recorrido de listas.",
+    dailyExample: "Una lista de compras con todos los productos que necesitas.",
+    questions: [
+      "¿Qué es una variable?",
+      "¿Qué es una lista?",
+      "¿Para qué sirve guardar varios elementos en una misma lista?"
+    ],
+    exampleProblem: "Crear una lista de materiales necesarios para construir una casa (Madera, Piedra, Cristal, Ladrillos).",
+    exampleSteps: "1. Crear una lista.\n2. Agregar los materiales.\n3. Identificar sus posiciones.\n4. Consultar los elementos.\n5. Recorrer la lista.\n6. Mostrar los materiales.",
+    exampleBlocks: ["Crear lista", "Agregar elemento", "Obtener elemento", "Longitud de lista", "Recorrer lista"],
+    challengeTitle: "Reto: Mi inventario de materiales",
+    objective: "Crear una lista de materiales y mostrar sus elementos mediante programación.",
+    instructions: "1. Crea una lista llamada Materiales.\n2. Agrega cinco materiales.\n3. Programa un recorrido de la lista.\n4. Muestra los elementos.\n5. Ejecuta el programa.\n6. Comprueba que todos los materiales aparecen.",
+    extra: "Agregar dos nuevos materiales y mostrar cuántos elementos contiene la lista.",
+    hints: [
+      "Usa bucles y condicionales para completar el recorrido.",
+      "Verifica que no queden bloques desconectados.",
+      "Pulsa Ejecutar para comprobar tu solución."
+    ],
+    goalIcon: "🎒",
     tools: ["robot_move", "robot_turn_left", "robot_turn_right", "robot_repeat", "robot_if_else_path"]
   },
   {
     id: 28,
     level: 3,
-    title: "Recursividad Visual",
-    theory: "La recursividad ocurre cuando una función o bloque personalizado se llama a sí mismo para resolver una versión más pequeña del mismo problema.\n\nPara que una función recursiva no se ejecute eternamente (lo que causaría un error de desbordamiento de memoria), siempre debe incluir un caso base: una condición que detiene las llamadas recursivas.",
-    example: "Bloque recursivo: Espiral (tamaño)\n• Si <tamaño < 5> entonces → Detener (Caso base).\n• Mover (tamaño) pasos.\n• Girar 90°.\n• Espiral (tamaño - 5) (Llamada recursiva más pequeña).",
-    practice: "Programar el bloque recursivo Espiral (tamaño) con su caso base y ejecutarlo partiendo desde tamaño = 100.",
-    extra: "Cambiar el ángulo de giro de 90° a 85° para observar cómo la recursividad genera un efecto visual de túnel giratorio.",
-    goalIcon: "🌳",
+    title: "Funciones y Bloques Personalizados",
+    topic: "Crear instrucciones reutilizables",
+    theory: "Una función es un bloque personalizado que agrupa varias instrucciones bajo un nombre.\n• Definir y ejecutar una función.\n• Reutilizar instrucciones.\n• División de un problema en tareas y mejor organización del código.",
+    dailyExample: "Un botón rápido en el microondas que realiza varios pasos con un solo toque.",
+    questions: [
+      "¿Qué es una función?",
+      "¿Por qué podemos reutilizar una función?",
+      "¿Qué ventajas tiene organizar un programa en diferentes funciones?"
+    ],
+    exampleProblem: "Crear una función llamada ConstruirPared.",
+    exampleSteps: "1. Crear una función.\n2. Asignarle un nombre.\n3. Incorporar las instrucciones de construcción.\n4. Guardar la definición.\n5. Ejecutar la función.\n6. Utilizarla nuevamente.",
+    exampleBlocks: ["Crear función", "Llamar función", "Repetir", "Colocar bloque", "Movimiento del agente"],
+    challengeTitle: "Reto: Crea tu propia construcción automática",
+    objective: "Crear una función que construya una estructura y pueda reutilizarse.",
+    instructions: "1. Crea una función llamada ConstruirPared.\n2. Agrega las instrucciones de construcción.\n3. Ejecuta la función.\n4. Comprueba el resultado.\n5. Vuelve a llamar la función en otra posición.",
+    extra: "Crear una segunda función llamada ConstruirPiso y utilizar ambas funciones para construir una pequeña habitación.",
+    hints: [
+      "Agrupa los movimientos repetitivos en un bucle 'repetir'.",
+      "Usa el camino más corto y limpio posible.",
+      "Revisa tu programa antes de ejecutar."
+    ],
+    goalIcon: "⚙️",
     tools: ["robot_move", "robot_turn_left", "robot_turn_right", "robot_repeat", "robot_if_else_path"]
   },
   {
     id: 29,
     level: 3,
-    title: "Optimización y Complejidad Básica",
-    theory: "En informática, que un algoritmo funcione no siempre es suficiente; también importa su eficiencia. Dos programas pueden producir exactamente el mismo resultado en pantalla, pero uno puede usar menos memoria y realizar muchos menos pasos internos. A la medida de cómo crece el trabajo de un algoritmo cuando aumentan los datos se le llama complejidad computacional.\n\nOptimizar (o refactorizar) significa mejorar la estructura de un código existente para hacerlo más corto, limpio y rápido sin cambiar lo que hace.",
-    example: "• Código sin optimizar: Escribir 16 bloques seguidos para mover y girar un objeto.\n• Código optimizado: Encapsular el patrón repetitivo en un bucle o función personalizada, reduciendo el programa a 4 o 5 bloques fáciles de entender.",
-    practice: "Analizar un programa proporcionado que funciona correctamente pero contiene 16 bloques redundantes, y reescribirlo usando bucles y funciones para lograr el mismo resultado con 6 bloques o menos.",
-    extra: "Revisar el código de un proyecto anterior propio y proponer al menos una mejora de optimización.",
-    goalIcon: "⏱️",
+    title: "Búsqueda, Optimización y Depuración",
+    topic: "Mejorar los algoritmos y encontrar información",
+    theory: "Optimizar un algoritmo significa reducir instrucciones repetidas para hacerlo más claro y eficiente.\n• Búsqueda de un elemento recorriendo listas y comparando.\n• Identificación de coincidencias.\n• Depuración y eficiencia.",
+    dailyExample: "Encontrar una palabra en un diccionario o tomar el camino más corto a casa.",
+    questions: [
+      "¿Qué significa buscar un elemento?",
+      "¿Cómo podemos encontrar un material dentro de una lista?",
+      "¿Qué significa optimizar un algoritmo?",
+      "¿Por qué debemos corregir errores?"
+    ],
+    exampleProblem: "Buscar un material específico dentro de una lista de elementos.",
+    exampleSteps: "1. Crear una lista de materiales.\n2. Indicar qué material se necesita encontrar.\n3. Recorrer los elementos.\n4. Comparar cada elemento con el buscado.\n5. Mostrar un mensaje cuando exista coincidencia.\n6. Informar cuando no se encuentre.",
+    exampleBlocks: ["Listas", "Recorrer lista", "Comparación", "Si", "Variable de búsqueda", "Mostrar mensaje"],
+    challengeTitle: "Reto: Encuentra el material",
+    objective: "Crear un algoritmo que busque un material dentro de una lista.",
+    instructions: "1. Crea una lista de materiales.\n2. Agrega varios elementos.\n3. Define el material que deseas encontrar.\n4. Recorre la lista y compara los elementos.\n5. Muestra si el material fue encontrado.\n6. Ejecuta y comprueba.",
+    extra: "Analizar un programa de construcción que contiene instrucciones repetidas y mejorarlo utilizando bucles y funciones.",
+    hints: [
+      "Usa el menor número posible de bloques.",
+      "Combina bucles con condicionales si es necesario.",
+      "Asegúrate de llegar a la meta sin chocar."
+    ],
+    goalIcon: "💡",
     tools: ["robot_move", "robot_turn_left", "robot_turn_right", "robot_repeat", "robot_if_else_path"]
   },
   {
     id: 30,
     level: 3,
-    title: "Proyecto Final — Desarrollo de Aplicación Integradora",
-    theory: "Un proyecto de software completo reúne todos los pilares del pensamiento computacional aprendidos a lo largo de los tres niveles:\n1. Descomposición: Dividir la idea en pantallas y reglas claras.\n2. Estructuras de datos: Elegir las variables y listas necesarias.\n3. Lógica y control: Conectar eventos, bucles, condicionales y mensajes.\n4. Modularidad y pruebas: Usar funciones propias y depurar el programa antes de presentarlo.",
-    example: "Opciones de proyecto modelo:\n• Opción A — Trivia Inteligente: Utiliza listas para almacenar preguntas y respuestas, variables para puntaje/vidas y condicionales para evaluar el rendimiento final.\n• Opción B — Defensor del Espacio: Nave controlada con teclado, sistema de clonación para disparos láser, aparición aleatoria de obstáculos y estados de juego (Inicio / Jugando / Game Over).\n• Opción C — Estudio de Arte Geométrico: Panel interactivo con botones que ejecutan funciones con parámetros y trazos recursivos para dibujar figuras complejas.",
-    practice: "Seleccionar una de las tres opciones, planificar su funcionamiento por escrito, construir el programa integrando al menos cinco conceptos clave del curso (eventos, bucles, variables, condicionales, listas o funciones propias) y realizar una prueba completa de depuración.",
-    extra: "¡Felicitaciones! Has completado las 30 sesiones del Manual de Algoritmos y Programación por Bloques.",
+    title: "Proyecto Final del Nivel 3",
+    topic: "Diseño de un proyecto de automatización",
+    theory: "La automatización permite que una computadora o un agente realice tareas complejas siguiendo un algoritmo completo:\n• Coordenadas y movimiento del agente.\n• Construcción automatizada.\n• Repeticiones, condiciones, variables, listas y funciones.\n• Pruebas y depuración.",
+    dailyExample: "Construir automáticamente una pequeña casa utilizando un agente programado.",
+    questions: [
+      "¿Qué es la automatización?",
+      "¿Cómo organizaste las tareas de tu proyecto?",
+      "¿Qué ventajas tuvo usar bucles y funciones?"
+    ],
+    exampleProblem: "Proyecto modelo: Constructor Automático.",
+    exampleSteps: "1. Activar el programa.\n2. Posicionar al agente.\n3. Seleccionar los materiales.\n4. Construir las paredes.\n5. Construir el piso.\n6. Construir el techo.\n7. Finalizar la construcción.",
+    exampleBlocks: ["Agente", "Coordenadas", "Funciones", "Repeticiones", "Condiciones", "Materiales"],
+    challengeTitle: "PROYECTO: CONSTRUCTOR AUTOMÁTICO",
+    objective: "Crear un programa que permita construir una estructura en Minecraft utilizando programación por bloques.",
+    instructions: "1. Crear un evento para iniciar el proyecto.\n2. Programar el movimiento del agente.\n3. Utilizar coordenadas para ubicar la construcción.\n4. Seleccionar los materiales.\n5. Construir una estructura mediante instrucciones.\n6. Utilizar al menos un bucle y una función.\n7. Incorporar una condición.\n8. Ejecutar, comprobar y corregir errores.",
+    extra: "Crear una construcción con piso, cuatro paredes, puerta, ventanas, techo y diferentes materiales.",
+    hints: [
+      "¡Última sesión del curso! Aplica todo lo aprendido en los 3 niveles.",
+      "Usa bucles y condicionales en una sola torre conectada.",
+      "Al llegar a la corona habrás completado las 30 sesiones."
+    ],
     goalIcon: "👑",
     tools: ["robot_move", "robot_turn_left", "robot_turn_right", "robot_repeat", "robot_if_else_path"]
   }
