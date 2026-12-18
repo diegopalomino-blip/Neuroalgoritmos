@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Neurobot Academy - Algoritmos y Programación por Bloques</title>
+  <title>Neurobot Academy - Algoritmos y Pensamiento Computacional</title>
   <link rel="stylesheet" href="style.css" />
 
   <!-- Google Blockly desde CDN -->
@@ -12,64 +12,74 @@
   <script src="https://unpkg.com/blockly/msg/es.js"></script>
 </head>
 <body>
+  <!-- BARRA SUPERIOR -->
   <header class="topbar">
     <div class="brand" id="goHomeBtn" role="button" tabindex="0">
       <span class="logo">🤖</span>
       <h1>Neurobot Academy</h1>
     </div>
     <nav class="top-nav">
-      <button class="nav-btn active" data-view="welcome">Inicio</button>
-      <button class="nav-btn" data-view="levels">Temario (3 Niveles)</button>
-      <button class="nav-btn" id="openLabBtn" data-view="classroom" style="display:none;">Aula Actual</button>
+      <button class="nav-btn active" data-view="welcome" type="button">Inicio</button>
+      <button class="nav-btn" data-view="levels" type="button">Temario (10 Niveles)</button>
+      <button class="nav-btn" id="openLabBtn" data-view="classroom" type="button" style="display:none;">Aula Actual</button>
     </nav>
-    <div class="progress-pill" id="globalProgress">0 / 30 Sesiones</div>
+    <div class="progress-pill" id="globalProgress">0 / 30 Temas</div>
   </header>
 
   <!-- VISTA 1: BIENVENIDA -->
   <main id="view-welcome" class="view active">
     <section class="hero">
       <div class="hero-content">
-        <span class="badge">4.º, 5.º y 6.º de Primaria • 30 sesiones (60 min c/u)</span>
-        <h2>Algoritmos y Programación por Bloques</h2>
+        <span class="badge">10 Niveles Progresivos • 30 Temas • 30 Mapas Únicos (7×7)</span>
+        <h2>Algoritmos y Programación desde Cero</h2>
         <p>
-          Bienvenido a <strong>Neurobot Academy</strong>. Aprende a tu propio ritmo en
-          <strong>30 sesiones</strong> con aprendizaje autónomo dividido en tres fases:
-          <strong>Teoría (10 min)</strong>, <strong>Ejemplos (10 min)</strong> y
-          <strong>Programación (35 min)</strong> + cierre.
+          Bienvenido a <strong>Neurobot Academy</strong>. Aprende a razonar, construir algoritmos,
+          dominar variables, operadores, condiciones, ciclos, diagramas de flujo, pseudocódigo,
+          estructuras de datos y análisis de eficiencia con retos prácticos ligados a cada tema.
         </p>
         <div class="hero-actions">
-          <button id="startCourseBtn" class="btn btn-primary">🚀 Explorar los 3 Niveles</button>
-          <button id="resumeBtn" class="btn btn-secondary">▶ Ir a la Sesión 1</button>
+          <button id="startCourseBtn" class="btn btn-primary" type="button">🚀 Explorar los 10 Niveles</button>
+          <button id="resumeBtn" class="btn btn-secondary" type="button">▶ Ir al Tema 1</button>
         </div>
       </div>
 
-      <!-- Tarjetas interactivas de los 3 niveles -->
+      <!-- Resumen interactivo de etapas del curso -->
       <div class="hero-cards">
         <button class="mini-card" data-open-level="1" type="button">
-          <span>🧱</span>
-          <strong>Nivel 1: Pensamiento Lógico (Sesiones 1–10)</strong>
-          <small>Plataforma: Blockly Games →</small>
-        </button>
-        <button class="mini-card" data-open-level="2" type="button">
-          <span>🎮</span>
-          <strong>Nivel 2: Videojuegos 2D (Sesiones 11–20)</strong>
-          <small>Plataforma: Microsoft MakeCode Arcade →</small>
+          <span>🧠</span>
+          <strong>Niveles 1–2: Lógica y Primeros Algoritmos</strong>
+          <small>Temas 1 al 6 →</small>
         </button>
         <button class="mini-card" data-open-level="3" type="button">
-          <span>⛏️</span>
-          <strong>Nivel 3: Automatización (Sesiones 21–30)</strong>
-          <small>Plataforma: Minecraft MakeCode →</small>
+          <span>📦</span>
+          <strong>Niveles 3–4: Variables, Datos y Operadores</strong>
+          <small>Temas 7 al 12 →</small>
+        </button>
+        <button class="mini-card" data-open-level="5" type="button">
+          <span>🔀</span>
+          <strong>Niveles 5–6: Decisiones y Ciclos</strong>
+          <small>Temas 13 al 18 →</small>
+        </button>
+        <button class="mini-card" data-open-level="7" type="button">
+          <span>📊</span>
+          <strong>Niveles 7–8: Diagramas, Pseudocódigo y Datos</strong>
+          <small>Temas 19 al 24 →</small>
+        </button>
+        <button class="mini-card" data-open-level="9" type="button">
+          <span>🚀</span>
+          <strong>Niveles 9–10: Eficiencia y Proyecto Final</strong>
+          <small>Temas 25 al 30 →</small>
         </button>
       </div>
     </section>
   </main>
 
-  <!-- VISTA 2: SELECTOR DE 3 NIVELES Y 30 SESIONES -->
+  <!-- VISTA 2: SELECTOR DE 10 NIVELES Y 30 TEMAS -->
   <main id="view-levels" class="view">
     <div class="container">
       <div class="section-header">
-        <h2>Temario Completo del Curso (30 Sesiones)</h2>
-        <p>Selecciona un nivel para ver su propósito, plataforma y sus 10 sesiones.</p>
+        <h2>Temario Completo del Curso (30 Temas)</h2>
+        <p>Selecciona un nivel para explorar su objetivo y sus 3 temas con laboratorios propios.</p>
       </div>
       <div id="levelTabs" class="level-tabs"></div>
       <div id="levelBanner" class="level-banner"></div>
@@ -80,25 +90,22 @@
   <!-- VISTA 3: AULA INTERACTIVA (3 PESTAÑAS CON NAVEGACIÓN PROGRESIVA) -->
   <main id="view-classroom" class="view">
     <div class="classroom-header">
-      <button id="backToLevelsBtn" class="btn-back">← Volver al Temario</button>
+      <button id="backToLevelsBtn" class="btn-back" type="button">← Volver al Temario</button>
       <div class="classroom-title">
         <span id="classLevelTag" class="tag">Nivel 1</span>
-        <h2 id="classSessionTitle">1. Introducción a los Algoritmos</h2>
-        <a id="platformLink" class="platform-link" href="#" target="_blank" rel="noopener noreferrer">
-          🌐 Abrir plataforma
-        </a>
+        <h2 id="classSessionTitle">Tema 1. ¿Qué es el pensamiento lógico?</h2>
       </div>
       <div class="classroom-actions">
         <span id="attemptsBadge" class="attempts-badge">Intentos: 0</span>
         <span id="sessionStatusBadge" class="status-badge">🔒 Pendiente</span>
-        <button id="nextSessionBtn" class="btn btn-next" style="display:none;">Ir a la siguiente sesión ➡</button>
+        <button id="nextSessionBtn" class="btn btn-next" type="button" style="display:none;">Ir al siguiente tema ➡</button>
       </div>
     </div>
 
     <div class="class-tabs">
-      <button class="tab-btn active" data-tab="theory">📖 1. Teoría (10 min)</button>
-      <button class="tab-btn locked" data-tab="examples" id="tabBtnExamples" disabled>🔒 2. Ejemplos (10 min)</button>
-      <button class="tab-btn locked" data-tab="practice" id="tabBtnPractice" disabled>🔒 3. Programación (35 min)</button>
+      <button class="tab-btn active" data-tab="theory" type="button">📖 1. Teoría</button>
+      <button class="tab-btn locked" data-tab="examples" id="tabBtnExamples" type="button" disabled>🔒 2. Ejemplo y Pseudocódigo</button>
+      <button class="tab-btn locked" data-tab="practice" id="tabBtnPractice" type="button" disabled>🔒 3. Práctica Interactiva</button>
     </div>
 
     <div class="class-body">
@@ -106,40 +113,48 @@
       <section id="tab-theory" class="tab-panel active">
         <div class="theory-card">
           <div class="section-meta-row">
-            <h3 id="theoryTopicTitle">Tema</h3>
-            <span class="time-pill">⏱ 10 min</span>
+            <h3 id="theoryTopicTitle">¿Qué aprenderás?</h3>
+            <span class="time-pill">Fase 1 de 3</span>
           </div>
 
-          <div id="theoryText" class="theory-content"></div>
+          <div class="goal-box">
+            <strong>🎯 ¿Qué aprenderás?</strong>
+            <div id="learningGoalText" class="theory-content"></div>
+          </div>
 
           <div class="example-box">
-            <strong>💡 Ejemplo de la vida cotidiana</strong>
+            <strong>💡 Descubramos el concepto</strong>
             <div id="theoryExample" class="theory-content"></div>
           </div>
 
+          <div class="content-block">
+            <strong>📚 Aprendamos paso a paso</strong>
+            <div id="theoryText" class="theory-content"></div>
+          </div>
+
           <div class="comprehension-box">
-            <strong>❓ Preguntas de comprensión</strong>
+            <strong>❓ Comprueba tus conocimientos</strong>
             <ol id="theoryQuestions" class="questions-list"></ol>
             <label class="confirm-check">
               <input type="checkbox" id="confirmTheoryCheck" />
-              <span>He leído y comprendido la teoría de esta sesión.</span>
+              <span>He leído y comprendido la teoría de este tema.</span>
             </label>
           </div>
 
           <div class="panel-footer">
-            <button id="toExamplesBtn" class="btn btn-primary" disabled>
-              Siguiente: Ejemplos →
+            <button id="toExamplesBtn" class="btn btn-primary" type="button" disabled>
+              Siguiente: Ejemplo y Pseudocódigo →
             </button>
           </div>
         </div>
       </section>
 
-      <!-- PESTAÑA 2: EJEMPLOS -->
+      <!-- PESTAÑA 2: EJEMPLO RESUELTO, PSEUDOCÓDIGO Y PRUEBA DE ESCRITORIO -->
       <section id="tab-examples" class="tab-panel">
         <div class="theory-card">
           <div class="section-meta-row">
-            <h3>Ejemplo guiado paso a paso</h3>
-            <span class="time-pill">⏱ 10 min</span>
+            <h3>Ejemplo resuelto y representación</h3>
+            <span class="time-pill">Fase 2 de 3</span>
           </div>
 
           <div class="example-problem-box">
@@ -148,12 +163,33 @@
           </div>
 
           <div class="example-steps-box">
-            <strong>🪜 Algoritmo paso a paso</strong>
+            <strong>🪜 Solución paso a paso</strong>
             <div id="exampleSteps" class="theory-content"></div>
           </div>
 
+          <div class="pseudocode-box">
+            <strong>📝 Representemos nuestro algoritmo (Pseudocódigo)</strong>
+            <pre id="examplePseudocode" class="pseudocode-pre"></pre>
+          </div>
+
+          <div class="desk-check-box" id="deskCheckContainer">
+            <strong>🧮 Prueba de escritorio</strong>
+            <div class="table-wrapper">
+              <table class="desk-check-table">
+                <thead>
+                  <tr>
+                    <th>Paso</th>
+                    <th>Estado / Variables</th>
+                    <th>Salida</th>
+                  </tr>
+                </thead>
+                <tbody id="deskCheckBody"></tbody>
+              </table>
+            </div>
+          </div>
+
           <div class="blocks-used-box">
-            <strong>🧱 Bloques utilizados</strong>
+            <strong>🧱 Bloques o conceptos utilizados</strong>
             <ul id="exampleBlocks" class="blocks-list"></ul>
           </div>
 
@@ -161,43 +197,60 @@
             <strong>✅ Comprensión del ejemplo</strong>
             <label class="confirm-check">
               <input type="checkbox" id="confirmExamplesCheck" />
-              <span>He revisado el ejemplo paso a paso y los bloques que se usarán.</span>
+              <span>He revisado el ejemplo paso a paso y el pseudocódigo.</span>
             </label>
           </div>
 
           <div class="panel-footer">
-            <button class="btn btn-secondary" data-goto-tab="theory">← Volver a Teoría</button>
-            <button id="toPracticeBtn" class="btn btn-primary" disabled>
-              Siguiente: Programación →
+            <button class="btn btn-secondary" data-goto-tab="theory" type="button">← Volver a Teoría</button>
+            <button id="toPracticeBtn" class="btn btn-primary" type="button" disabled>
+              Siguiente: Práctica Interactiva →
             </button>
           </div>
         </div>
       </section>
 
-      <!-- PESTAÑA 3: PROGRAMACIÓN -->
+      <!-- PESTAÑA 3: PRÁCTICA INTERACTIVA -->
       <section id="tab-practice" class="tab-panel">
         <div class="lab-layout">
           <div class="stage-panel">
             <div class="stage-hint">
-              <div class="challenge-title"><strong id="labChallengeTitle">Reto</strong></div>
+              <div class="challenge-title"><strong id="labChallengeTitle">Desafío final</strong></div>
               <div><strong>🎯 Objetivo:</strong> <span id="labObjective"></span></div>
+              <div><strong>✅ Condición de meta:</strong> <span id="labConditionText"></span></div>
               <div><strong>📋 Instrucciones:</strong> <div id="labInstructions" class="instructions-text"></div></div>
-              <div class="extra-challenge"><strong>⭐ Desafío adicional:</strong> <span id="labExtra"></span></div>
+              <div class="extra-challenge"><strong>⭐ Reto de razonamiento:</strong> <span id="labExtra"></span></div>
             </div>
 
-            <canvas id="gameCanvas" width="380" height="380"></canvas>
+            <!-- Telemetría en vivo del escenario -->
+            <div class="telemetry-bar">
+              <div class="telemetry-item">
+                <span>Pasos</span>
+                <strong id="hudSteps">0 / 0</strong>
+              </div>
+              <div class="telemetry-item">
+                <span>Valor / Dato</span>
+                <strong id="hudValue">0</strong>
+              </div>
+              <div class="telemetry-item">
+                <span>Posición</span>
+                <strong id="hudPos">(0, 0)</strong>
+              </div>
+            </div>
+
+            <canvas id="gameCanvas" width="490" height="490"></canvas>
 
             <div class="controls">
-              <button id="runBtn" class="btn btn-run">▶ Ejecutar</button>
-              <button id="resetBtn" class="btn btn-secondary">↺ Reiniciar</button>
-              <button id="hintBtn" class="btn btn-hint">💡 Pista</button>
+              <button id="runBtn" class="btn btn-run" type="button">▶ Ejecutar</button>
+              <button id="resetBtn" class="btn btn-secondary" type="button">↺ Reiniciar</button>
+              <button id="hintBtn" class="btn btn-hint" type="button">💡 Pista</button>
             </div>
 
             <div id="hintBox" class="hint-box" style="display:none;"></div>
             <div id="statusMessage" class="status-msg"></div>
 
-            <button id="finishSessionBtn" class="btn btn-next" style="display:none; width:100%;">
-              Finalizar sesión e ir a la siguiente ➡
+            <button id="finishSessionBtn" class="btn btn-next" type="button" style="display:none; width:100%;">
+              Finalizar tema e ir al siguiente ➡
             </button>
           </div>
 
