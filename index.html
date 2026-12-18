@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Neurobot Academy - Programación por Bloques</title>
+  <title>Neurobot Academy - Algoritmos y Programación por Bloques</title>
   <link rel="stylesheet" href="style.css" />
 
   <!-- Google Blockly desde CDN -->
@@ -29,12 +29,13 @@
   <main id="view-welcome" class="view active">
     <section class="hero">
       <div class="hero-content">
-        <span class="badge">Manual Teórico y Práctico • Primaria</span>
-        <h2>Aprende Algoritmos y Programación por Bloques</h2>
+        <span class="badge">4.º, 5.º y 6.º de Primaria • 30 sesiones (60 min c/u)</span>
+        <h2>Algoritmos y Programación por Bloques</h2>
         <p>
-          Bienvenido a <strong>Neurobot Academy</strong>: <strong>30 sesiones</strong> estructuradas en
-          dos fases claras: <strong>Teoría con ejemplos cotidianos</strong> y
-          <strong>Práctica interactiva con bloques</strong>.
+          Bienvenido a <strong>Neurobot Academy</strong>. Aprende a tu propio ritmo en
+          <strong>30 sesiones</strong> con aprendizaje autónomo dividido en tres fases:
+          <strong>Teoría (10 min)</strong>, <strong>Ejemplos (10 min)</strong> y
+          <strong>Programación (35 min)</strong> + cierre.
         </p>
         <div class="hero-actions">
           <button id="startCourseBtn" class="btn btn-primary">🚀 Explorar los 3 Niveles</button>
@@ -46,18 +47,18 @@
       <div class="hero-cards">
         <button class="mini-card" data-open-level="1" type="button">
           <span>🧱</span>
-          <strong>Nivel 1 (Sesiones 1–10)</strong>
-          <small>Fundamentos y Pensamiento Lógico →</small>
+          <strong>Nivel 1: Pensamiento Lógico (Sesiones 1–10)</strong>
+          <small>Plataforma: Blockly Games →</small>
         </button>
         <button class="mini-card" data-open-level="2" type="button">
-          <span>🧠</span>
-          <strong>Nivel 2 (Sesiones 11–20)</strong>
-          <small>Lógica de Decisiones y Datos →</small>
+          <span>🎮</span>
+          <strong>Nivel 2: Videojuegos 2D (Sesiones 11–20)</strong>
+          <small>Plataforma: Microsoft MakeCode Arcade →</small>
         </button>
         <button class="mini-card" data-open-level="3" type="button">
-          <span>⚙️</span>
-          <strong>Nivel 3 (Sesiones 21–30)</strong>
-          <small>Estructuras, Modularidad y Algoritmos Clásicos →</small>
+          <span>⛏️</span>
+          <strong>Nivel 3: Automatización (Sesiones 21–30)</strong>
+          <small>Plataforma: Minecraft MakeCode →</small>
         </button>
       </div>
     </section>
@@ -68,7 +69,7 @@
     <div class="container">
       <div class="section-header">
         <h2>Temario Completo del Curso (30 Sesiones)</h2>
-        <p>Selecciona un nivel para explorar sus sesiones y objetivos.</p>
+        <p>Selecciona un nivel para ver su propósito, plataforma y sus 10 sesiones.</p>
       </div>
       <div id="levelTabs" class="level-tabs"></div>
       <div id="levelBanner" class="level-banner"></div>
@@ -76,65 +77,130 @@
     </div>
   </main>
 
-  <!-- VISTA 3: AULA INTERACTIVA (SOLO TEORÍA Y PRÁCTICA) -->
+  <!-- VISTA 3: AULA INTERACTIVA (3 PESTAÑAS CON NAVEGACIÓN PROGRESIVA) -->
   <main id="view-classroom" class="view">
     <div class="classroom-header">
       <button id="backToLevelsBtn" class="btn-back">← Volver al Temario</button>
       <div class="classroom-title">
         <span id="classLevelTag" class="tag">Nivel 1</span>
-        <h2 id="classSessionTitle">1. ¿Qué es un Algoritmo?</h2>
+        <h2 id="classSessionTitle">1. Introducción a los Algoritmos</h2>
+        <a id="platformLink" class="platform-link" href="#" target="_blank" rel="noopener noreferrer">
+          🌐 Abrir plataforma
+        </a>
       </div>
       <div class="classroom-actions">
-        <span id="sessionStatusBadge" class="status-badge">🔒 Pendiente de programar</span>
+        <span id="attemptsBadge" class="attempts-badge">Intentos: 0</span>
+        <span id="sessionStatusBadge" class="status-badge">🔒 Pendiente</span>
         <button id="nextSessionBtn" class="btn btn-next" style="display:none;">Ir a la siguiente sesión ➡</button>
       </div>
     </div>
 
     <div class="class-tabs">
-      <button class="tab-btn active" data-tab="theory">📖 1. Teoría</button>
-      <button class="tab-btn" data-tab="practice">🧩 2. Práctica con Bloques</button>
+      <button class="tab-btn active" data-tab="theory">📖 1. Teoría (10 min)</button>
+      <button class="tab-btn locked" data-tab="examples" id="tabBtnExamples" disabled>🔒 2. Ejemplos (10 min)</button>
+      <button class="tab-btn locked" data-tab="practice" id="tabBtnPractice" disabled>🔒 3. Programación (35 min)</button>
     </div>
 
     <div class="class-body">
-      <!-- FASE 1: TEORÍA -->
+      <!-- PESTAÑA 1: TEORÍA -->
       <section id="tab-theory" class="tab-panel active">
         <div class="theory-card">
-          <h3>1. Teoría</h3>
+          <div class="section-meta-row">
+            <h3 id="theoryTopicTitle">Tema</h3>
+            <span class="time-pill">⏱ 10 min</span>
+          </div>
+
           <div id="theoryText" class="theory-content"></div>
 
           <div class="example-box">
-            <strong>💡 2. Ejemplo:</strong>
+            <strong>💡 Ejemplo de la vida cotidiana</strong>
             <div id="theoryExample" class="theory-content"></div>
           </div>
 
-          <div class="practice-preview">
-            <strong>🎯 3. Resumen de la Práctica con Bloques:</strong>
-            <p><strong>Reto guiado:</strong> <span id="theoryPracticePreview"></span></p>
-            <p><strong>Desafío extra:</strong> <span id="theoryExtraPreview"></span></p>
+          <div class="comprehension-box">
+            <strong>❓ Preguntas de comprensión</strong>
+            <ol id="theoryQuestions" class="questions-list"></ol>
+            <label class="confirm-check">
+              <input type="checkbox" id="confirmTheoryCheck" />
+              <span>He leído y comprendido la teoría de esta sesión.</span>
+            </label>
           </div>
 
-          <button class="btn btn-primary" data-goto-tab="practice">Ir a la Práctica con Bloques →</button>
+          <div class="panel-footer">
+            <button id="toExamplesBtn" class="btn btn-primary" disabled>
+              Siguiente: Ejemplos →
+            </button>
+          </div>
         </div>
       </section>
 
-      <!-- FASE 2: PRÁCTICA BLOCKLY -->
+      <!-- PESTAÑA 2: EJEMPLOS -->
+      <section id="tab-examples" class="tab-panel">
+        <div class="theory-card">
+          <div class="section-meta-row">
+            <h3>Ejemplo guiado paso a paso</h3>
+            <span class="time-pill">⏱ 10 min</span>
+          </div>
+
+          <div class="example-problem-box">
+            <strong>📌 Problema</strong>
+            <div id="exampleProblem" class="theory-content"></div>
+          </div>
+
+          <div class="example-steps-box">
+            <strong>🪜 Algoritmo paso a paso</strong>
+            <div id="exampleSteps" class="theory-content"></div>
+          </div>
+
+          <div class="blocks-used-box">
+            <strong>🧱 Bloques utilizados</strong>
+            <ul id="exampleBlocks" class="blocks-list"></ul>
+          </div>
+
+          <div class="comprehension-box">
+            <strong>✅ Comprensión del ejemplo</strong>
+            <label class="confirm-check">
+              <input type="checkbox" id="confirmExamplesCheck" />
+              <span>He revisado el ejemplo paso a paso y los bloques que se usarán.</span>
+            </label>
+          </div>
+
+          <div class="panel-footer">
+            <button class="btn btn-secondary" data-goto-tab="theory">← Volver a Teoría</button>
+            <button id="toPracticeBtn" class="btn btn-primary" disabled>
+              Siguiente: Programación →
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- PESTAÑA 3: PROGRAMACIÓN -->
       <section id="tab-practice" class="tab-panel">
         <div class="lab-layout">
           <div class="stage-panel">
             <div class="stage-hint">
-              <div><strong>🎯 Reto guiado:</strong> <span id="labHint"></span></div>
-              <div class="extra-challenge"><strong>⭐ Desafío extra:</strong> <span id="labExtra"></span></div>
+              <div class="challenge-title"><strong id="labChallengeTitle">Reto</strong></div>
+              <div><strong>🎯 Objetivo:</strong> <span id="labObjective"></span></div>
+              <div><strong>📋 Instrucciones:</strong> <div id="labInstructions" class="instructions-text"></div></div>
+              <div class="extra-challenge"><strong>⭐ Desafío adicional:</strong> <span id="labExtra"></span></div>
             </div>
+
             <canvas id="gameCanvas" width="380" height="380"></canvas>
+
             <div class="controls">
               <button id="runBtn" class="btn btn-run">▶ Ejecutar</button>
               <button id="resetBtn" class="btn btn-secondary">↺ Reiniciar</button>
+              <button id="hintBtn" class="btn btn-hint">💡 Pista</button>
             </div>
+
+            <div id="hintBox" class="hint-box" style="display:none;"></div>
             <div id="statusMessage" class="status-msg"></div>
-            <button id="nextSessionLabBtn" class="btn btn-next" style="display:none; width:100%;">
-              Ir a la siguiente sesión ➡
+
+            <button id="finishSessionBtn" class="btn btn-next" style="display:none; width:100%;">
+              Finalizar sesión e ir a la siguiente ➡
             </button>
           </div>
+
           <div class="editor-panel">
             <div id="blocklyDiv"></div>
           </div>
