@@ -1,852 +1,1652 @@
 /**
  * curriculum.js - Neurobot Academy
- * Curso: Algoritmos y Programación por Bloques (3 Niveles • 30 Sesiones de 60 min)
- * Estructura: Teoría (10 min) -> Ejemplos (10 min) -> Programación (35 min)
+ * Temario Oficial: 10 Niveles • 30 Temas Progresivos
+ * Cada tema incluye su propio mapa 7x7 único, límite de pasos, condición de meta,
+ * bloques temáticos adecuados y mensajes personalizados.
+ * Leyenda de celdas en map (7x7):
+ *   0 = camino libre
+ *   1 = muro / obstáculo
+ *   2 = casilla de valor / dato / punto de comprobación
  */
 
 const COURSE_LEVELS = [
   {
     id: 1,
-    name: "Nivel 1: Pensamiento Lógico y Construcción de Algoritmos",
-    range: "Sesiones 1–10",
-    platform: "Blockly Games",
-    platformUrl: "https://blockly.games/",
-    objective: "Desarrollar el pensamiento lógico y comprender cómo se construyen los algoritmos mediante instrucciones ordenadas, secuencias, movimientos, repeticiones y condiciones."
+    name: "Nivel 1: Pensamiento lógico y resolución de problemas",
+    range: "Temas 1–3",
+    objective: "Utilizar la observación, el razonamiento y la descomposición para resolver problemas de manera ordenada antes de programar."
   },
   {
     id: 2,
-    name: "Nivel 2: Desarrollo de Videojuegos con Programación por Bloques",
-    range: "Sesiones 11–20",
-    platform: "Microsoft MakeCode Arcade",
-    platformUrl: "https://arcade.makecode.com/",
-    objective: "Aprender a crear videojuegos 2D utilizando programación por bloques, incorporando personajes, escenarios, eventos, controles, coordenadas, variables, condiciones, colisiones y temporizadores."
+    name: "Nivel 2: Fundamentos de los algoritmos",
+    range: "Temas 4–6",
+    objective: "Comprender qué es un algoritmo, escribir instrucciones precisas y construir los primeros algoritmos con entrada, proceso y salida."
   },
   {
     id: 3,
-    name: "Nivel 3: Programación Aplicada y Automatización",
-    range: "Sesiones 21–30",
-    platform: "Minecraft MakeCode",
-    platformUrl: "https://minecraft.makecode.com/",
-    objective: "Aplicar algoritmos para controlar un agente, construir estructuras, utilizar coordenadas, automatizar tareas, organizar información y crear funciones reutilizables."
+    name: "Nivel 3: Variables y tipos de datos",
+    range: "Temas 7–9",
+    objective: "Identificar datos, utilizar variables, clasificar tipos de datos y aplicar el modelo Entrada → Proceso → Salida."
+  },
+  {
+    id: 4,
+    name: "Nivel 4: Operadores y operaciones",
+    range: "Temas 10–12",
+    objective: "Construir expresiones usando operadores aritméticos, de comparación y lógicos para evaluar y transformar información."
+  },
+  {
+    id: 5,
+    name: "Nivel 5: Decisiones y condiciones",
+    range: "Temas 13–15",
+    objective: "Diseñar algoritmos capaces de tomar decisiones mediante condiciones simples (SI), dobles (SI - SINO), múltiples y anidadas."
+  },
+  {
+    id: 6,
+    name: "Nivel 6: Repeticiones y ciclos",
+    range: "Temas 16–18",
+    objective: "Automatizar tareas repetitivas evitando duplicar instrucciones mediante ciclos, contadores (PARA) y condiciones de salida (MIENTRAS)."
+  },
+  {
+    id: 7,
+    name: "Nivel 7: Diagramas de flujo y pseudocódigo",
+    range: "Temas 19–21",
+    objective: "Representar algoritmos de forma visual mediante diagramas de flujo y de manera estructurada mediante pseudocódigo estándar."
+  },
+  {
+    id: 8,
+    name: "Nivel 8: Introducción a las estructuras de datos",
+    range: "Temas 22–24",
+    objective: "Organizar colecciones de datos en arreglos y listas, y aplicar algoritmos básicos de búsqueda y ordenamiento."
+  },
+  {
+    id: 9,
+    name: "Nivel 9: Diseño, análisis y optimización de algoritmos",
+    range: "Temas 25–27",
+    objective: "Comprobar algoritmos manualmente con pruebas de escritorio, detectar errores lógicos o casos borde y analizar su eficiencia con Big O."
+  },
+  {
+    id: 10,
+    name: "Nivel 10: Proyectos y desafíos algorítmicos",
+    range: "Temas 28–30",
+    objective: "Integrar todos los conceptos del curso para resolver problemas reales, comparar búsquedas y construir un sistema algorítmico completo."
   }
 ];
 
 const SESSIONS = [
-  // ================= NIVEL 1: BLOCKLY GAMES =================
+  // ================= NIVEL 1: PENSAMIENTO LÓGICO Y RESOLUCIÓN DE PROBLEMAS =================
   {
     id: 1,
     level: 1,
-    title: "Introducción a los Algoritmos",
-    topic: "¿Qué es un algoritmo y cómo funciona la programación?",
-    theory: "Un algoritmo es una secuencia ordenada de pasos que permite resolver un problema o realizar una tarea.\n• ¿Para qué sirven los algoritmos?: Para dar soluciones claras y organizadas.\n• Características de un algoritmo: Inicio, proceso y resultado.\n• ¿Qué es la programación por bloques?: Es una forma visual de programar conectando piezas llamadas bloques.\n• Diferencia entre algoritmo y programa: El algoritmo es la idea paso a paso; el programa es ese algoritmo traducido a bloques o código para la computadora.",
-    dailyExample: "Preparar un sándwich siguiendo instrucciones ordenadas.",
-    questions: [
-      "¿Qué es un algoritmo?",
-      "¿Por qué las instrucciones deben tener un orden?",
-      "¿Qué sucede cuando falta un paso?"
+    title: "¿Qué es el pensamiento lógico?",
+    learningGoal: "Comprender qué significa pensar de manera lógica, observar situaciones cotidianas y reconocer patrones en números, figuras y objetos.",
+    conceptDiscovery: "Si ves que la linterna no enciende, en vez de sacudirla al azar revisas primero si tiene pilas o si el interruptor está encendido.",
+    theory: "• Pensar de manera lógica es razonar con orden y sentido antes de actuar.\n• La observación permite recoger pistas reales de una situación antes de decidir.\n• Diferencia entre impulso y razonamiento: el impulso reacciona sin pensar; el razonamiento analiza causas y consecuencias.\n• Reconocer patrones en números, figuras o colores ayuda a anticipar lo que sigue en una serie.",
+    workedExample: {
+      problem: "Completar el patrón numérico: 2, 4, 6, 8, ___",
+      steps: "1. Observamos cada número.\n2. Notamos que cada término aumenta en +2.\n3. Aplicamos la regla al último número: 8 + 2 = 10."
+    },
+    pseudocode: "INICIO\n  OBSERVAR serie [2, 4, 6, 8]\n  DETECTAR patron = 'sumar 2'\n  CALCULAR siguiente = 8 + 2\n  ESCRIBIR siguiente\nFIN",
+    deskCheck: [
+      { step: "Paso 1", state: "Serie = [2, 4, 6, 8]", output: "-" },
+      { step: "Paso 2", state: "Patron = +2", output: "-" },
+      { step: "Paso 3", state: "Siguiente = 10", output: "10" }
     ],
-    exampleProblem: "Un personaje necesita llegar desde una casilla inicial hasta una casilla de destino.",
-    exampleSteps: "1. Identificar dónde comienza el personaje.\n2. Observar dónde está la meta.\n3. Identificar el recorrido.\n4. Ordenar las instrucciones.\n5. Ejecutar el algoritmo.\n6. Comprobar si llegó al destino.",
-    exampleBlocks: ["Avanzar", "Girar a la izquierda", "Girar a la derecha"],
-    challengeTitle: "Reto: Mi primer algoritmo",
-    objective: "Guiar a un personaje hasta la meta utilizando bloques.",
-    instructions: "1. Observa el punto de inicio.\n2. Identifica la ubicación de la meta.\n3. Arrastra los bloques necesarios.\n4. Conecta las instrucciones.\n5. Ejecuta el programa.\n6. Comprueba si el personaje llega al destino.",
-    extra: "Resolver un segundo recorrido que tenga un giro y un obstáculo.",
+    exampleBlocks: ["avanzar ⬆", "girar izquierda ↺", "girar derecha ↻", "anotar patrón (+2)"],
+    challengeTitle: "Desafío 1: Observa el patrón de casillas y llega a la meta",
+    objective: "Analizar el patrón del camino y llegar a la meta en como máximo 8 pasos.",
+    instructions: "1. Observa dónde empieza el robot y qué patrón sigue el pasillo.\n2. Usa el bloque de patrón/observación y los movimientos necesarios.\n3. Ejecuta sin superar el límite de 8 pasos.\n4. Llega a la meta.",
+    extra: "¿Qué patrón observaste entre la posición inicial y la casilla meta?",
     hints: [
-      "Cuenta cuántas casillas separan al robot de la meta.",
-      "Conecta todos los bloques en una sola torre sin dejar piezas sueltas.",
-      "Usa el bloque 'avanzar ⬆' una vez por cada casilla."
+      "El robot empieza en (1, 1) mirando a la derecha y la meta está en (5, 1).",
+      "Observa que el pasillo superior avanza en línea recta 4 casillas.",
+      "No necesitas dar rodeos largos si observas bien el tablero."
     ],
-    goalIcon: "⚡",
-    tools: ["robot_move", "robot_turn_left", "robot_turn_right"]
+    goalIcon: "🧠",
+    lab: {
+      mode: "logic_pattern",
+      maxSteps: 8,
+      conditionText: "Llegar a la meta en máximo 8 pasos.",
+      start: { x: 1, y: 1, dir: 1 },
+      goal: { x: 5, y: 1 },
+      cellValues: {},
+      map: [
+        [1, 1, 1, 1, 1, 1, 1],
+        [1, 0, 0, 0, 0, 0, 1],
+        [1, 1, 0, 1, 0, 1, 1],
+        [1, 0, 0, 0, 0, 0, 1],
+        [1, 0, 1, 1, 1, 0, 1],
+        [1, 0, 0, 0, 0, 0, 1],
+        [1, 1, 1, 1, 1, 1, 1]
+      ],
+      tools: ["robot_move", "robot_turn_left", "robot_turn_right", "logic_note_pattern"],
+      messages: {
+        stepLimit: "Superaste el límite de 8 pasos para este patrón. Observa una ruta más directa.",
+        goalNotReached: "Te detuviste antes de la meta. Revisa el patrón del camino.",
+        missingCondition: "Llegaste a la meta, pero no se cumplió la condición del tema."
+      }
+    }
   },
   {
     id: 2,
     level: 1,
-    title: "Secuencia y Orden de Instrucciones",
-    topic: "La importancia del orden en un algoritmo",
-    theory: "Una secuencia es el orden exacto en el que se ejecutan las instrucciones de principio a fin.\n• Instrucciones correctas e incorrectas.\n• Inicio y final de un algoritmo.\n• Consecuencias de cambiar el orden.\n• Importancia de usar instrucciones precisas.",
-    dailyExample: "Los pasos para cepillarse los dientes.",
-    questions: [
-      "¿Qué es una secuencia?",
-      "¿Por qué no debemos cambiar el orden?",
-      "¿Qué sucede si ejecutamos primero el último paso?"
+    title: "Secuencias y orden de las instrucciones",
+    learningGoal: "Identificar el orden correcto de las acciones, comprender qué ocurre al alterar una secuencia o si falta un paso y ordenar actividades.",
+    conceptDiscovery: "Ponerse los zapatos antes que las medias o intentar abrir una puerta con llave antes de sacarla del bolsillo cambia por completo el resultado.",
+    theory: "• Una secuencia es una sucesión ordenada de pasos o eventos.\n• El orden importa: cambiar dos pasos puede arruinar el resultado.\n• Si falta una instrucción o está desordenada, el proceso puede fallar o quedar incompleto.\n• Existen secuencias numéricas, visuales (figuras) y de acciones cotidianas.",
+    workedExample: {
+      problem: "Ordenar los pasos para enviar una carta: (A) Escribir el mensaje, (B) Cerrar y poner estampilla, (C) Llevar al buzón.",
+      steps: "1. Primero escribimos el mensaje (A).\n2. Luego cerramos el sobre y colocamos la estampilla (B).\n3. Finalmente llevamos la carta al buzón (C)."
+    },
+    pseudocode: "INICIO\n  EJECUTAR 'Escribir mensaje'\n  EJECUTAR 'Cerrar y poner estampilla'\n  EJECUTAR 'Llevar al buzón'\nFIN",
+    deskCheck: [
+      { step: "Paso 1", state: "Mensaje redactado", output: "-" },
+      { step: "Paso 2", state: "Sobre listo", output: "-" },
+      { step: "Paso 3", state: "Carta enviada", output: "Tarea completada" }
     ],
-    exampleProblem: "Un personaje debe avanzar, girar y continuar hasta llegar a una meta.",
-    exampleSteps: "1. Identificar el primer movimiento.\n2. Determinar cuándo debe girar.\n3. Identificar el último movimiento.\n4. Organizar las instrucciones.\n5. Ejecutar el algoritmo.",
-    exampleBlocks: ["Avanzar", "Girar a la izquierda", "Girar a la derecha"],
-    challengeTitle: "Reto: Ordena las instrucciones",
-    objective: "Organizar correctamente los bloques para completar un recorrido.",
-    instructions: "1. Observa las instrucciones disponibles.\n2. Identifica cuál debe ejecutarse primero.\n3. Organiza los bloques.\n4. Ejecuta el programa.\n5. Corrige los errores de secuencia.",
-    extra: "Resolver un recorrido utilizando más instrucciones y dos cambios de dirección.",
+    exampleBlocks: ["avanzar ⬆", "girar izquierda ↺", "girar derecha ↻", "marcar paso en secuencia"],
+    challengeTitle: "Desafío 2: Secuencia exacta con giro en escalera",
+    objective: "Ordenar exactamente los avances y giros para subir la escalera hasta la meta en máximo 9 pasos.",
+    instructions: "1. Revisa qué tramo va primero y dónde debes girar.\n2. Marca cada paso de la secuencia en orden.\n3. Ejecuta y comprueba que no haya pasos invertidos.\n4. Llega a la meta.",
+    extra: "¿Qué pasaría si giras antes de terminar el primer tramo de avances?",
     hints: [
-      "Revisa hacia dónde mira la punta amarilla del robot al inicio.",
-      "Cuando llegues a una esquina, gira antes de seguir avanzando.",
-      "Prueba tu programa y observa en qué paso exacto necesitas cambiar el orden."
+      "Empieza avanzando hacia la derecha en la fila 5 hasta la columna 3.",
+      "Gira hacia arriba (izquierda si miras a la derecha) para subir por la columna 3.",
+      "Al llegar a la fila 2, gira a la derecha y avanza hasta la meta en (5, 2)."
     ],
-    goalIcon: "🏁",
-    tools: ["robot_move", "robot_turn_left", "robot_turn_right"]
+    goalIcon: "🔢",
+    lab: {
+      mode: "sequence_steps",
+      maxSteps: 9,
+      conditionText: "Llegar a la meta en máximo 9 pasos siguiendo una secuencia ordenada.",
+      start: { x: 1, y: 5, dir: 1 },
+      goal: { x: 5, y: 2 },
+      cellValues: {},
+      map: [
+        [1, 1, 1, 1, 1, 1, 1],
+        [1, 1, 1, 1, 1, 1, 1],
+        [1, 1, 1, 0, 0, 0, 1],
+        [1, 1, 1, 0, 1, 1, 1],
+        [1, 1, 1, 0, 1, 1, 1],
+        [1, 0, 0, 0, 1, 1, 1],
+        [1, 1, 1, 1, 1, 1, 1]
+      ],
+      tools: ["robot_move", "robot_turn_left", "robot_turn_right", "seq_checkpoint"],
+      messages: {
+        stepLimit: "Usaste más de 9 pasos. Revisa el orden exacto de tus avances y giros.",
+        goalNotReached: "El recorrido quedó incompleto. Revisa el orden de tu secuencia.",
+        missingCondition: "Verifica que la secuencia esté bien ordenada."
+      }
+    }
   },
   {
     id: 3,
     level: 1,
-    title: "Direcciones y Movimientos",
-    topic: "Cómo controlar los movimientos de un personaje",
-    theory: "Para mover un personaje en un escenario debemos indicar claramente su dirección:\n• Dirección hacia adelante y hacia atrás.\n• Movimiento hacia la izquierda y hacia la derecha.\n• Giros y cambios de dirección.\n• Diferencia entre avanzar (cambia de casilla) y girar (solo cambia la orientación del personaje).",
-    dailyExample: "Seguir las indicaciones para llegar a una dirección.",
-    questions: [
-      "¿Qué diferencia existe entre avanzar y girar?",
-      "¿Qué sucede si giramos hacia el lado incorrecto?",
-      "¿Cómo podemos cambiar la dirección de un personaje?"
+    title: "Descomposición de problemas",
+    learningGoal: "Dividir un problema grande en partes pequeñas y manejables, definir prioridades y establecer pequeños objetivos.",
+    conceptDiscovery: "Preparar tu mochila escolar es más fácil si primero revisas tu horario, luego guardas cuadernos, después cartuchera y al final botella de agua.",
+    theory: "• Un problema es una situación o meta que requiere una solución.\n• Descomponer significa partir un problema grande en subproblemas sencillos.\n• Resolver primero lo más importante o necesario facilita avanzar sin bloqueos.\n• Cada subproblema resuelto acerca a la meta final.",
+    workedExample: {
+      problem: "Planificar una receta de ensalada de frutas.",
+      steps: "1. Subproblema 1: Lavar y pelar las frutas.\n2. Subproblema 2: Cortarlas en trozos pequeños.\n3. Subproblema 3: Mezclarlas en un tazón y servir."
+    },
+    pseudocode: "INICIO\n  RESOLVER parte_1_lavar_pelar\n  RESOLVER parte_2_cortar\n  RESOLVER parte_3_mezclar_servir\nFIN",
+    deskCheck: [
+      { step: "Parte 1", state: "Frutas limpias", output: "-" },
+      { step: "Parte 2", state: "Frutas cortadas", output: "-" },
+      { step: "Parte 3", state: "Ensalada servida", output: "Receta lista" }
     ],
-    exampleProblem: "Un personaje debe recorrer un camino con varios giros.",
-    exampleSteps: "1. Identificar la dirección inicial.\n2. Avanzar hasta el primer giro.\n3. Girar en la dirección indicada.\n4. Continuar avanzando.\n5. Repetir hasta llegar a la meta.",
-    exampleBlocks: ["Avanzar", "Girar a la izquierda", "Girar a la derecha", "Retroceder (cuando esté disponible)"],
-    challengeTitle: "Reto: Guía al personaje",
-    objective: "Controlar un personaje para recorrer un laberinto con diferentes direcciones.",
-    instructions: "1. Observa el camino.\n2. Identifica los cambios de dirección.\n3. Selecciona los bloques necesarios.\n4. Organiza las instrucciones.\n5. Ejecuta el recorrido.\n6. Corrige los giros incorrectos.",
-    extra: "Llegar a la meta recogiendo un objeto ubicado en un camino alternativo.",
+    exampleBlocks: ["avanzar ⬆", "girar izquierda ↺", "girar derecha ↻", "subproblema completado"],
+    challengeTitle: "Desafío 3: Divide el laberinto en 2 subproblemas",
+    objective: "Dividir el trayecto en dos partes (pasar por el punto de control en (3,3) y llegar a la meta en (5,5)) en máximo 12 pasos.",
+    instructions: "1. Subproblema 1: llega desde (1,1) hasta la casilla marcada (3,3).\n2. Subproblema 2: continúa desde (3,3) hasta la meta en (5,5).\n3. Marca el subproblema al pasar por (3,3).\n4. Ejecuta y alcanza la meta.",
+    extra: "¿Por qué es más fácil resolver primero el tramo hasta (3,3) y luego el tramo hasta (5,5)?",
     hints: [
-      "Imagina que estás parado sobre el robot mirando hacia donde apunta su flecha.",
-      "Un giro NO hace avanzar al robot; después de girar debes colocar 'avanzar ⬆'.",
-      "Verifica cada giro: ¿es hacia tu izquierda (↺) o hacia tu derecha (↻)?"
+      "La casilla (3,3) tiene un valor/marca especial que divide el mapa en dos tramos.",
+      "Primero llega a (3,3) y usa 'marcar subproblema'.",
+      "Luego avanza hacia abajo y a la derecha hasta (5,5)."
     ],
-    goalIcon: "🚀",
-    tools: ["robot_move", "robot_turn_left", "robot_turn_right"]
+    goalIcon: "🧩",
+    lab: {
+      mode: "decomposition",
+      maxSteps: 12,
+      conditionText: "Pasar por (3,3), marcar el subproblema y llegar a la meta en máximo 12 pasos.",
+      start: { x: 1, y: 1, dir: 1 },
+      goal: { x: 5, y: 5 },
+      cellValues: { "3,3": 1 },
+      map: [
+        [1, 1, 1, 1, 1, 1, 1],
+        [1, 0, 0, 0, 1, 1, 1],
+        [1, 1, 1, 0, 1, 1, 1],
+        [1, 1, 1, 2, 0, 0, 1],
+        [1, 1, 1, 1, 1, 0, 1],
+        [1, 1, 1, 1, 0, 0, 1],
+        [1, 1, 1, 1, 1, 1, 1]
+      ],
+      tools: ["robot_move", "robot_turn_left", "robot_turn_right", "decomp_mark_part"],
+      messages: {
+        stepLimit: "Excediste los 12 pasos. Divide la ruta en tramos más limpios.",
+        goalNotReached: "Aún no llegas a la meta en (5,5).",
+        missingCondition: "Debes pasar por la casilla de control (3,3) y marcar el subproblema completado."
+      }
+    }
   },
+
+  // ================= NIVEL 2: FUNDAMENTOS DE LOS ALGORITMOS =================
   {
     id: 4,
-    level: 1,
-    title: "Planificación y Descomposición",
-    topic: "Cómo dividir un problema en pasos pequeños",
-    theory: "La descomposición consiste en dividir un problema grande en tareas más pequeñas y fáciles de resolver.\n• Identificación del objetivo.\n• Planificación de instrucciones.\n• Análisis del recorrido.\n• Anticipación de posibles errores antes de programar.",
-    dailyExample: "Organizar los pasos necesarios para preparar una mochila.",
-    questions: [
-      "¿Qué significa dividir un problema?",
-      "¿Por qué es importante planificar antes de programar?",
-      "¿Cómo podemos identificar los pasos necesarios?"
+    level: 2,
+    title: "¿Qué es un algoritmo?",
+    learningGoal: "Definir qué es un algoritmo, identificar sus características y reconocer entradas, procesos y resultados en ejemplos cotidianos.",
+    conceptDiscovery: "Preparar un sándwich o cepillarte los dientes sigue un orden claro: tienes ingredientes o herramientas, realizas pasos y obtienes un resultado.",
+    theory: "• Un algoritmo es una secuencia ordenada, clara y finita de pasos para resolver un problema.\n• Un buen algoritmo es preciso (sin ambigüedades), ordenado y tiene un fin.\n• Todo algoritmo puede analizarse según lo que recibe (entrada), lo que hace (proceso) y lo que entrega (salida).\n• El problema es la necesidad; el algoritmo es el plan para resolverlo.",
+    workedExample: {
+      problem: "Cepillarse los dientes correctamente.",
+      steps: "1. Entrada: cepillo y pasta dental.\n2. Proceso: aplicar pasta, cepillar dientes y enjuagar.\n3. Salida: dientes limpios."
+    },
+    pseudocode: "INICIO\n  LEER cepillo, pasta_dental\n  APLICAR pasta, CEPILLAR dientes, ENJUAGAR\n  ESCRIBIR 'Dientes limpios'\nFIN",
+    deskCheck: [
+      { step: "Entrada", state: "Cepillo y pasta listos", output: "-" },
+      { step: "Proceso", state: "Cepillado y enjuague hechos", output: "-" },
+      { step: "Salida", state: "Proceso terminado", output: "Dientes limpios" }
     ],
-    exampleProblem: "Resolver un laberinto que contiene obstáculos y objetos que deben recogerse.",
-    exampleSteps: "1. Observar el escenario completo.\n2. Identificar el inicio y el destino.\n3. Localizar los obstáculos.\n4. Dividir el recorrido en pequeñas partes.\n5. Planificar cada movimiento.\n6. Construir el algoritmo.",
-    exampleBlocks: ["Avanzar", "Girar", "Recoger objeto (cuando esté disponible)"],
-    challengeTitle: "Reto: Planifica antes de programar",
-    objective: "Resolver un recorrido mediante la planificación de instrucciones.",
-    instructions: "1. Analiza el escenario.\n2. Identifica los obstáculos.\n3. Determina una ruta.\n4. Divide el recorrido en pasos.\n5. Construye el algoritmo.\n6. Ejecuta el programa.",
-    extra: "Encontrar una ruta alternativa que permita recoger todos los objetos disponibles.",
+    exampleBlocks: ["avanzar ⬆", "girar izquierda ↺", "girar derecha ↻", "registrar salida"],
+    challengeTitle: "Desafío 4: Entrada, proceso y salida hasta la meta",
+    objective: "Construir un algoritmo que lleve al robot a la meta y registre la salida en máximo 10 pasos.",
+    instructions: "1. Parte desde el inicio (entrada de posición).\n2. Ejecuta los movimientos ordenados (proceso).\n3. Usa 'registrar salida' al llegar a la meta (resultado).\n4. Mantente en 10 pasos o menos.",
+    extra: "Identifica cuál es la entrada, el proceso y la salida de este algoritmo.",
     hints: [
-      "Divide el camino en tramos rectos y resuélvelos uno por uno.",
-      "Antes de pulsar Ejecutar, sigue tu ruta con el dedo sobre la pantalla.",
-      "Si chocas con un muro, ajusta solo el tramo donde ocurrió el choque."
+      "Avanza en la fila 1 hasta la columna 4, gira a la derecha y baja hasta la fila 4.",
+      "Al llegar a la meta en (4,4), coloca 'registrar salida'.",
+      "Cuenta tus pasos para no pasar de 10."
     ],
-    goalIcon: "🗺️",
-    tools: ["robot_move", "robot_turn_left", "robot_turn_right"]
+    goalIcon: "⚡",
+    lab: {
+      mode: "algo_io",
+      maxSteps: 10,
+      conditionText: "Llegar a la meta y registrar la salida en máximo 10 pasos.",
+      start: { x: 1, y: 1, dir: 1 },
+      goal: { x: 4, y: 4 },
+      cellValues: {},
+      map: [
+        [1, 1, 1, 1, 1, 1, 1],
+        [1, 0, 0, 0, 0, 1, 1],
+        [1, 1, 1, 1, 0, 1, 1],
+        [1, 1, 1, 1, 0, 1, 1],
+        [1, 1, 1, 1, 0, 1, 1],
+        [1, 1, 1, 1, 1, 1, 1],
+        [1, 1, 1, 1, 1, 1, 1]
+      ],
+      tools: ["robot_move", "robot_turn_left", "robot_turn_right", "algo_emit_output"],
+      messages: {
+        stepLimit: "Superaste los 10 pasos permitidos para este algoritmo.",
+        goalNotReached: "El robot no llegó a la meta. Revisa tus pasos.",
+        missingCondition: "Llegaste a la meta, pero olvidaste usar 'registrar salida'."
+      }
+    }
   },
   {
     id: 5,
-    level: 1,
-    title: "Identificación y Corrección de Errores",
-    topic: "¿Qué es un error de programación?",
-    theory: "Un error de programación (bug) es un fallo que impide que el algoritmo logre su objetivo. Al proceso de encontrarlo y arreglarlo lo llamamos depuración.\n• Errores de secuencia.\n• Errores de dirección.\n• Errores en la cantidad de movimientos.\n• Pruebas del algoritmo: ejecutar, observar, corregir y volver a ejecutar.",
-    dailyExample: "Seguir una receta y descubrir que falta un ingrediente.",
-    questions: [
-      "¿Qué es un error de programación?",
-      "¿Qué significa depurar?",
-      "¿Por qué debemos probar un programa?"
+    level: 2,
+    title: "Instrucciones y órdenes",
+    learningGoal: "Distinguir entre una orden precisa y una explicación vaga, reconocer instrucciones simples y compuestas y ver el efecto de órdenes incompletas.",
+    conceptDiscovery: "Decir 've por allá' es vago; decir 'avanza 3 pasos y gira a la derecha' es una instrucción clara y útil.",
+    theory: "• Una instrucción es una orden concreta que indica una acción a realizar.\n• Las instrucciones simples hacen una sola acción (por ejemplo, avanzar una casilla).\n• Las instrucciones compuestas agrupan o repiten acciones.\n• Una orden incompleta o ambigua provoca errores o detiene el resultado esperado.",
+    workedExample: {
+      problem: "Guiar a alguien desde la puerta del aula hasta su carpeta.",
+      steps: "1. Avanzar 4 pasos hacia el frente.\n2. Girar a la izquierda.\n3. Avanzar 2 pasos hasta la carpeta."
+    },
+    pseudocode: "INICIO\n  AVANZAR 4 pasos\n  GIRAR izquierda\n  AVANZAR 2 pasos\nFIN",
+    deskCheck: [
+      { step: "Paso 1", state: "Avanzó 4 pasos", output: "-" },
+      { step: "Paso 2", state: "Mirando a la izquierda", output: "-" },
+      { step: "Paso 3", state: "Avanzó 2 pasos", output: "En la carpeta" }
     ],
-    exampleProblem: "Un personaje debe llegar a la meta, pero el programa contiene un giro incorrecto.",
-    exampleSteps: "1. Ejecutar el algoritmo.\n2. Observar dónde ocurre el error.\n3. Identificar el bloque incorrecto.\n4. Cambiar la instrucción.\n5. Volver a ejecutar.\n6. Comprobar el resultado.",
-    exampleBlocks: ["Avanzar", "Girar a la izquierda", "Girar a la derecha"],
-    challengeTitle: "Reto: Encuentra el error",
-    objective: "Identificar y corregir un algoritmo que no funciona.",
-    instructions: "1. Abre el programa con errores.\n2. Ejecuta el algoritmo.\n3. Observa el comportamiento del personaje.\n4. Identifica el bloque incorrecto.\n5. Corrige la instrucción.\n6. Ejecuta nuevamente.",
-    extra: "Resolver un programa que contiene dos errores en diferentes partes del recorrido.",
+    exampleBlocks: ["avanzar ⬆", "girar izquierda ↺", "girar derecha ↻", "repetir"],
+    challengeTitle: "Desafío 5: Órdenes precisas en corredor estrecho",
+    objective: "Llegar a la meta en máximo 10 pasos usando órdenes exactas sin chocar.",
+    instructions: "1. Observa las curvas cerradas del pasillo.\n2. Usa instrucciones precisas de avance y giro.\n3. Evita exceder 10 pasos.\n4. Llega a la meta.",
+    extra: "¿Qué ocurre si omites un giro antes de un muro?",
     hints: [
-      "No borres todo si algo falla; observa en qué paso exacto ocurre el error.",
-      "Cuenta si te falta o te sobra un bloque de 'avanzar ⬆'.",
-      "Asegúrate de no tener bloques sueltos en el área de trabajo."
+      "El robot empieza en (1, 3) mirando hacia arriba (dir 0).",
+      "Sube hasta (1, 1), gira a la derecha, avanza hasta (3, 1), gira abajo hasta (3, 4) y gira derecha a (5, 4).",
+      "Cuenta cada avance para quedarte en 10 pasos o menos."
     ],
-    goalIcon: "🐛",
-    tools: ["robot_move", "robot_turn_left", "robot_turn_right"]
+    goalIcon: "🧭",
+    lab: {
+      mode: "precise_instructions",
+      maxSteps: 10,
+      conditionText: "Llegar a la meta en máximo 10 pasos sin chocar.",
+      start: { x: 1, y: 3, dir: 0 },
+      goal: { x: 5, y: 4 },
+      cellValues: {},
+      map: [
+        [1, 1, 1, 1, 1, 1, 1],
+        [1, 0, 0, 0, 1, 1, 1],
+        [1, 0, 1, 0, 1, 1, 1],
+        [1, 0, 1, 0, 1, 1, 1],
+        [1, 1, 1, 0, 0, 0, 1],
+        [1, 1, 1, 1, 1, 1, 1],
+        [1, 1, 1, 1, 1, 1, 1]
+      ],
+      tools: ["robot_move", "robot_turn_left", "robot_turn_right", "robot_repeat"],
+      messages: {
+        stepLimit: "Excediste los 10 pasos. Ajusta la precisión de tus órdenes.",
+        goalNotReached: "No alcanzaste la meta. Revisa tus giros y avances.",
+        missingCondition: "Asegúrate de cumplir la meta dentro del límite de pasos."
+      }
+    }
   },
   {
     id: 6,
-    level: 1,
-    title: "Repeticiones y Bucles Finitos",
-    topic: "¿Cómo repetir instrucciones automáticamente?",
-    theory: "Un bucle finito es una estructura que repite un conjunto de instrucciones un número exacto de veces.\n• Bloque repetir.\n• Número de repeticiones.\n• Instrucciones dentro de un bucle.\n• Ventajas: código más corto, ordenado y fácil de cambiar que escribir las mismas instrucciones muchas veces.",
-    dailyExample: "Subir diez escalones realizando el mismo movimiento.",
-    questions: [
-      "¿Qué es un bucle?",
-      "¿Para qué sirve repetir?",
-      "¿Qué significa repetir una instrucción cuatro veces?"
+    level: 2,
+    title: "Construcción de mi primer algoritmo",
+    learningGoal: "Identificar el objetivo y los datos de un problema, estructurar inicio-desarrollo-fin, escribir pasos numerados y comprobar el resultado.",
+    conceptDiscovery: "Antes de cruzar una ciudad desconocida, anotas dónde empiezas, qué calle seguir y qué lugar buscas, y luego revisas si llegaste bien.",
+    theory: "• Todo algoritmo comienza definiendo qué se quiere lograr y con qué datos se cuenta.\n• Se organiza en inicio, desarrollo (pasos ordenados) y finalización.\n• Escribir los pasos numerados permite revisar y probar el algoritmo antes o después de ejecutarlo.\n• Comprobar significa verificar con pruebas reales que la solución cumple el objetivo.",
+    workedExample: {
+      problem: "Algoritmo para pedir prestado un libro en la biblioteca.",
+      steps: "1. Inicio: ubicar el libro deseado.\n2. Desarrollo: llevarlo a préstamos y presentar el carné.\n3. Fin: recibir el libro y anotar la fecha de devolución."
+    },
+    pseudocode: "INICIO\n  BUSCAR libro\n  PRESENTAR carne_en_prestamos\n  RECIBIR libro\nFIN",
+    deskCheck: [
+      { step: "Paso 1", state: "Libro localizado", output: "-" },
+      { step: "Paso 2", state: "Préstamo registrado", output: "-" },
+      { step: "Paso 3", state: "Libro en mano", output: "Préstamo exitoso" }
     ],
-    exampleProblem: "Un personaje necesita avanzar ocho casillas.",
-    exampleSteps: "Sin bucle: Escribir ocho bloques de avanzar.\nCon bucle: Utilizar un bloque 'repetir 8 veces' y colocar dentro la instrucción 'avanzar'.",
-    exampleBlocks: ["Repetir", "Avanzar", "Girar"],
-    challengeTitle: "Reto: Repite y llega a la meta",
-    objective: "Resolver un recorrido utilizando bucles finitos.",
-    instructions: "1. Observa qué movimientos se repiten.\n2. Identifica cuántas veces deben realizarse.\n3. Coloca el bloque repetir.\n4. Introduce la cantidad de repeticiones.\n5. Coloca dentro los movimientos.\n6. Ejecuta el programa.",
-    extra: "Resolver un recorrido utilizando dos bloques de repetición para reducir la cantidad de instrucciones.",
+    exampleBlocks: ["avanzar ⬆", "girar izquierda ↺", "girar derecha ↻", "repetir"],
+    challengeTitle: "Desafío 6: Algoritmo completo con inicio, desarrollo y fin",
+    objective: "Construir y comprobar el algoritmo para llegar a la meta en máximo 12 pasos.",
+    instructions: "1. Identifica el inicio y la meta en el mapa.\n2. Arma el desarrollo de movimientos y giros.\n3. Ejecuta y comprueba el resultado final.\n4. Mantente en 12 pasos o menos.",
+    extra: "Si el primer intento no llega a la meta, ¿qué pasos revisas primero?",
     hints: [
-      "Busca una instrucción que se repita varias veces seguidas.",
-      "Arrastra el bloque 'repetir' y coloca 'avanzar ⬆' DENTRO de él.",
-      "Cambia el número dentro del bloque 'repetir' según cuántas casillas necesites avanzar."
+      "El inicio está en (0, 3) mirando a la derecha y la meta en (5, 1).",
+      "Avanza a (2, 3), sube a (2, 1) y ve a la derecha hasta (5, 1).",
+      "Revisa cada tramo antes de pulsar Ejecutar."
     ],
-    goalIcon: "⭐",
-    tools: ["robot_move", "robot_turn_left", "robot_turn_right", "robot_repeat"]
+    goalIcon: "🏁",
+    lab: {
+      mode: "first_algorithm",
+      maxSteps: 12,
+      conditionText: "Llegar a la meta en máximo 12 pasos.",
+      start: { x: 0, y: 3, dir: 1 },
+      goal: { x: 5, y: 1 },
+      cellValues: {},
+      map: [
+        [1, 1, 1, 1, 1, 1, 1],
+        [1, 1, 0, 0, 0, 0, 1],
+        [1, 1, 0, 1, 1, 1, 1],
+        [0, 0, 0, 1, 1, 1, 1],
+        [1, 1, 1, 1, 1, 1, 1],
+        [1, 1, 1, 1, 1, 1, 1],
+        [1, 1, 1, 1, 1, 1, 1]
+      ],
+      tools: ["robot_move", "robot_turn_left", "robot_turn_right", "robot_repeat"],
+      messages: {
+        stepLimit: "Superaste los 12 pasos. Optimiza tu secuencia.",
+        goalNotReached: "Aún no llegas a la meta. Comprueba tu algoritmo.",
+        missingCondition: "Verifica el objetivo de llegada."
+      }
+    }
   },
+
+  // ================= NIVEL 3: VARIABLES Y TIPOS DE DATOS =================
   {
     id: 7,
-    level: 1,
-    title: "Repeticiones Continuas",
-    topic: "¿Cómo funciona una repetición por siempre?",
-    theory: "A diferencia de la repetición finita (que tiene un número fijo), el bucle 'por siempre' ejecuta acciones de manera continua mientras el programa esté encendido.\n• Ejecución continua.\n• Condiciones para detener una acción.\n• Uso frecuente de repeticiones en videojuegos.",
-    dailyExample: "Un ventilador que continúa girando mientras permanece encendido.",
-    questions: [
-      "¿Qué diferencia existe entre repetir cinco veces y repetir por siempre?",
-      "¿Dónde encontramos repeticiones continuas?",
-      "¿Por qué algunas acciones deben detenerse?"
+    level: 3,
+    title: "¿Qué son los datos y las variables?",
+    learningGoal: "Reconocer qué es un dato y qué es una variable, asignar nombres claros y entender cómo se guarda o modifica un valor.",
+    conceptDiscovery: "El marcador de puntos de un juego es como una caja etiquetada 'puntos': empieza en 0 y cada vez que ganas, su valor cambia.",
+    theory: "• Un dato es una información concreta (un número, palabra, medida o estado).\n• Una variable es un espacio con nombre donde se guarda un dato que puede cambiar.\n• El nombre de una variable debe ser claro y describir lo que guarda (por ejemplo, puntaje o vidas).\n• Asignar guarda un valor inicial; actualizar reemplaza o modifica ese valor.",
+    workedExample: {
+      problem: "Llevar la cuenta de monedas recogidas en un juego.",
+      steps: "1. Creamos la variable monedas y le asignamos 0.\n2. Al recoger 1 moneda, monedas pasa a valer 1.\n3. Al recoger 2 más, monedas pasa a valer 3."
+    },
+    pseudocode: "INICIO\n  ASIGNAR monedas = 0\n  ASIGNAR monedas = monedas + 1\n  ESCRIBIR monedas\nFIN",
+    deskCheck: [
+      { step: "Inicio", state: "monedas = 0", output: "-" },
+      { step: "Recoge 1", state: "monedas = 1", output: "-" },
+      { step: "Recoge 2", state: "monedas = 3", output: "3" }
     ],
-    exampleProblem: "Un personaje se mueve continuamente dentro de un escenario.",
-    exampleSteps: "1. Iniciar el programa.\n2. Activar el bloque por siempre.\n3. Colocar una instrucción de movimiento.\n4. Ejecutar el programa.\n5. Observar cómo se repite la acción.",
-    exampleBlocks: ["Por siempre", "Mover", "Rebotar en el borde", "Esperar"],
-    challengeTitle: "Reto: Movimiento continuo",
-    objective: "Crear un personaje que se mueva constantemente.",
-    instructions: "1. Selecciona un personaje.\n2. Coloca un evento de inicio.\n3. Agrega el bloque por siempre.\n4. Inserta una instrucción de movimiento.\n5. Ejecuta el programa.\n6. Observa el movimiento continuo.",
-    extra: "Incorporar una segunda acción que se repita dentro del mismo ciclo.",
+    exampleBlocks: ["avanzar ⬆", "girar izquierda ↺", "girar derecha ↻", "establecer valor = %1", "sumar %1 al valor"],
+    challengeTitle: "Desafío 7: Acumula un valor en la variable hasta llegar a 6",
+    objective: "Llegar a la meta en máximo 12 pasos acumulando un valor total igual a 6 en el indicador.",
+    instructions: "1. Inicia o suma valores en tu variable usando los bloques de dato.\n2. Recorre el mapa hasta la meta.\n3. Verifica que 'Valor / Dato' llegue al menos a 6 al pisar la meta.\n4. No superes los 12 pasos.",
+    extra: "Observa cómo cambia 'Valor / Dato' en el panel cada vez que ejecutas un bloque de variable.",
     hints: [
-      "Usa el bloque 'repetir' para mantener el avance en nuestro simulador.",
-      "Asegúrate de colocar el movimiento dentro del ciclo.",
-      "Cuenta exactamente cuántas casillas hay antes del muro."
+      "Usa 'establecer valor = 0' al inicio y luego 'sumar al valor' (por ejemplo, 2 o 3).",
+      "Asegúrate de que el valor acumulado sea >= 6 cuando llegues a la meta.",
+      "Revisa la ruta desde (1, 5) hasta (5, 1)."
     ],
-    goalIcon: "♾️",
-    tools: ["robot_move", "robot_turn_left", "robot_turn_right", "robot_repeat"]
+    goalIcon: "📦",
+    lab: {
+      mode: "variable_target",
+      targetValue: 6,
+      maxSteps: 12,
+      conditionText: "Llegar a la meta en máximo 12 pasos con Valor / Dato >= 6.",
+      start: { x: 1, y: 5, dir: 0 },
+      goal: { x: 5, y: 1 },
+      cellValues: { "1,3": 2, "3,1": 4 },
+      map: [
+        [1, 1, 1, 1, 1, 1, 1],
+        [1, 0, 0, 0, 0, 0, 1],
+        [1, 0, 1, 1, 1, 1, 1],
+        [1, 0, 1, 1, 1, 1, 1],
+        [1, 0, 1, 1, 1, 1, 1],
+        [1, 0, 1, 1, 1, 1, 1],
+        [1, 1, 1, 1, 1, 1, 1]
+      ],
+      tools: ["robot_move", "robot_turn_left", "robot_turn_right", "var_set_value", "var_add_value"],
+      messages: {
+        stepLimit: "Superaste los 12 pasos. Ajusta tu recorrido.",
+        goalNotReached: "No llegaste a la meta. Revisa tus movimientos.",
+        missingCondition: "Llegaste a la meta, pero tu variable necesita valer al menos 6. Usa los bloques de valor."
+      }
+    }
   },
   {
     id: 8,
-    level: 1,
-    title: "Condiciones y Toma de Decisiones",
-    topic: "¿Cómo puede un algoritmo tomar decisiones?",
-    theory: "Una condición permite que un programa evalúe si algo es verdadero o falso y actúe en consecuencia.\n• Bloque si.\n• Evaluación de una condición.\n• Acciones que dependen de una condición.\n• Uso de condiciones en videojuegos.",
-    dailyExample: "Si está lloviendo, utilizar un paraguas.",
-    questions: [
-      "¿Qué es una condición?",
-      "¿Qué significa verdadero?",
-      "¿Qué sucede cuando una condición es falsa?"
+    level: 3,
+    title: "Tipos de datos",
+    learningGoal: "Distinguir datos numéricos (enteros y decimales), de texto y lógicos (verdadero/falso), y elegir el tipo adecuado para cada problema.",
+    conceptDiscovery: "La edad (11) o el precio (2.5) son números para calcular; tu nombre ('Ana') es texto; y '¿Terminó la tarea?' es verdadero o falso.",
+    theory: "• Los tipos de datos clasifican la información según cómo se usa.\n• Numéricos: enteros (como 5, -2, 10) y decimales (como 1.5, 9.75), útiles para contar y medir.\n• Texto (cadena): letras, palabras o frases (como 'Hola' o 'Nivel 1').\n• Lógicos (booleanos): solo tienen dos valores, VERDADERO o FALSO.",
+    workedExample: {
+      problem: "Clasificar los datos de un estudiante: nombre, edad, promedio y aprobado.",
+      steps: "1. Nombre ('Lucía') -> Dato de texto.\n2. Edad (11) -> Dato numérico entero.\n3. Promedio (16.5) -> Dato numérico decimal.\n4. ¿Aprobó? (VERDADERO) -> Dato lógico."
+    },
+    pseudocode: "INICIO\n  ASIGNAR nombre = 'Lucia'\n  ASIGNAR edad = 11\n  ASIGNAR promedio = 16.5\n  ASIGNAR aprobo = VERDADERO\nFIN",
+    deskCheck: [
+      { step: "Asignación", state: "nombre='Lucia', edad=11", output: "-" },
+      { step: "Evaluación", state: "promedio=16.5, aprobo=VERDADERO", output: "Datos clasificados" }
     ],
-    exampleProblem: "Un personaje debe recoger un objeto cuando lo encuentra.",
-    exampleSteps: "1. Observar el objeto.\n2. Evaluar si el personaje está tocándolo.\n3. Si la condición se cumple, recoger el objeto.\n4. Si no se cumple, continuar el recorrido.",
-    exampleBlocks: ["Si", "Tocar objeto", "Recoger objeto", "Movimiento"],
-    challengeTitle: "Reto: Decide y avanza",
-    objective: "Crear un algoritmo que realice una acción cuando se cumpla una condición.",
-    instructions: "1. Selecciona un personaje.\n2. Identifica el objeto del escenario.\n3. Coloca un bloque de condición.\n4. Configura la condición correspondiente.\n5. Agrega una acción dentro del bloque si.\n6. Ejecuta y comprueba.",
-    extra: "Incorporar una segunda condición para que el personaje realice otra acción cuando encuentre un obstáculo.",
+    exampleBlocks: ["avanzar ⬆", "girar izquierda ↺", "girar derecha ↻", "validar tipo lógico (VERDADERO)"],
+    challengeTitle: "Desafío 8: Dato lógico VERDADERO en la meta",
+    objective: "Llegar a la meta en máximo 12 pasos y confirmar el estado lógico VERDADERO.",
+    instructions: "1. Avanza por el camino hasta la meta.\n2. Usa 'validar tipo lógico (VERDADERO)' para confirmar el estado.\n3. No excedas 12 pasos.\n4. Completa el reto.",
+    extra: "¿Por qué 'VERDADERO' es un dato lógico y no un número ni un texto?",
     hints: [
-      "Usa el bloque 'si hay camino adelante'.",
-      "Coloca 'avanzar ⬆' dentro del bloque condicional.",
-      "Si el camino está bloqueado, el robot deberá girar."
+      "El robot comienza en (1, 1) y la meta está en (5, 4).",
+      "No olvides usar 'validar tipo lógico (VERDADERO)' antes o al llegar a la meta.",
+      "Revisa los caminos abiertos en el mapa."
     ],
-    goalIcon: "🔀",
-    tools: ["robot_move", "robot_turn_left", "robot_turn_right", "robot_if_path"]
+    goalIcon: "🏷️",
+    lab: {
+      mode: "data_type_bool",
+      maxSteps: 12,
+      conditionText: "Llegar a la meta en máximo 12 pasos con estado lógico VERDADERO activado.",
+      start: { x: 1, y: 1, dir: 1 },
+      goal: { x: 5, y: 4 },
+      cellValues: {},
+      map: [
+        [1, 1, 1, 1, 1, 1, 1],
+        [1, 0, 0, 0, 1, 1, 1],
+        [1, 1, 1, 0, 1, 1, 1],
+        [1, 1, 1, 0, 0, 0, 1],
+        [1, 1, 1, 1, 1, 0, 1],
+        [1, 1, 1, 1, 1, 1, 1],
+        [1, 1, 1, 1, 1, 1, 1]
+      ],
+      tools: ["robot_move", "robot_turn_left", "robot_turn_right", "dtype_set_true"],
+      messages: {
+        stepLimit: "Pasaste de 12 pasos. Busca una ruta más directa.",
+        goalNotReached: "No llegaste a la meta en (5, 4).",
+        missingCondition: "Debes activar 'validar tipo lógico (VERDADERO)' para cumplir la condición."
+      }
+    }
   },
   {
     id: 9,
-    level: 1,
-    title: "Bucles y Condiciones Combinadas",
-    topic: "Combinar repeticiones y decisiones",
-    theory: "Al combinar bucles y condiciones creamos algoritmos inteligentes que pueden adaptarse al camino.\n• Uso de condiciones dentro de repeticiones.\n• Repetir hasta que.\n• Evaluación continua de una condición.",
-    dailyExample: "Caminar hasta llegar a una puerta, observando continuamente si el camino está libre.",
-    questions: [
-      "¿Qué sucede cuando colocamos una condición dentro de un bucle?",
-      "¿Para qué sirve repetir hasta que?",
-      "¿Cómo podemos combinar diferentes instrucciones?"
+    level: 3,
+    title: "Entrada, proceso y salida de información",
+    learningGoal: "Comprender las etapas de Entrada, Proceso y Salida, cómo se relacionan y cómo transformar datos en resultados.",
+    conceptDiscovery: "En una licuadora: echas fruta y leche (Entrada), se licúa (Proceso) y obtienes un batido (Salida).",
+    theory: "• Entrada: los datos que recibe el algoritmo (del usuario, un sensor o un valor inicial).\n• Proceso: las operaciones o pasos que transforman esos datos.\n• Salida: el resultado final que muestra o entrega el algoritmo.\n• El orden Entrada → Proceso → Salida es la base de casi cualquier programa.",
+    workedExample: {
+      problem: "Calcular el total a pagar al comprar 3 cuadernos de 4 soles cada uno.",
+      steps: "1. Entrada: cantidad = 3, precio = 4.\n2. Proceso: total = 3 * 4.\n3. Salida: mostrar 12 soles."
+    },
+    pseudocode: "INICIO\n  LEER cantidad, precio\n  ASIGNAR total = cantidad * precio\n  ESCRIBIR total\nFIN",
+    deskCheck: [
+      { step: "Entrada", state: "cantidad=3, precio=4", output: "-" },
+      { step: "Proceso", state: "total = 12", output: "-" },
+      { step: "Salida", state: "total = 12", output: "12" }
     ],
-    exampleProblem: "Un personaje debe avanzar hasta encontrar una meta.",
-    exampleSteps: "1. Iniciar el algoritmo.\n2. Ejecutar el bucle.\n3. Comprobar la condición.\n4. Continuar avanzando mientras corresponda.\n5. Detener la repetición al cumplir el objetivo.",
-    exampleBlocks: ["Repetir hasta que", "Si", "Avanzar", "Detectar obstáculo"],
-    challengeTitle: "Reto: Supera el recorrido inteligente",
-    objective: "Resolver un laberinto combinando bucles y condiciones.",
-    instructions: "1. Observa el laberinto.\n2. Identifica la condición que indica que llegaste al destino.\n3. Selecciona el bucle adecuado.\n4. Incorpora las condiciones necesarias.\n5. Programa los movimientos.\n6. Ejecuta y corrige el algoritmo.",
-    extra: "Resolver un recorrido diferente utilizando menos bloques.",
+    exampleBlocks: ["avanzar ⬆", "girar izquierda ↺", "girar derecha ↻", "establecer valor = %1", "sumar %1 al valor"],
+    challengeTitle: "Desafío 9: Entrada → Proceso → Salida con valor 10",
+    objective: "Llegar a la meta en máximo 12 pasos logrando que 'Valor / Dato' sea exactamente 10.",
+    instructions: "1. Entrada: establece un valor inicial (por ejemplo, 4).\n2. Proceso: suma o ajusta hasta llegar a 10.\n3. Salida: llega a la meta con 'Valor / Dato' igual a 10 en máximo 12 pasos.\n4. Ejecuta y verifica.",
+    extra: "¿Qué pasaría si el valor final supera 10 en este reto?",
     hints: [
-      "Coloca el bloque 'si hay camino adelante / si no' DENTRO de un bloque 'repetir'.",
-      "En la parte 'hacer', pon 'avanzar ⬆'.",
-      "En la parte 'si no', pon el giro correcto para esquivar el muro."
+      "Empieza estableciendo un valor (por ejemplo 5) y súmale otro valor (por ejemplo 5) para obtener 10.",
+      "El valor final debe ser exactamente 10 al llegar a (5, 5).",
+      "No superes los 12 pasos."
     ],
-    goalIcon: "🧩",
-    tools: ["robot_move", "robot_turn_left", "robot_turn_right", "robot_repeat", "robot_if_else_path"]
-  },
-  {
-    id: 10,
-    level: 1,
-    title: "Proyecto Integrador del Nivel 1",
-    topic: "Planificación y construcción de un algoritmo completo",
-    theory: "Un proyecto de programación integra todo lo aprendido en el nivel:\n• Análisis del problema.\n• Identificación de entradas y resultados.\n• Planificación de instrucciones.\n• Secuencias, repeticiones, condiciones y depuración.",
-    dailyExample: "Un personaje necesita atravesar un laberinto, recoger tres objetos y llegar a una salida.",
-    questions: [
-      "¿Qué debemos hacer antes de programar?",
-      "¿Qué bloques podemos utilizar?",
-      "¿Cómo comprobamos que el algoritmo funciona?"
-    ],
-    exampleProblem: "Laberinto con punto de inicio, obstáculos, objetos recolectables, camino con giros y meta final.",
-    exampleSteps: "1. Planificar el recorrido.\n2. Combinar secuencias, bucles y condiciones.\n3. Ejecutar y probar.\n4. Depurar cualquier error encontrado.",
-    exampleBlocks: ["Avanzar", "Girar", "Repetir", "Si / Si no"],
-    challengeTitle: "PROYECTO: AVENTURA EN EL LABERINTO",
-    objective: "Crear un algoritmo que permita completar un laberinto y recolectar objetos antes de llegar a la meta.",
-    instructions: "1. Utilizar un evento de inicio.\n2. Programar una secuencia de movimientos.\n3. Incorporar al menos un bucle.\n4. Utilizar una condición.\n5. Recoger los objetos indicados.\n6. Llegar al destino.\n7. Comprobar que el programa funciona.",
-    extra: "Resolver un segundo laberinto con una ruta diferente y reducir los bloques utilizados.",
-    hints: [
-      "Aplica la misma estrategia: usa 'repetir' con un condicional adentro.",
-      "Revisa que no queden bloques desconectados.",
-      "¡Completa la ruta para obtener el producto final del Nivel 1!"
-    ],
-    goalIcon: "🏆",
-    tools: ["robot_move", "robot_turn_left", "robot_turn_right", "robot_repeat", "robot_if_else_path"]
+    goalIcon: "🔄",
+    lab: {
+      mode: "exact_value",
+      targetValue: 10,
+      maxSteps: 12,
+      conditionText: "Llegar a la meta en máximo 12 pasos con Valor / Dato exactamente igual a 10.",
+      start: { x: 1, y: 2, dir: 1 },
+      goal: { x: 5, y: 5 },
+      cellValues: {},
+      map: [
+        [1, 1, 1, 1, 1, 1, 1],
+        [1, 1, 1, 1, 1, 1, 1],
+        [1, 0, 0, 0, 1, 1, 1],
+        [1, 1, 1, 0, 0, 1, 1],
+        [1, 1, 1, 1, 0, 1, 1],
+        [1, 1, 1, 1, 0, 0, 1],
+        [1, 1, 1, 1, 1, 1, 1]
+      ],
+      tools: ["robot_move", "robot_turn_left", "robot_turn_right", "var_set_value", "var_add_value"],
+      messages: {
+        stepLimit: "Excediste los 12 pasos. Revisa tu ruta.",
+        goalNotReached: "No llegaste a la meta en (5, 5).",
+        missingCondition: "El valor en la meta debe ser exactamente 10 (revisa 'Valor / Dato')."
+      }
+    }
   },
 
-  // ================= NIVEL 2: MAKECODE ARCADE =================
+  // ================= NIVEL 4: OPERADORES Y OPERACIONES =================
+  {
+    id: 10,
+    level: 4,
+    title: "Operadores aritméticos",
+    learningGoal: "Utilizar suma, resta, multiplicación, división y módulo (residuo), trabajar con variables y respetar el orden de operaciones.",
+    conceptDiscovery: "Si tienes 10 caramelos y los repartes en grupos de 3, haces 3 grupos completos y te sobra 1 caramelo: ese residuo es el operador módulo.",
+    theory: "• Los operadores aritméticos realizan cálculos: suma (+), resta (-), multiplicación (*), división (/) y módulo (%).\n• El módulo obtiene el residuo o sobrante de una división entera.\n• Las variables permiten calcular con valores dinámicos.\n• Primero se resuelven paréntesis, luego multiplicaciones/divisiones/módulo, y finalmente sumas/restas.",
+    workedExample: {
+      problem: "Calcular cuántos grupos de 4 jugadores se forman con 14 estudiantes y cuántos sobran.",
+      steps: "1. Grupos completos: 14 / 4 = 3 grupos.\n2. Estudiantes que sobran (módulo): 14 % 4 = 2.\n3. Resultado: 3 grupos y sobran 2."
+    },
+    pseudocode: "INICIO\n  ASIGNAR estudiantes = 14\n  ASIGNAR grupos = estudiantes / 4\n  ASIGNAR sobran = estudiantes % 4\n  ESCRIBIR grupos, sobran\nFIN",
+    deskCheck: [
+      { step: "Paso 1", state: "estudiantes = 14", output: "-" },
+      { step: "Paso 2", state: "grupos = 3 (entero)", output: "-" },
+      { step: "Paso 3", state: "sobran = 2", output: "3 y sobran 2" }
+    ],
+    exampleBlocks: ["avanzar ⬆", "girar izquierda ↺", "girar derecha ↻", "establecer valor = %1", "multiplicar valor por %1", "restar %1 al valor"],
+    challengeTitle: "Desafío 10: Calcula 15 usando operadores aritméticos",
+    objective: "Llegar a la meta en máximo 12 pasos logrando que 'Valor / Dato' sea exactamente 15.",
+    instructions: "1. Usa 'establecer valor', 'multiplicar valor por' o 'restar al valor' para llegar a 15.\n2. Por ejemplo: 4 * 4 - 1 = 15.\n3. Avanza hasta la meta en (5, 2) en 12 pasos o menos.\n4. Ejecuta y comprueba.",
+    extra: "Prueba otra combinación aritmética distinta que también dé como resultado 15.",
+    hints: [
+      "Intenta establecer 4, multiplicar por 4 (da 16) y restar 1 (da 15).",
+      "El valor al llegar a (5, 2) debe ser exactamente 15.",
+      "No superes los 12 pasos."
+    ],
+    goalIcon: "➕",
+    lab: {
+      mode: "exact_value",
+      targetValue: 15,
+      maxSteps: 12,
+      conditionText: "Llegar a la meta en máximo 12 pasos con Valor / Dato exactamente igual a 15.",
+      start: { x: 1, y: 4, dir: 0 },
+      goal: { x: 5, y: 2 },
+      cellValues: {},
+      map: [
+        [1, 1, 1, 1, 1, 1, 1],
+        [1, 1, 1, 1, 1, 1, 1],
+        [1, 0, 0, 0, 0, 0, 1],
+        [1, 0, 1, 1, 1, 1, 1],
+        [1, 0, 1, 1, 1, 1, 1],
+        [1, 1, 1, 1, 1, 1, 1],
+        [1, 1, 1, 1, 1, 1, 1]
+      ],
+      tools: ["robot_move", "robot_turn_left", "robot_turn_right", "var_set_value", "op_mul_value", "op_sub_value"],
+      messages: {
+        stepLimit: "Excediste los 12 pasos. Revisa tu recorrido.",
+        goalNotReached: "No llegaste a la meta en (5, 2).",
+        missingCondition: "El valor en la meta debe ser exactamente 15. Revisa tus operaciones aritméticas."
+      }
+    }
+  },
   {
     id: 11,
-    level: 2,
-    title: "Conociendo MakeCode Arcade",
-    topic: "Introducción al entorno de programación MakeCode Arcade",
-    theory: "MakeCode Arcade es una plataforma para crear videojuegos 2D mediante bloques.\n• Interfaz del editor y área de programación.\n• Categorías de bloques.\n• Simulador del videojuego.\n• Botones ejecutar, detener, reiniciar y guardado del proyecto.",
-    dailyExample: "Explorar el control y la pantalla de una consola portátil antes de empezar a jugar.",
-    questions: [
-      "¿Qué es MakeCode Arcade?",
-      "¿Para qué sirve el simulador?",
-      "¿Dónde se encuentran los bloques?"
+    level: 4,
+    title: "Operadores de comparación",
+    learningGoal: "Comparar valores usando mayor que (>), menor que (<), igualdad (=) e inequidad, obteniendo resultados de verdadero o falso.",
+    conceptDiscovery: "Comparar si tu puntaje (85) es mayor que el puntaje mínimo (70) responde con un simple VERDADERO o FALSO.",
+    theory: "• Comparar consiste en confrontar dos valores para saber cómo se relacionan.\n• Operadores frecuentes: mayor que (>), menor que (<), mayor o igual (>=), menor o igual (<=), igual (=) y distinto (!=).\n• Toda comparación produce un valor lógico: VERDADERO o FALSO.\n• Se usan para tomar decisiones basadas en cantidades, edades, precios o puntajes.",
+    workedExample: {
+      problem: "Comprobar si un juego requiere al menos 10 puntos y el jugador tiene 10 puntos.",
+      steps: "1. puntajes_jugador = 10, minimo = 10.\n2. Evaluamos puntajes_jugador >= minimo.\n3. Como 10 es igual a 10, el resultado es VERDADERO."
+    },
+    pseudocode: "INICIO\n  ASIGNAR puntaje = 10\n  ASIGNAR meta_puntos = 10\n  ASIGNAR puede_avanzar = (puntaje >= meta_puntos)\n  ESCRIBIR puede_avanzar\nFIN",
+    deskCheck: [
+      { step: "Variables", state: "puntaje=10, meta_puntos=10", output: "-" },
+      { step: "Comparación", state: "10 >= 10 -> VERDADERO", output: "VERDADERO" }
     ],
-    exampleProblem: "Crear un proyecto nuevo y mostrar un mensaje inicial.",
-    exampleSteps: "1. Crear un proyecto.\n2. Identificar el bloque de inicio.\n3. Agregar un bloque de mensaje.\n4. Escribir un texto.\n5. Ejecutar el programa.\n6. Observar el resultado.",
-    exampleBlocks: ["Al iniciar", "Mostrar texto", "Mostrar icono o imagen"],
-    challengeTitle: "Reto: Mi primer programa en Arcade",
-    objective: "Crear un proyecto inicial que muestre un mensaje de bienvenida.",
-    instructions: "1. Ingresa al editor de MakeCode Arcade.\n2. Crea un proyecto nuevo.\n3. Identifica las categorías de bloques.\n4. Programa un mensaje de bienvenida.\n5. Ejecuta el programa.\n6. Comprueba el resultado en el simulador.",
-    extra: "Crear una pantalla de bienvenida con un título y un mensaje adicional.",
+    exampleBlocks: ["avanzar ⬆", "girar izquierda ↺", "girar derecha ↻", "establecer valor = %1", "comparar valor > %1"],
+    challengeTitle: "Desafío 11: Compara si tu valor es mayor que 8",
+    objective: "Llegar a la meta en máximo 12 pasos con un valor mayor que 8 y habiendo evaluado la comparación.",
+    instructions: "1. Asigna un número mayor que 8 (por ejemplo, 12).\n2. Usa el bloque 'comparar valor > 8'.\n3. Avanza hasta la meta en (5, 4) en 12 pasos o menos.\n4. Ejecuta y verifica.",
+    extra: "¿Qué devolvería 'comparar valor > 8' si tu valor fuera 8?",
     hints: [
-      "Usa el botón 'Abrir plataforma' en la parte superior si deseas probar MakeCode Arcade.",
-      "En el simulador integrado, lleva al robot hasta la meta para registrar tu sesión.",
-      "Usa 'avanzar ⬆' y 'girar' según el camino."
+      "Establece un valor como 10 o 12 y luego usa 'comparar valor > 8'.",
+      "Asegúrate de llegar a (5, 4) sin exceder 12 pasos.",
+      "Revisa que no queden bloques sueltos."
     ],
-    goalIcon: "🎮",
-    tools: ["robot_move", "robot_turn_left", "robot_turn_right", "robot_repeat"]
+    goalIcon: "⚖️",
+    lab: {
+      mode: "compare_gt",
+      threshold: 8,
+      maxSteps: 12,
+      conditionText: "Llegar a la meta en máximo 12 pasos con Valor / Dato > 8 y comparación ejecutada.",
+      start: { x: 1, y: 1, dir: 2 },
+      goal: { x: 5, y: 4 },
+      cellValues: {},
+      map: [
+        [1, 1, 1, 1, 1, 1, 1],
+        [1, 0, 1, 1, 1, 1, 1],
+        [1, 0, 1, 1, 1, 1, 1],
+        [1, 0, 0, 0, 0, 1, 1],
+        [1, 1, 1, 1, 0, 0, 1],
+        [1, 1, 1, 1, 1, 1, 1],
+        [1, 1, 1, 1, 1, 1, 1]
+      ],
+      tools: ["robot_move", "robot_turn_left", "robot_turn_right", "var_set_value", "cmp_gt_8"],
+      messages: {
+        stepLimit: "Superaste los 12 pasos. Acorta la ruta.",
+        goalNotReached: "No llegaste a la meta en (5, 4).",
+        missingCondition: "Necesitas un valor mayor que 8 y usar el bloque de comparación 'valor > 8'."
+      }
+    }
   },
   {
     id: 12,
-    level: 2,
-    title: "Personajes y Escenarios",
-    topic: "Crear personajes y diseñar escenarios",
-    theory: "En un videojuego 2D:\n• Un sprite es un personaje u objeto programable.\n• El escenario es el fondo donde ocurre la acción.\n• Con el editor de imágenes puedes diseñar y personalizar tu propia imagen digital.",
-    dailyExample: "Los actores y la escenografía en una obra de teatro.",
-    questions: [
-      "¿Qué es un sprite?",
-      "¿Para qué sirve un escenario?",
-      "¿Cómo podemos personalizar un personaje?"
+    level: 4,
+    title: "Operadores lógicos",
+    learningGoal: "Comprender y combinar condiciones mediante Y (AND), O (OR) y NO (NOT) para resolver situaciones con varias reglas.",
+    conceptDiscovery: "Para salir al recreo: 'Y (AND)' exige terminar la tarea Y que toque el timbre; 'O (OR)' basta con lluvia O granizo; 'NO (NOT)' invierte lo que tienes.",
+    theory: "• Los operadores lógicos combinan o niegan condiciones.\n• Y (AND): es VERDADERO solo si todas las condiciones unidas son VERDADERAS.\n• O (OR): es VERDADERO si al menos una de las condiciones es VERDADERA.\n• NO (NOT): invierte el valor lógico (cambia VERDADERO por FALSO y viceversa).",
+    workedExample: {
+      problem: "Entrar a un club de lectura si tienes permiso Y traes tu carné.",
+      steps: "1. permiso = VERDADERO, carne = FALSO.\n2. Evaluamos permiso Y carne.\n3. Como falta el carné, el resultado es FALSO."
+    },
+    pseudocode: "INICIO\n  ASIGNAR tiene_permiso = VERDADERO\n  ASIGNAR tiene_carne = FALSO\n  ASIGNAR entra = tiene_permiso Y tiene_carne\n  ESCRIBIR entra\nFIN",
+    deskCheck: [
+      { step: "Condiciones", state: "permiso=V, carne=F", output: "-" },
+      { step: "Operador Y", state: "V Y F -> FALSO", output: "FALSO" }
     ],
-    exampleProblem: "Crear un videojuego donde un explorador aparece en un bosque.",
-    exampleSteps: "1. Crear el personaje.\n2. Seleccionar o dibujar su imagen.\n3. Configurar el fondo.\n4. Crear el evento de inicio.\n5. Mostrar el personaje en el escenario.\n6. Ejecutar el videojuego.",
-    exampleBlocks: ["Crear sprite", "Establecer fondo", "Al iniciar", "Mostrar personaje"],
-    challengeTitle: "Reto: Diseña tu primer escenario",
-    objective: "Crear un escenario con un personaje principal.",
-    instructions: "1. Crea un proyecto.\n2. Diseña un personaje.\n3. Selecciona un fondo.\n4. Configura la aparición del personaje.\n5. Ejecuta el videojuego.\n6. Comprueba que el personaje aparece correctamente.",
-    extra: "Agregar un segundo personaje que represente un objeto o elemento del escenario.",
+    exampleBlocks: ["avanzar ⬆", "girar izquierda ↺", "girar derecha ↻", "condición Y (camino libre Y valor >= 5)", "establecer valor = %1"],
+    challengeTitle: "Desafío 12: Condición lógica Y (camino libre y valor >= 5)",
+    objective: "Llegar a la meta en máximo 12 pasos con un valor >= 5 y comprobando la condición lógica Y.",
+    instructions: "1. Asigna un valor mayor o igual a 5 (por ejemplo, 5).\n2. Usa el bloque 'si camino libre Y valor >= 5' para avanzar.\n3. Llega a la meta en (5, 3) en 12 pasos o menos.\n4. Ejecuta y verifica.",
+    extra: "¿Qué pasaría si el valor fuera 3 en lugar de 5 al evaluar 'camino libre Y valor >= 5'?",
     hints: [
-      "Identifica el punto de inicio y la meta.",
-      "Usa giros para orientar al robot antes de avanzar.",
-      "Asegúrate de no dejar bloques sueltos."
+      "Primero establece un valor >= 5 (como 5 o 7).",
+      "Usa el bloque de condición lógica Y antes de avanzar.",
+      "Revisa el camino desde (1, 3) hasta (5, 3)."
     ],
-    goalIcon: "🖼️",
-    tools: ["robot_move", "robot_turn_left", "robot_turn_right", "robot_repeat"]
+    goalIcon: "🔗",
+    lab: {
+      mode: "logic_and",
+      minVal: 5,
+      maxSteps: 12,
+      conditionText: "Llegar a la meta en máximo 12 pasos con Valor / Dato >= 5 y condición Y evaluada.",
+      start: { x: 1, y: 3, dir: 1 },
+      goal: { x: 5, y: 3 },
+      cellValues: {},
+      map: [
+        [1, 1, 1, 1, 1, 1, 1],
+        [1, 1, 1, 1, 1, 1, 1],
+        [1, 1, 1, 1, 1, 1, 1],
+        [1, 0, 0, 0, 0, 0, 1],
+        [1, 1, 1, 1, 1, 1, 1],
+        [1, 1, 1, 1, 1, 1, 1],
+        [1, 1, 1, 1, 1, 1, 1]
+      ],
+      tools: ["robot_move", "robot_turn_left", "robot_turn_right", "var_set_value", "logic_if_and"],
+      messages: {
+        stepLimit: "Excediste los 12 pasos permitidos.",
+        goalNotReached: "No llegaste a la meta en (5, 3).",
+        missingCondition: "Asegúrate de tener Valor / Dato >= 5 y usar el bloque de condición lógica Y."
+      }
+    }
   },
+
+  // ================= NIVEL 5: DECISIONES Y CONDICIONES =================
   {
     id: 13,
-    level: 2,
-    title: "Eventos y Controles del Jugador",
-    topic: "Controlar un videojuego mediante eventos",
-    theory: "Un evento es una acción que dispara código en respuesta al usuario:\n• Eventos de inicio.\n• Eventos de teclado o botones.\n• Diferencia entre movimiento automático y movimiento controlado por el jugador.",
-    dailyExample: "Presionar los botones de un control para hacer saltar a un personaje.",
-    questions: [
-      "¿Qué es un evento?",
-      "¿Qué sucede cuando presionamos un botón?",
-      "¿Cómo podemos controlar un personaje?"
+    level: 5,
+    title: "Condiciones simples (SI)",
+    learningGoal: "Comprender cómo funciona la estructura SI, qué ocurre cuando es verdadera o falsa y su relación con las comparaciones.",
+    conceptDiscovery: "Si hay un charco frente a ti, saltas; si no hay charco, sigues caminando normal.",
+    theory: "• Una condición es una pregunta o prueba lógica que se evalúa como VERDADERA o FALSA.\n• La estructura SI ejecuta su bloque interno únicamente cuando la condición es VERDADERA.\n• Si la condición es FALSA, se salta el bloque interno y continúa el programa.\n• Las comparaciones suelen formar la condición dentro de un SI.",
+    workedExample: {
+      problem: "Mostrar '¡Aprobaste!' solo si la nota es mayor o igual a 11.",
+      steps: "1. nota = 15.\n2. Condición: nota >= 11 es VERDADERA.\n3. Se ejecuta la acción de mostrar '¡Aprobaste!'."
+    },
+    pseudocode: "INICIO\n  ASIGNAR nota = 15\n  SI nota >= 11 ENTONCES\n    ESCRIBIR '¡Aprobaste!'\n  FIN SI\nFIN",
+    deskCheck: [
+      { step: "Entrada", state: "nota = 15", output: "-" },
+      { step: "SI nota >= 11", state: "15 >= 11 es VERDADERO", output: "¡Aprobaste!" }
     ],
-    exampleProblem: "Un personaje se mueve utilizando los controles del simulador.",
-    exampleSteps: "1. Crear un personaje.\n2. Identificar el bloque de control.\n3. Configurar el movimiento.\n4. Ejecutar el videojuego.\n5. Presionar los controles.\n6. Observar el movimiento.",
-    exampleBlocks: ["Mover con botones", "Al presionar botón", "Movimiento del sprite"],
-    challengeTitle: "Reto: Controla a tu personaje",
-    objective: "Programar un personaje que se mueva utilizando los controles del videojuego.",
-    instructions: "1. Crea un personaje.\n2. Configura el movimiento.\n3. Asigna los controles.\n4. Ejecuta el videojuego.\n5. Presiona los diferentes botones.\n6. Comprueba que el personaje responde correctamente.",
-    extra: "Agregar un segundo control para que el personaje realice una acción diferente.",
+    exampleBlocks: ["avanzar ⬆", "girar izquierda ↺", "girar derecha ↻", "si hay camino adelante"],
+    challengeTitle: "Desafío 13: Avanza usando condición simple (SI)",
+    objective: "Usar 'si hay camino adelante' para avanzar y llegar a la meta en máximo 12 pasos.",
+    instructions: "1. Coloca 'si hay camino adelante' y pon 'avanzar ⬆' adentro.\n2. Añade los giros necesarios para rodear los muros.\n3. Llega a la meta en (5, 5) en 12 pasos o menos.\n4. Ejecuta y comprueba.",
+    extra: "Observa qué ocurre cuando el bloque 'si hay camino adelante' evalúa un muro.",
     hints: [
-      "Combina 'avanzar ⬆' con giros precisos.",
-      "Verifica cuántas veces debes avanzar en cada tramo.",
-      "Ejecuta para comprobar tu ruta."
+      "Usa 'si hay camino adelante' para avanzar por los tramos libres.",
+      "Gira cuando el camino enfrente esté bloqueado.",
+      "La meta está en (5, 5)."
     ],
-    goalIcon: "🕹️",
-    tools: ["robot_move", "robot_turn_left", "robot_turn_right", "robot_repeat", "robot_if_path"]
+    goalIcon: "🚦",
+    lab: {
+      mode: "simple_if",
+      maxSteps: 12,
+      conditionText: "Llegar a la meta en máximo 12 pasos usando 'si hay camino adelante'.",
+      start: { x: 1, y: 1, dir: 1 },
+      goal: { x: 5, y: 5 },
+      cellValues: {},
+      map: [
+        [1, 1, 1, 1, 1, 1, 1],
+        [1, 0, 0, 0, 1, 1, 1],
+        [1, 1, 1, 0, 1, 1, 1],
+        [1, 1, 1, 0, 0, 0, 1],
+        [1, 1, 1, 1, 1, 0, 1],
+        [1, 1, 1, 1, 1, 0, 1],
+        [1, 1, 1, 1, 1, 1, 1]
+      ],
+      tools: ["robot_move", "robot_turn_left", "robot_turn_right", "robot_if_path"],
+      messages: {
+        stepLimit: "Superaste los 12 pasos. Revisa tu ruta.",
+        goalNotReached: "No llegaste a la meta en (5, 5).",
+        missingCondition: "Utiliza el bloque 'si hay camino adelante' en tu solución."
+      }
+    }
   },
   {
     id: 14,
-    level: 2,
-    title: "Coordenadas y Movimiento",
-    topic: "Ubicación de personajes mediante coordenadas X e Y",
-    theory: "Las coordenadas indican la posición exacta de un personaje en pantalla:\n• Eje horizontal X (izquierda / derecha).\n• Eje vertical Y (arriba / abajo).\n• Límites del escenario y ubicación inicial.",
-    dailyExample: "Encontrar una casilla en un tablero usando su fila y su columna.",
-    questions: [
-      "¿Qué representa el eje X?",
-      "¿Qué representa el eje Y?",
-      "¿Cómo podemos cambiar la posición de un personaje?"
+    level: 5,
+    title: "Decisiones dobles (SI - SINO)",
+    learningGoal: "Diseñar decisiones con dos caminos excluyentes (SI - SINO), organizar instrucciones y evitar decisiones contradictorias.",
+    conceptDiscovery: "En un cruce con dos caminos: SI hay paso libre, avanzas; SINO (si está bloqueado), giras.",
+    theory: "• Una decisión doble (SI - SINO) define dos rutas: una cuando la condición es VERDADERA y otra cuando es FALSA.\n• Solo una de las dos ramas se ejecuta en cada evaluación.\n• Evita contradicciones asegurándote de que cada rama haga lo que realmente corresponde a su caso.",
+    workedExample: {
+      problem: "Determinar si un número es par o impar usando el residuo al dividir entre 2.",
+      steps: "1. numero = 7.\n2. Evaluamos numero % 2 = 0.\n3. Como 7 % 2 es 1 (no 0), es FALSO y entra al SINO: 'Es impar'."
+    },
+    pseudocode: "INICIO\n  ASIGNAR numero = 7\n  SI numero % 2 = 0 ENTONCES\n    ESCRIBIR 'Es par'\n  SINO\n    ESCRIBIR 'Es impar'\n  FIN SI\nFIN",
+    deskCheck: [
+      { step: "Entrada", state: "numero = 7", output: "-" },
+      { step: "SI numero % 2 = 0", state: "1 = 0 es FALSO -> rama SINO", output: "Es impar" }
     ],
-    exampleProblem: "Colocar un personaje en el centro del escenario y moverlo hacia una posición determinada.",
-    exampleSteps: "1. Crear un personaje.\n2. Identificar su posición inicial.\n3. Observar los valores X e Y.\n4. Modificar su posición.\n5. Ejecutar el programa.\n6. Comprobar el desplazamiento.",
-    exampleBlocks: ["Establecer posición X", "Establecer posición Y", "Cambiar X", "Cambiar Y"],
-    challengeTitle: "Reto: Ubica al personaje",
-    objective: "Controlar la ubicación de un personaje mediante coordenadas.",
-    instructions: "1. Crea un personaje.\n2. Configura su posición inicial.\n3. Cambia el valor de X.\n4. Modifica el valor de Y.\n5. Ejecuta el videojuego.\n6. Observa cómo cambia su ubicación.",
-    extra: "Programar el desplazamiento del personaje entre tres posiciones diferentes.",
+    exampleBlocks: ["avanzar ⬆", "girar izquierda ↺", "girar derecha ↻", "repetir", "si hay camino adelante / si no"],
+    challengeTitle: "Desafío 14: Avanza SI hay camino, SINO gira",
+    objective: "Usar 'si hay camino adelante / si no' dentro de una repetición para llegar a la meta en máximo 12 pasos.",
+    instructions: "1. Coloca 'si hay camino adelante / si no' dentro de 'repetir'.\n2. En 'hacer', pon 'avanzar ⬆'; en 'si no', pon un giro.\n3. Llega a la meta en (5, 1) en 12 pasos o menos.\n4. Ejecuta y observa.",
+    extra: "¿Qué pasaría si en 'si no' pusieras 'avanzar ⬆' en vez de girar?",
     hints: [
-      "Observa cómo cada 'avanzar ⬆' cambia la coordenada X o Y del robot.",
-      "Usa 'repetir' si tienes que moverte varias casillas seguidas.",
-      "Comprueba no salirte del camino."
+      "Usa 'repetir' con 'si hay camino adelante / si no' adentro.",
+      "Cuando no haya camino adelante, el robot girará hacia el lado libre.",
+      "La meta está en (5, 1)."
     ],
-    goalIcon: "🎯",
-    tools: ["robot_move", "robot_turn_left", "robot_turn_right", "robot_repeat"]
+    goalIcon: "🔀",
+    lab: {
+      mode: "if_else",
+      maxSteps: 12,
+      conditionText: "Llegar a la meta en máximo 12 pasos usando 'si hay camino adelante / si no'.",
+      start: { x: 1, y: 3, dir: 0 },
+      goal: { x: 5, y: 1 },
+      cellValues: {},
+      map: [
+        [1, 1, 1, 1, 1, 1, 1],
+        [1, 1, 0, 0, 0, 0, 1],
+        [1, 1, 0, 1, 1, 1, 1],
+        [1, 0, 0, 1, 1, 1, 1],
+        [1, 1, 1, 1, 1, 1, 1],
+        [1, 1, 1, 1, 1, 1, 1],
+        [1, 1, 1, 1, 1, 1, 1]
+      ],
+      tools: ["robot_move", "robot_turn_left", "robot_turn_right", "robot_repeat", "robot_if_else_path"],
+      messages: {
+        stepLimit: "Excediste los 12 pasos. Ajusta tu bucle y decisión.",
+        goalNotReached: "No alcanzaste la meta en (5, 1).",
+        missingCondition: "Debes usar el bloque 'si hay camino adelante / si no'."
+      }
+    }
   },
   {
     id: 15,
-    level: 2,
-    title: "Colisiones e Interacciones",
-    topic: "¿Cómo interactúan los personajes y objetos?",
-    theory: "Una colisión ocurre cuando dos sprites entran en contacto en el escenario.\n• Detección de contacto.\n• Acciones al tocar un objeto.\n• Recolección de elementos y respuesta del videojuego.",
-    dailyExample: "Un jugador que atrapa una pelota con sus manos.",
-    questions: [
-      "¿Qué es una colisión?",
-      "¿Qué sucede cuando dos personajes se encuentran?",
-      "¿Cómo podemos detectar que un objeto fue recogido?"
+    level: 5,
+    title: "Condiciones múltiples y anidadas",
+    learningGoal: "Evaluar varias posibilidades con SI - SINO SI - SINO, organizar condiciones dentro de otras y cuidar el orden de evaluación.",
+    conceptDiscovery: "Al clasificar edades: si es menor de 12 es niño; si no, si es menor de 18 es adolescente; si no, es adulto.",
+    theory: "• Las condiciones múltiples (SI - SINO SI - SINO) revisan varias opciones en orden hasta encontrar la primera verdadera.\n• Las condiciones anidadas colocan una decisión dentro de otra para afinar un criterio.\n• El orden de evaluación es clave: si revisas mal el orden, un caso puede caer en el grupo equivocado.",
+    workedExample: {
+      problem: "Clasificar una calificación de 0 a 20 en Excelente (>=18), Bueno (>=14) o En proceso (<14).",
+      steps: "1. calificacion = 16.\n2. ¿>= 18? Falso.\n3. ¿>= 14? Verdadero -> 'Bueno'."
+    },
+    pseudocode: "INICIO\n  ASIGNAR calificacion = 16\n  SI calificacion >= 18 ENTONCES\n    ESCRIBIR 'Excelente'\n  SINO SI calificacion >= 14 ENTONCES\n    ESCRIBIR 'Bueno'\n  SINO\n    ESCRIBIR 'En proceso'\n  FIN SI\nFIN",
+    deskCheck: [
+      { step: "Entrada", state: "calificacion = 16", output: "-" },
+      { step: "Evaluación", state: "No >=18; sí >=14", output: "Bueno" }
     ],
-    exampleProblem: "Un personaje recoge una moneda cuando entra en contacto con ella.",
-    exampleSteps: "1. Crear un personaje.\n2. Crear una moneda.\n3. Detectar el contacto entre ambos.\n4. Programar una acción.\n5. Ocultar o retirar la moneda.\n6. Ejecutar el videojuego.",
-    exampleBlocks: ["Al ocurrir una superposición", "Sprite", "Destruir sprite", "Mostrar efecto o sonido"],
-    challengeTitle: "Reto: Recoge las monedas",
-    objective: "Crear un videojuego donde el personaje recolecte objetos mediante colisiones.",
-    instructions: "1. Crea un personaje.\n2. Crea tres monedas.\n3. Configura el movimiento.\n4. Detecta el contacto entre el personaje y las monedas.\n5. Programa la acción de recoger.\n6. Comprueba que los objetos desaparecen al recogerlos.",
-    extra: "Agregar un objeto especial que produzca una reacción diferente cuando el personaje lo toque.",
+    exampleBlocks: ["avanzar ⬆", "girar izquierda ↺", "girar derecha ↻", "repetir", "si hay camino adelante / si no"],
+    challengeTitle: "Desafío 15: Decisiones encadenadas en laberinto en Z",
+    objective: "Llegar a la meta en máximo 14 pasos combinando repetición y decisión doble.",
+    instructions: "1. Observa el recorrido en forma de Z desde (1, 1) hasta (5, 5).\n2. Combina 'repetir' y 'si hay camino adelante / si no'.\n3. Completa el recorrido en 14 pasos o menos.\n4. Ejecuta y verifica.",
+    extra: "¿Por qué es importante el orden de los giros en un camino con varias esquinas?",
     hints: [
-      "Lleva al robot hasta la moneda para simular la colisión.",
-      "Puedes usar un bucle 'repetir' para ahorrar bloques.",
-      "Verifica la dirección antes de cada movimiento."
+      "Avanza por la fila 1 hasta (3, 1), baja por la columna 3 hasta (3, 3) y ve a (5, 3) y (5, 5).",
+      "Usa 'repetir' y 'si hay camino adelante / si no' para resolverlo.",
+      "Cuenta tus pasos para no superar 14."
     ],
-    goalIcon: "🪙",
-    tools: ["robot_move", "robot_turn_left", "robot_turn_right", "robot_repeat", "robot_if_path"]
+    goalIcon: "🌲",
+    lab: {
+      mode: "if_else",
+      maxSteps: 14,
+      conditionText: "Llegar a la meta en máximo 14 pasos usando 'si hay camino adelante / si no'.",
+      start: { x: 1, y: 1, dir: 1 },
+      goal: { x: 5, y: 5 },
+      cellValues: {},
+      map: [
+        [1, 1, 1, 1, 1, 1, 1],
+        [1, 0, 0, 0, 1, 1, 1],
+        [1, 1, 1, 0, 1, 1, 1],
+        [1, 1, 1, 0, 0, 0, 1],
+        [1, 1, 1, 1, 1, 0, 1],
+        [1, 1, 1, 1, 1, 0, 1],
+        [1, 1, 1, 1, 1, 1, 1]
+      ],
+      tools: ["robot_move", "robot_turn_left", "robot_turn_right", "robot_repeat", "robot_if_else_path"],
+      messages: {
+        stepLimit: "Superaste los 14 pasos. Revisa la secuencia de decisiones.",
+        goalNotReached: "No llegaste a la meta en (5, 5).",
+        missingCondition: "Debes usar el bloque 'si hay camino adelante / si no'."
+      }
+    }
   },
+
+  // ================= NIVEL 6: REPETICIONES Y CICLOS =================
   {
     id: 16,
-    level: 2,
-    title: "Variables y Sistema de Puntuación",
-    topic: "Guardar y modificar información mediante variables",
-    theory: "Una variable permite guardar información que puede cambiar mientras se ejecuta el juego.\n• Nombre de la variable y valor inicial.\n• Incrementar y disminuir valores.\n• Uso de variables numéricas para sistemas de puntuación.",
-    dailyExample: "El marcador de goles en un partido de fútbol.",
-    questions: [
-      "¿Qué es una variable?",
-      "¿Por qué debemos asignarle un valor inicial?",
-      "¿Cómo podemos aumentar una puntuación?"
+    level: 6,
+    title: "¿Qué son los ciclos y las repeticiones?",
+    learningGoal: "Entender qué es un ciclo y una iteración, por qué conviene repetir con ciclos en vez de copiar a mano y reconocer su inicio, ejecución y fin.",
+    conceptDiscovery: "En vez de escribir 'salta' diez veces en una hoja, escribes una sola regla: repite 'salta' 10 veces.",
+    theory: "• Un ciclo o bucle repite un bloque de instrucciones varias veces.\n• Cada repetición completa del bloque se llama iteración.\n• Usar ciclos ahorra trabajo, reduce errores al copiar y facilita modificar el programa.\n• Todo ciclo tiene un inicio, una ejecución repetida y una condición o cantidad que lo detiene.",
+    workedExample: {
+      problem: "Repetir el saludo '¡Listos!' 3 veces.",
+      steps: "1. Iteración 1: muestra '¡Listos!'.\n2. Iteración 2: muestra '¡Listos!'.\n3. Iteración 3: muestra '¡Listos!' y termina el ciclo."
+    },
+    pseudocode: "INICIO\n  REPETIR 3 VECES\n    ESCRIBIR '¡Listos!'\n  FIN REPETIR\nFIN",
+    deskCheck: [
+      { step: "Iteración 1", state: "Repetición 1 de 3", output: "¡Listos!" },
+      { step: "Iteración 2", state: "Repetición 2 de 3", output: "¡Listos!" },
+      { step: "Iteración 3", state: "Repetición 3 de 3 (fin)", output: "¡Listos!" }
     ],
-    exampleProblem: "Un videojuego donde el jugador gana puntos al recoger monedas.",
-    exampleSteps: "1. Crear la variable Puntos.\n2. Inicializarla en cero.\n3. Detectar cuando se recoge una moneda.\n4. Sumar un punto.\n5. Mostrar la puntuación.\n6. Comprobar el resultado.",
-    exampleBlocks: ["Establecer variable", "Cambiar variable", "Mostrar puntuación", "Al ocurrir una superposición"],
-    challengeTitle: "Reto: Crea un contador de puntos",
-    objective: "Crear un sistema de puntuación que aumente cada vez que el personaje recolecta un objeto.",
-    instructions: "1. Crea la variable Puntos.\n2. Configura su valor inicial en cero.\n3. Crea los objetos recolectables.\n4. Programa las colisiones.\n5. Aumenta un punto por cada objeto recogido.\n6. Muestra la puntuación en pantalla.",
-    extra: "Crear una segunda variable llamada Bonificación y aumentar dos puntos cuando se recoja un objeto especial.",
+    exampleBlocks: ["repetir %1 veces", "avanzar ⬆", "girar izquierda ↺", "girar derecha ↻"],
+    challengeTitle: "Desafío 16: Usa un ciclo 'repetir' en pasillo largo",
+    objective: "Llegar a la meta en máximo 8 pasos utilizando obligatoriamente el bloque 'repetir'.",
+    instructions: "1. Observa cuántas casillas hay en línea recta desde (1, 2) hasta (5, 2).\n2. Coloca 'avanzar ⬆' dentro de un bloque 'repetir'.\n3. Llega a la meta en 8 pasos o menos.\n4. Ejecuta y comprueba.",
+    extra: "Compara cuántos bloques necesitaste con 'repetir' frente a poner bloques sueltos.",
     hints: [
-      "Recuerda llegar a la meta usando la ruta más corta.",
-      "Puedes combinar 'repetir' con 'avanzar ⬆'.",
-      "Asegúrate de conectar todos los bloques."
+      "Debes usar el bloque 'repetir' al menos una vez.",
+      "Desde (1, 2) hasta (5, 2) hay 4 casillas de avance.",
+      "Coloca 'avanzar ⬆' dentro de 'repetir 4 veces'."
     ],
-    goalIcon: "💯",
-    tools: ["robot_move", "robot_turn_left", "robot_turn_right", "robot_repeat", "robot_if_else_path"]
+    goalIcon: "🔁",
+    lab: {
+      mode: "require_repeat",
+      maxSteps: 8,
+      conditionText: "Llegar a la meta en máximo 8 pasos usando el bloque 'repetir'.",
+      start: { x: 1, y: 2, dir: 1 },
+      goal: { x: 5, y: 2 },
+      cellValues: {},
+      map: [
+        [1, 1, 1, 1, 1, 1, 1],
+        [1, 1, 1, 1, 1, 1, 1],
+        [1, 0, 0, 0, 0, 0, 1],
+        [1, 1, 1, 1, 1, 1, 1],
+        [1, 1, 1, 1, 1, 1, 1],
+        [1, 1, 1, 1, 1, 1, 1],
+        [1, 1, 1, 1, 1, 1, 1]
+      ],
+      tools: ["robot_move", "robot_turn_left", "robot_turn_right", "robot_repeat"],
+      messages: {
+        stepLimit: "Excediste los 8 pasos. Usa 'repetir' para avanzar directo.",
+        goalNotReached: "No llegaste a la meta en (5, 2).",
+        missingCondition: "Este tema evalúa el uso de ciclos: arrastra y usa el bloque 'repetir'."
+      }
+    }
   },
   {
     id: 17,
-    level: 2,
-    title: "Condicionales y Reglas del Videojuego",
-    topic: "Crear reglas mediante condiciones",
-    theory: "Los condicionales permiten programar las reglas del juego:\n• Si... entonces y Si... entonces... si no.\n• Comparación de valores: mayor que (>), menor que (<) e igual a (=).\n• Resultados verdaderos y falsos.",
-    dailyExample: "Solo puedes abrir una puerta cerrada si tienes la llave.",
-    questions: [
-      "¿Qué es un condicional?",
-      "¿Qué diferencia existe entre si y si no?",
-      "¿Cómo podemos comprobar si un jugador tiene suficientes puntos?"
+    level: 6,
+    title: "Ciclo PARA (FOR)",
+    learningGoal: "Comprender el ciclo PARA, el rol de un contador que sube o baja y cómo calcular cuántas veces se ejecutará.",
+    conceptDiscovery: "Contar flexiones del 1 al 5 usando un contador: 1, 2, 3, 4, 5 y te detienes al llegar a 5.",
+    theory: "• El ciclo PARA (FOR) repite instrucciones una cantidad conocida de veces.\n• Suele apoyarse en una variable contador que avanza (por ejemplo, de 1 en 1) o retrocede.\n• Saber el valor inicial, el valor final y el paso permite calcular el total de repeticiones.",
+    workedExample: {
+      problem: "Mostrar los números del 1 al 4 usando un contador i.",
+      steps: "1. i = 1 -> muestra 1.\n2. i = 2 -> muestra 2.\n3. i = 3 -> muestra 3.\n4. i = 4 -> muestra 4 y finaliza."
+    },
+    pseudocode: "INICIO\n  PARA i DESDE 1 HASTA 4 PASO 1 HACER\n    ESCRIBIR i\n  FIN PARA\nFIN",
+    deskCheck: [
+      { step: "i = 1", state: "Contador en 1", output: "1" },
+      { step: "i = 2", state: "Contador en 2", output: "2" },
+      { step: "i = 3", state: "Contador en 3", output: "3" },
+      { step: "i = 4", state: "Contador en 4 (fin)", output: "4" }
     ],
-    exampleProblem: "Un personaje necesita cinco monedas para abrir una puerta.",
-    exampleSteps: "1. Crear la variable Puntos.\n2. Establecer un valor inicial.\n3. Obtener las monedas.\n4. Comprobar si Puntos es mayor o igual a cinco.\n5. Si se cumple, abrir la puerta.\n6. Si no se cumple, mostrar un mensaje.",
-    exampleBlocks: ["Si", "Si... si no", "Comparación", "Variable", "Mostrar mensaje"],
-    challengeTitle: "Reto: Abre la puerta secreta",
-    objective: "Crear una regla que permita abrir una puerta cuando se cumpla una condición.",
-    instructions: "1. Crea una variable Puntos.\n2. Configura un personaje.\n3. Crea una puerta.\n4. Programa una condición.\n5. Comprueba si el jugador tiene cinco puntos.\n6. Si cumple la condición, permite abrir la puerta.\n7. Si no cumple, muestra un mensaje.",
-    extra: "Incorporar una segunda puerta que necesite una cantidad diferente de puntos.",
+    exampleBlocks: ["repetir %1 veces", "avanzar ⬆", "girar izquierda ↺", "girar derecha ↻"],
+    challengeTitle: "Desafío 17: Contador exacto de 5 iteraciones",
+    objective: "Llegar a la meta en máximo 10 pasos usando 'repetir' y logrando un total de 5 avances.",
+    instructions: "1. Configura tu repetición para avanzar 5 casillas hasta (5, 4).\n2. Usa el bloque 'repetir'.\n3. Completa en 10 pasos o menos.\n4. Ejecuta y verifica.",
+    extra: "Si el contador va de 1 a 5 de 1 en 1, ¿cuántas iteraciones se ejecutan?",
     hints: [
-      "Usa el bloque 'si hay camino adelante / si no'.",
-      "Colócalo dentro de un bucle 'repetir' para revisar cada casilla.",
-      "En 'si no', gira hacia el lado libre."
+      "Usa el bloque 'repetir' configurado en 5 veces con 'avanzar ⬆' adentro.",
+      "La ruta va desde (1, 4) hasta (5, 4).",
+      "Revisa que no queden bloques sueltos."
     ],
-    goalIcon: "🚪",
-    tools: ["robot_move", "robot_turn_left", "robot_turn_right", "robot_repeat", "robot_if_else_path"]
+    goalIcon: "🔢",
+    lab: {
+      mode: "exact_moves_repeat",
+      requiredMoves: 5,
+      maxSteps: 10,
+      conditionText: "Llegar a la meta usando 'repetir' y realizando exactamente 5 avances (máx. 10 pasos).",
+      start: { x: 1, y: 4, dir: 1 },
+      goal: { x: 5, y: 4 },
+      cellValues: {},
+      map: [
+        [1, 1, 1, 1, 1, 1, 1],
+        [1, 1, 1, 1, 1, 1, 1],
+        [1, 1, 1, 1, 1, 1, 1],
+        [1, 1, 1, 1, 1, 1, 1],
+        [1, 0, 0, 0, 0, 0, 1],
+        [1, 1, 1, 1, 1, 1, 1],
+        [1, 1, 1, 1, 1, 1, 1]
+      ],
+      tools: ["robot_move", "robot_turn_left", "robot_turn_right", "robot_repeat"],
+      messages: {
+        stepLimit: "Superaste los 10 pasos permitidos.",
+        goalNotReached: "No llegaste a la meta en (5, 4).",
+        missingCondition: "Usa el bloque 'repetir' para realizar exactamente 5 avances hasta la meta."
+      }
+    }
   },
   {
     id: 18,
-    level: 2,
-    title: "Temporizadores y Control del Tiempo",
-    topic: "Controlar el tiempo en un videojuego",
-    theory: "Un temporizador mide el tiempo disponible en una partida.\n• Cuenta regresiva.\n• Esperar una cantidad de segundos.\n• Eventos temporizados y tiempo límite en un videojuego.",
-    dailyExample: "El cronómetro que marca el final de un partido o de una prueba.",
-    questions: [
-      "¿Qué es un temporizador?",
-      "¿Para qué sirve una cuenta regresiva?",
-      "¿Qué sucede cuando el tiempo llega a cero?"
+    level: 6,
+    title: "Ciclo MIENTRAS (WHILE)",
+    learningGoal: "Diferenciar PARA y MIENTRAS, definir condiciones de salida y prevenir ciclos infinitos que nunca terminan.",
+    conceptDiscovery: "Seguir comiendo cucharadas MIENTRAS quede sopa en el plato; si la condición nunca se vuelve falsa, nunca terminarías.",
+    theory: "• El ciclo MIENTRAS (WHILE) repite un bloque mientras una condición sea VERDADERA.\n• A diferencia de PARA, no siempre sabes de antemano cuántas iteraciones ocurrirán.\n• Debe existir una condición de salida o cambio que haga falsa la condición en algún momento.\n• Un ciclo infinito ocurre cuando la condición nunca deja de ser VERDADERA.",
+    workedExample: {
+      problem: "Contar desde 1 mientras el contador sea menor o igual a 3.",
+      steps: "1. contador = 1 (1 <= 3 es Verdadero) -> muestra 1, contador pasa a 2.\n2. contador = 2 (2 <= 3 es Verdadero) -> muestra 2, contador pasa a 3.\n3. contador = 3 (3 <= 3 es Verdadero) -> muestra 3, contador pasa a 4 (4 <= 3 es Falso -> fin)."
+    },
+    pseudocode: "INICIO\n  ASIGNAR contador = 1\n  MIENTRAS contador <= 3 HACER\n    ESCRIBIR contador\n    ASIGNAR contador = contador + 1\n  FIN MIENTRAS\nFIN",
+    deskCheck: [
+      { step: "Vuelta 1", state: "contador = 1 -> pasa a 2", output: "1" },
+      { step: "Vuelta 2", state: "contador = 2 -> pasa a 3", output: "2" },
+      { step: "Vuelta 3", state: "contador = 3 -> pasa a 4 (fin)", output: "3" }
     ],
-    exampleProblem: "Un jugador debe recoger objetos antes de que termine una cuenta regresiva.",
-    exampleSteps: "1. Crear una variable Tiempo.\n2. Establecer un valor inicial.\n3. Iniciar el temporizador.\n4. Disminuir el tiempo.\n5. Comprobar cuándo llega a cero.\n6. Finalizar el juego.",
-    exampleBlocks: ["Variable Tiempo", "Esperar", "Repetir", "Cambiar variable", "Si", "Detener juego"],
-    challengeTitle: "Reto: Juega contra el tiempo",
-    objective: "Crear un videojuego donde el jugador tenga un tiempo limitado para recoger objetos.",
-    instructions: "1. Crear un personaje.\n2. Crear objetos recolectables.\n3. Crear la variable Tiempo.\n4. Establecer un tiempo inicial.\n5. Programar la cuenta regresiva.\n6. Permitir que el personaje recoja objetos.\n7. Finalizar el juego cuando el tiempo llegue a cero.",
-    extra: "Mostrar un mensaje diferente cuando el jugador consiga una puntuación determinada antes de terminar el tiempo.",
+    exampleBlocks: ["repetir %1 veces", "si hay camino adelante / si no", "avanzar ⬆", "girar izquierda ↺", "girar derecha ↻"],
+    challengeTitle: "Desafío 18: Repetición con condición de salida sin choque",
+    objective: "Llegar a la meta en máximo 14 pasos combinando 'repetir' y 'si hay camino adelante / si no'.",
+    instructions: "1. Usa un ciclo 'repetir' con 'si hay camino adelante / si no' adentro.\n2. Evita avanzar cuando haya muro para no chocar.\n3. Llega a la meta en (5, 1) en 14 pasos o menos.\n4. Ejecuta y comprueba.",
+    extra: "¿Cómo evitas que un robot siga chocando contra una pared en un ciclo?",
     hints: [
-      "Usa bucles para hacer tu código más rápido y limpio.",
-      "Observa el camino antes de ejecutar.",
-      "Conecta todas las piezas en una sola torre."
+      "Combina 'repetir' con 'si hay camino adelante / si no'.",
+      "En 'hacer' avanza; en 'si no' gira hacia la dirección libre.",
+      "La meta está en (5, 1)."
     ],
-    goalIcon: "⏱️",
-    tools: ["robot_move", "robot_turn_left", "robot_turn_right", "robot_repeat", "robot_if_path"]
+    goalIcon: "⏳",
+    lab: {
+      mode: "while_safe",
+      maxSteps: 14,
+      conditionText: "Llegar a la meta en máximo 14 pasos usando 'repetir' y 'si hay camino adelante / si no'.",
+      start: { x: 1, y: 5, dir: 0 },
+      goal: { x: 5, y: 1 },
+      cellValues: {},
+      map: [
+        [1, 1, 1, 1, 1, 1, 1],
+        [1, 1, 0, 0, 0, 0, 1],
+        [1, 1, 0, 1, 1, 1, 1],
+        [1, 0, 0, 1, 1, 1, 1],
+        [1, 0, 1, 1, 1, 1, 1],
+        [1, 0, 1, 1, 1, 1, 1],
+        [1, 1, 1, 1, 1, 1, 1]
+      ],
+      tools: ["robot_move", "robot_turn_left", "robot_turn_right", "robot_repeat", "robot_if_else_path"],
+      messages: {
+        stepLimit: "Excediste los 14 pasos. Revisa tu condición de giro.",
+        goalNotReached: "No llegaste a la meta en (5, 1).",
+        missingCondition: "Usa 'repetir' junto con 'si hay camino adelante / si no'."
+      }
+    }
   },
+
+  // ================= NIVEL 7: DIAGRAMAS DE FLUJO Y PSEUDOCÓDIGO =================
   {
     id: 19,
-    level: 2,
-    title: "Aleatoriedad, Enemigos y Obstáculos",
-    topic: "Crear elementos que aparecen en lugares diferentes",
-    theory: "Un número aleatorio genera un valor impredecible dentro de un rango.\n• Objetos y enemigos en diferentes posiciones.\n• Movimiento automático y colisiones.\n• Pérdida de vidas y dificultad del videojuego.",
-    dailyExample: "Lanzar un dado para saber qué número saldrá en un juego de mesa.",
-    questions: [
-      "¿Qué significa aleatorio?",
-      "¿Por qué los objetos pueden aparecer en diferentes posiciones?",
-      "¿Qué sucede cuando el personaje toca un enemigo?"
+    level: 7,
+    title: "Introducción a los diagramas de flujo",
+    learningGoal: "Conocer qué es un diagrama de flujo, sus ventajas visuales y el significado de símbolos básicos (inicio/fin, proceso, decisión y flechas).",
+    conceptDiscovery: "Un diagrama de flujo es como el mapa del metro: muestra estaciones (pasos), desvíos (decisiones) y flechas que indican el sentido del viaje.",
+    theory: "• Un diagrama de flujo representa un algoritmo de forma gráfica usando figuras conectadas por flechas.\n• Facilita entender la lógica de un vistazo antes de escribir código.\n• Símbolos principales: óvalo para inicio/fin, rectángulo para procesos, rombo para decisiones y flechas para el flujo.",
+    workedExample: {
+      problem: "Representar gráficamente encender una lámpara si está oscura.",
+      steps: "1. [Inicio] -> flecha.\n2. <¿Está oscuro?>: si es Sí -> [Encender lámpara]; si es No -> [No hacer nada].\n3. Flecha hacia [Fin]."
+    },
+    pseudocode: "INICIO\n  SI esta_oscuro ENTONCES\n    ENCENDER lampara\n  FIN SI\nFIN",
+    deskCheck: [
+      { step: "Inicio -> Rombo", state: "Evaluando esta_oscuro", output: "-" },
+      { step: "Rama Sí -> Fin", state: "Lampara encendida", output: "Luz activa" }
     ],
-    exampleProblem: "Un objeto aparece en una posición aleatoria cada vez que inicia una nueva ronda.",
-    exampleSteps: "1. Crear el objeto.\n2. Identificar los límites del escenario.\n3. Generar una posición aleatoria.\n4. Colocar el objeto.\n5. Repetir el proceso.\n6. Comprobar el resultado.",
-    exampleBlocks: ["Número aleatorio", "Establecer posición", "Crear sprite", "Por siempre", "Si", "Colisión"],
-    challengeTitle: "Reto: Evita los obstáculos",
-    objective: "Crear un videojuego con obstáculos que aparecen en diferentes posiciones.",
-    instructions: "1. Crea un personaje.\n2. Crea un obstáculo.\n3. Configura una posición aleatoria.\n4. Programa la aparición del obstáculo.\n5. Detecta las colisiones.\n6. Configura la pérdida de vidas.\n7. Ejecuta el videojuego.",
-    extra: "Aumentar progresivamente la dificultad del videojuego mediante la velocidad o frecuencia de aparición de los obstáculos.",
+    exampleBlocks: ["avanzar ⬆", "girar izquierda ↺", "girar derecha ↻", "si hay camino adelante"],
+    challengeTitle: "Desafío 19: Sigue el diagrama de flujo hasta la meta",
+    objective: "Seguir la ruta del diagrama y llegar a la meta en (4, 5) en máximo 12 pasos.",
+    instructions: "1. Sigue el camino desde (1, 1) hacia (4, 5).\n2. Usa 'si hay camino adelante' para avanzar con seguridad.\n3. Completa en 12 pasos o menos.\n4. Ejecuta y verifica.",
+    extra: "Identifica qué casillas actúan como desvíos o giros en el mapa.",
     hints: [
-      "Esquiva las paredes grises del mapa.",
-      "Prueba usando un condicional dentro de un bucle.",
-      "Revisa cada giro antes de pulsar Ejecutar."
+      "Avanza en fila 1 a (3, 1), baja a (3, 3), ve a (4, 3) y baja a (4, 5).",
+      "Usa 'si hay camino adelante' al avanzar.",
+      "Mantente en 12 pasos o menos."
     ],
-    goalIcon: "🎲",
-    tools: ["robot_move", "robot_turn_left", "robot_turn_right", "robot_repeat", "robot_if_else_path"]
+    goalIcon: "📊",
+    lab: {
+      mode: "simple_if",
+      maxSteps: 12,
+      conditionText: "Llegar a la meta en máximo 12 pasos usando 'si hay camino adelante'.",
+      start: { x: 1, y: 1, dir: 1 },
+      goal: { x: 4, y: 5 },
+      cellValues: {},
+      map: [
+        [1, 1, 1, 1, 1, 1, 1],
+        [1, 0, 0, 0, 1, 1, 1],
+        [1, 1, 1, 0, 1, 1, 1],
+        [1, 1, 1, 0, 0, 1, 1],
+        [1, 1, 1, 1, 0, 1, 1],
+        [1, 1, 1, 1, 0, 1, 1],
+        [1, 1, 1, 1, 1, 1, 1]
+      ],
+      tools: ["robot_move", "robot_turn_left", "robot_turn_right", "robot_if_path"],
+      messages: {
+        stepLimit: "Superaste los 12 pasos del diagrama.",
+        goalNotReached: "No llegaste a la meta en (4, 5).",
+        missingCondition: "Usa 'si hay camino adelante' en tu algoritmo."
+      }
+    }
   },
   {
     id: 20,
-    level: 2,
-    title: "Proyecto Integrador del Nivel 2",
-    topic: "Planificación y desarrollo de un videojuego completo",
-    theory: "Un videojuego completo reúne:\n• Personajes, escenarios y controles.\n• Eventos, variables y puntuación.\n• Colisiones, condiciones y temporizadores.\n• Reglas de victoria, derrota y pruebas.",
-    dailyExample: "Un videojuego donde un personaje recoge frutas, evita enemigos y consigue puntos antes de que termine el tiempo.",
-    questions: [
-      "¿Qué elementos componen un videojuego completo?",
-      "¿Cómo se relacionan las variables con la victoria o derrota?",
-      "¿Por qué es importante probar el juego antes de publicarlo?"
+    level: 7,
+    title: "Construcción de diagramas de flujo",
+    learningGoal: "Convertir instrucciones en un diagrama de flujo bien conectado con operaciones, condiciones y ciclos.",
+    conceptDiscovery: "Al armar un diagrama para saber si aprobaste un examen, primero calculas el promedio, luego decides si es >= 11 y finalmente muestras el resultado.",
+    theory: "• Para construir un diagrama de flujo, primero ordena las acciones y luego asígnales su símbolo.\n• Las operaciones y asignaciones van en rectángulos de proceso.\n• Las preguntas de verdadero/falso van en rombos de decisión con salidas etiquetadas (Sí/No).\n• Los ciclos regresan con una flecha hacia el punto donde se repite la acción.",
+    workedExample: {
+      problem: "Determinar si un estudiante aprobó con promedio >= 11.",
+      steps: "1. Inicio -> Leer promedio.\n2. Decisión: ¿promedio >= 11?\n3. Sí -> Mostrar 'Aprobado'; No -> Mostrar 'Desaprobado' -> Fin."
+    },
+    pseudocode: "INICIO\n  LEER promedio\n  SI promedio >= 11 ENTONCES\n    ESCRIBIR 'Aprobado'\n  SINO\n    ESCRIBIR 'Desaprobado'\n  FIN SI\nFIN",
+    deskCheck: [
+      { step: "Entrada", state: "promedio = 14", output: "-" },
+      { step: "Decisión >= 11", state: "14 >= 11 es VERDADERO", output: "Aprobado" }
     ],
-    exampleProblem: "Proyecto modelo: Atrapa los objetos.",
-    exampleSteps: "1. El jugador controla un personaje.\n2. Los objetos aparecen en el escenario.\n3. El jugador recoge objetos.\n4. Cada objeto aumenta la puntuación.\n5. Los obstáculos provocan pérdida de vidas.\n6. El tiempo controla la duración.\n7. El juego termina por victoria o derrota.",
-    exampleBlocks: ["Sprites", "Controles", "Variables", "Colisiones", "Condiciones", "Temporizador"],
-    challengeTitle: "PROYECTO: ATRAPA LOS OBJETOS",
-    objective: "Desarrollar un videojuego 2D utilizando los conceptos aprendidos durante el nivel.",
-    instructions: "1. Crear un escenario.\n2. Crear un personaje principal.\n3. Configurar los controles.\n4. Crear objetos recolectables.\n5. Programar las colisiones.\n6. Crear una variable Puntos y mostrarla.\n7. Incorporar al menos una condición y un temporizador.\n8. Establecer una condición de victoria o derrota.",
-    extra: "Agregar un enemigo con movimiento automático, vidas y un sistema de dificultad progresiva.",
+    exampleBlocks: ["repetir %1 veces", "si hay camino adelante / si no", "avanzar ⬆", "girar izquierda ↺", "girar derecha ↻"],
+    challengeTitle: "Desafío 20: Diagrama con ciclo y decisión doble",
+    objective: "Llegar a la meta en (5, 2) en máximo 12 pasos combinando 'repetir' y 'si hay camino adelante / si no'.",
+    instructions: "1. Organiza la ruta desde (1, 5) hasta (5, 2).\n2. Usa 'repetir' y 'si hay camino adelante / si no'.\n3. Completa en 12 pasos o menos.\n4. Ejecuta y verifica.",
+    extra: "¿Qué símbolo de diagrama de flujo representa 'si hay camino adelante / si no'?",
     hints: [
-      "Usa el enlace de MakeCode Arcade para armar tu juego completo.",
-      "Resuelve el reto del simulador para completar el Nivel 2.",
-      "¡Felicidades por llegar a la sesión 20!"
+      "El rombo de decisión representa la condición SI/SINO.",
+      "Combina 'repetir' con 'si hay camino adelante / si no'.",
+      "La meta está en (5, 2)."
     ],
-    goalIcon: "🍓",
-    tools: ["robot_move", "robot_turn_left", "robot_turn_right", "robot_repeat", "robot_if_else_path"]
+    goalIcon: "🗺️",
+    lab: {
+      mode: "if_else",
+      maxSteps: 12,
+      conditionText: "Llegar a la meta en máximo 12 pasos usando 'si hay camino adelante / si no'.",
+      start: { x: 1, y: 5, dir: 1 },
+      goal: { x: 5, y: 2 },
+      cellValues: {},
+      map: [
+        [1, 1, 1, 1, 1, 1, 1],
+        [1, 1, 1, 1, 1, 1, 1],
+        [1, 1, 1, 0, 0, 0, 1],
+        [1, 1, 1, 0, 1, 1, 1],
+        [1, 1, 1, 0, 1, 1, 1],
+        [1, 0, 0, 0, 1, 1, 1],
+        [1, 1, 1, 1, 1, 1, 1]
+      ],
+      tools: ["robot_move", "robot_turn_left", "robot_turn_right", "robot_repeat", "robot_if_else_path"],
+      messages: {
+        stepLimit: "Excediste los 12 pasos. Revisa el flujo.",
+        goalNotReached: "No llegaste a la meta en (5, 2).",
+        missingCondition: "Debes usar el bloque 'si hay camino adelante / si no'."
+      }
+    }
   },
-
-  // ================= NIVEL 3: MINECRAFT MAKECODE =================
   {
     id: 21,
-    level: 3,
-    title: "Conociendo Minecraft MakeCode",
-    topic: "Introducción a la programación en Minecraft MakeCode",
-    theory: "Minecraft MakeCode permite programar en un mundo virtual 3D.\n• Interfaz del editor y categorías de bloques.\n• Eventos, chat y comandos.\n• Ejecución de programas.\n• Introducción al agente de Minecraft.",
-    dailyExample: "Usar un asistente virtual que obedece órdenes escritas por ti.",
-    questions: [
-      "¿Qué es Minecraft MakeCode?",
-      "¿Qué podemos programar en Minecraft?",
-      "¿Para qué sirve un evento?"
+    level: 7,
+    title: "Introducción al pseudocódigo",
+    learningGoal: "Entender qué es el pseudocódigo, compararlo con lenguaje cotidiano y código, y usar palabras clave como INICIO, FIN, LEER, ESCRIBIR y ASIGNAR.",
+    conceptDiscovery: "El pseudocódigo es como un borrador limpio en español estructurado: más ordenado que hablar normal, pero sin preocuparte todavía por los signos de un lenguaje específico.",
+    theory: "• El pseudocódigo describe un algoritmo usando un lenguaje estructurado cercano al español.\n• Es un puente entre la idea cotidiana y un lenguaje de programación o bloques.\n• Palabras clave habituales: INICIO, FIN, LEER (entrada), ESCRIBIR (salida) y ASIGNAR (guardar valor).\n• También expresa condiciones (SI/SINO) y ciclos (REPETIR/MIENTRAS/PARA) con sangría clara.",
+    workedExample: {
+      problem: "Pedir un número, sumarle 5 y mostrar el resultado en pseudocódigo.",
+      steps: "1. Leemos el número ingresado.\n2. Asignamos a 'resultado' el valor de 'numero + 5'.\n3. Escribimos 'resultado'."
+    },
+    pseudocode: "INICIO\n  LEER numero\n  ASIGNAR resultado = numero + 5\n  ESCRIBIR resultado\nFIN",
+    deskCheck: [
+      { step: "LEER numero", state: "numero = 10", output: "-" },
+      { step: "ASIGNAR resultado", state: "resultado = 15", output: "-" },
+      { step: "ESCRIBIR", state: "Fin del algoritmo", output: "15" }
     ],
-    exampleProblem: "Crear un comando que muestre un mensaje en el mundo.",
-    exampleSteps: "1. Abrir el entorno compatible.\n2. Crear un proyecto.\n3. Seleccionar un evento de chat.\n4. Configurar una palabra de activación.\n5. Agregar una instrucción de mensaje.\n6. Ejecutar el programa.\n7. Comprobar el resultado.",
-    exampleBlocks: ["Al escribir comando en el chat", "Mostrar mensaje", "Ejecutar instrucción"],
-    challengeTitle: "Reto: Mi primer comando",
-    objective: "Crear un comando personalizado que ejecute una acción en Minecraft.",
-    instructions: "1. Crea un nuevo proyecto.\n2. Selecciona el evento de chat.\n3. Configura el nombre del comando.\n4. Agrega un bloque para mostrar un mensaje.\n5. Ejecuta el comando.\n6. Comprueba que aparece el mensaje.",
-    extra: "Crear dos comandos diferentes que muestren mensajes distintos.",
+    exampleBlocks: ["ASIGNAR valor = %1", "ESCRIBIR valor (salida)", "avanzar ⬆", "girar izquierda ↺", "girar derecha ↻"],
+    challengeTitle: "Desafío 21: Traduce ASIGNAR y ESCRIBIR a tu algoritmo",
+    objective: "Llegar a la meta en (5, 3) en máximo 12 pasos usando 'ASIGNAR valor' y 'ESCRIBIR valor (salida)'.",
+    instructions: "1. Asigna un valor a tu variable (por ejemplo, 8).\n2. Avanza hasta la meta en (5, 3).\n3. Usa 'ESCRIBIR valor (salida)' para mostrar el resultado final.\n4. Mantente en 12 pasos o menos.",
+    extra: "Compara las palabras ASIGNAR y ESCRIBIR con los bloques que utilizaste.",
     hints: [
-      "Abre Minecraft MakeCode con el enlace superior si dispones de una versión compatible.",
-      "En el simulador integrado, lleva al robot hasta la meta para registrar la sesión.",
-      "Usa 'avanzar ⬆' y 'girar' según corresponda."
+      "Usa 'ASIGNAR valor = 8' y luego 'ESCRIBIR valor (salida)'.",
+      "Avanza desde (1, 1) hasta (5, 3) sin chocar.",
+      "No superes los 12 pasos."
     ],
-    goalIcon: "⛏️",
-    tools: ["robot_move", "robot_turn_left", "robot_turn_right", "robot_repeat", "robot_if_else_path"]
+    goalIcon: "📝",
+    lab: {
+      mode: "pseudo_io",
+      maxSteps: 12,
+      conditionText: "Llegar a la meta en máximo 12 pasos usando ASIGNAR y ESCRIBIR.",
+      start: { x: 1, y: 1, dir: 1 },
+      goal: { x: 5, y: 3 },
+      cellValues: {},
+      map: [
+        [1, 1, 1, 1, 1, 1, 1],
+        [1, 0, 0, 0, 1, 1, 1],
+        [1, 1, 1, 0, 1, 1, 1],
+        [1, 1, 1, 0, 0, 0, 1],
+        [1, 1, 1, 1, 1, 1, 1],
+        [1, 1, 1, 1, 1, 1, 1],
+        [1, 1, 1, 1, 1, 1, 1]
+      ],
+      tools: ["robot_move", "robot_turn_left", "robot_turn_right", "var_set_value", "pseudo_write"],
+      messages: {
+        stepLimit: "Excediste los 12 pasos permitidos.",
+        goalNotReached: "No llegaste a la meta en (5, 3).",
+        missingCondition: "Asegúrate de usar 'ASIGNAR valor' y 'ESCRIBIR valor (salida)'."
+      }
+    }
   },
+
+  // ================= NIVEL 8: INTRODUCCIÓN A LAS ESTRUCTURAS DE DATOS =================
   {
     id: 22,
-    level: 3,
-    title: "El Agente: Movimiento y Orientación",
-    topic: "Controlar un agente mediante instrucciones",
-    theory: "El agente es un robot programable dentro de Minecraft.\n• Movimiento hacia adelante y hacia atrás.\n• Giros y orientación.\n• Distancia de desplazamiento.\n• Secuencia de movimientos y automatización de recorridos.",
-    dailyExample: "Programar un robot aspiradora para que recorra una habitación.",
-    questions: [
-      "¿Qué es el agente?",
-      "¿Qué instrucciones permiten moverlo?",
-      "¿Por qué debemos indicar correctamente su dirección?"
+    level: 8,
+    title: "Arreglos y listas",
+    learningGoal: "Comprender qué es una estructura de datos, para qué sirven arreglos y listas, cómo funcionan los índices y cómo recorrer sus elementos.",
+    conceptDiscovery: "Una lista de útiles es como un casillero numerado: en la posición 1 está el cuaderno, en la 2 el lápiz y en la 3 el borrador.",
+    theory: "• Una estructura de datos organiza varios valores para manejarlos de forma ordenada.\n• Un arreglo o lista guarda múltiples elementos bajo un mismo nombre.\n• Cada elemento ocupa una posición o índice, y podemos consultarlos o recorrerlos uno a uno.\n• Sirven para guardar nombres, edades, calificaciones, puntajes o materiales.",
+    workedExample: {
+      problem: "Guardar las calificaciones [15, 18, 14] en una lista llamada notas.",
+      steps: "1. Creamos la lista notas con 3 elementos.\n2. Consultamos cada elemento recorriendo la lista.\n3. Mostramos cada calificación en orden."
+    },
+    pseudocode: "INICIO\n  ASIGNAR notas = [15, 18, 14]\n  PARA cada elemento EN notas HACER\n    ESCRIBIR elemento\n  FIN PARA\nFIN",
+    deskCheck: [
+      { step: "Elemento 1", state: "valor = 15", output: "15" },
+      { step: "Elemento 2", state: "valor = 18", output: "18" },
+      { step: "Elemento 3", state: "valor = 14", output: "14" }
     ],
-    exampleProblem: "Un agente debe avanzar, girar y regresar a su posición inicial.",
-    exampleSteps: "1. Activar el agente.\n2. Indicar la dirección.\n3. Programar el avance.\n4. Realizar un giro.\n5. Programar el regreso.\n6. Ejecutar el algoritmo.",
-    exampleBlocks: ["Agente mover", "Agente girar", "Agente avanzar", "Agente retroceder"],
-    challengeTitle: "Reto: Guía al agente",
-    objective: "Programar un recorrido utilizando instrucciones de movimiento.",
-    instructions: "1. Identifica la posición del agente.\n2. Programa un desplazamiento.\n3. Incorpora un giro.\n4. Programa un segundo desplazamiento.\n5. Ejecuta el programa.\n6. Comprueba que el agente llegue al destino.",
-    extra: "Programar un recorrido que forme un cuadrado utilizando instrucciones de movimiento.",
+    exampleBlocks: ["leer dato de casilla (lista)", "avanzar ⬆", "girar izquierda ↺", "girar derecha ↻"],
+    challengeTitle: "Desafío 22: Recoge los 3 datos de la lista en el camino",
+    objective: "Pasar por las 3 casillas de datos (valor 2 en el mapa) y llegar a la meta en (5, 5) en máximo 14 pasos.",
+    instructions: "1. Recorre el camino pasando por las casillas marcadas (2, 1), (4, 3) y (5, 4).\n2. Usa 'leer dato de casilla (lista)' al pisarlas para acumular su valor.\n3. Llega a la meta en (5, 5) en 14 pasos o menos.\n4. Ejecuta y comprueba.",
+    extra: "¿Qué representa cada casilla con valor en este recorrido?",
     hints: [
-      "Recuerda que un giro cambia la orientación del agente.",
-      "Combina 'avanzar ⬆' con bucles si el tramo es largo.",
-      "Comprueba tu ruta paso a paso."
+      "Las casillas marcadas con '2' guardan valores que se suman al 'leer dato de casilla (lista)'.",
+      "Recoge al menos 2 datos de la lista antes de llegar a (5, 5).",
+      "Mantente en 14 pasos o menos."
     ],
-    goalIcon: "🤖",
-    tools: ["robot_move", "robot_turn_left", "robot_turn_right", "robot_repeat"]
+    goalIcon: "📋",
+    lab: {
+      mode: "list_collect",
+      minCollected: 2,
+      maxSteps: 14,
+      conditionText: "Leer al menos 2 casillas de datos de la lista y llegar a la meta en máximo 14 pasos.",
+      start: { x: 1, y: 1, dir: 1 },
+      goal: { x: 5, y: 5 },
+      cellValues: { "2,1": 3, "4,3": 4, "5,4": 3 },
+      map: [
+        [1, 1, 1, 1, 1, 1, 1],
+        [1, 0, 2, 0, 1, 1, 1],
+        [1, 1, 1, 0, 1, 1, 1],
+        [1, 1, 1, 0, 2, 1, 1],
+        [1, 1, 1, 1, 0, 2, 1],
+        [1, 1, 1, 1, 0, 0, 1],
+        [1, 1, 1, 1, 1, 1, 1]
+      ],
+      tools: ["robot_move", "robot_turn_left", "robot_turn_right", "list_read_cell"],
+      messages: {
+        stepLimit: "Excediste los 14 pasos. Recorre la lista con mayor precisión.",
+        goalNotReached: "No llegaste a la meta en (5, 5).",
+        missingCondition: "Usa 'leer dato de casilla (lista)' sobre al menos 2 casillas de datos antes de llegar a la meta."
+      }
+    }
   },
   {
     id: 23,
-    level: 3,
-    title: "Coordenadas Tridimensionales X, Y y Z",
-    topic: "Ubicar objetos y agentes en un espacio tridimensional",
-    theory: "En un mundo 3D necesitamos tres coordenadas:\n• Eje X: dirección horizontal.\n• Eje Y: altura.\n• Eje Z: profundidad.\n• Coordenadas absolutas y relativas.",
-    dailyExample: "Ubicar un apartamento en una ciudad: calle (X), piso (Y) y avenida (Z).",
-    questions: [
-      "¿Qué representa el eje X?",
-      "¿Qué representa el eje Y?",
-      "¿Qué representa el eje Z?",
-      "¿Cómo podemos indicar una ubicación exacta?"
+    level: 8,
+    title: "Búsqueda de información",
+    learningGoal: "Entender qué es buscar en una lista, aplicar la búsqueda secuencial o lineal, identificar si existe un elemento o su posición y qué pasa si no está.",
+    conceptDiscovery: "Buscar una llave en un llavero probando llave por llave desde la primera hasta encontrarla es una búsqueda secuencial.",
+    theory: "• Buscar información consiste en revisar una colección para saber si un dato está presente o dónde se ubica.\n• La búsqueda secuencial o lineal revisa los elementos uno por uno desde el inicio.\n• Si encontramos el dato, registramos que existe o su posición; si llegamos al final sin hallarlo, informamos que no se encuentra.",
+    workedExample: {
+      problem: "Buscar el número 25 en la lista [10, 25, 40].",
+      steps: "1. Revisamos posición 1 (10): no es 25.\n2. Revisamos posición 2 (25): ¡encontrado en la posición 2!\n3. Detenemos la búsqueda y mostramos el resultado."
+    },
+    pseudocode: "INICIO\n  ASIGNAR lista = [10, 25, 40]\n  ASIGNAR buscado = 25\n  PARA cada elemento EN lista HACER\n    SI elemento = buscado ENTONCES\n      ESCRIBIR 'Encontrado'\n    FIN SI\n  FIN PARA\nFIN",
+    deskCheck: [
+      { step: "Revisa 10", state: "10 = 25 (Falso)", output: "-" },
+      { step: "Revisa 25", state: "25 = 25 (Verdadero)", output: "Encontrado" }
     ],
-    exampleProblem: "Colocar un bloque en una posición determinada del mundo virtual.",
-    exampleSteps: "1. Identificar las coordenadas iniciales.\n2. Seleccionar el bloque.\n3. Establecer los valores X, Y y Z.\n4. Ejecutar la instrucción.\n5. Observar dónde aparece el bloque.\n6. Modificar una coordenada para comprobar cómo cambia la ubicación.",
-    exampleBlocks: ["Posición", "Coordenadas X, Y y Z", "Colocar bloque", "Agente establecer posición"],
-    challengeTitle: "Reto: Construye en las coordenadas indicadas",
-    objective: "Colocar bloques en diferentes posiciones del mundo virtual.",
-    instructions: "1. Identifica las coordenadas indicadas.\n2. Selecciona un tipo de bloque.\n3. Configura X, Y y Z.\n4. Programa la colocación.\n5. Ejecuta el algoritmo.\n6. Comprueba las ubicaciones.",
-    extra: "Construir una figura utilizando cinco posiciones diferentes.",
+    exampleBlocks: ["leer dato de casilla (lista)", "marcar elemento encontrado", "avanzar ⬆", "girar izquierda ↺", "girar derecha ↻"],
+    challengeTitle: "Desafío 23: Búsqueda secuencial del dato clave (7)",
+    objective: "Encontrar la casilla de valor 7 usando 'leer dato de casilla (lista)', marcarla y llegar a la meta en máximo 14 pasos.",
+    instructions: "1. Revisa las casillas marcadas en el recorrido.\n2. Al leer la casilla cuyo valor es 7, usa 'marcar elemento encontrado'.\n3. Llega a la meta en (5, 2) en 14 pasos o menos.\n4. Ejecuta y verifica.",
+    extra: "¿Por qué la búsqueda secuencial revisa los elementos uno por uno?",
     hints: [
-      "Observa el plano del simulador antes de ejecutar.",
-      "Usa 'avanzar ⬆' y giros para llegar a la meta.",
-      "Evita dejar bloques sueltos."
+      "Al pasar por una casilla con valor, usa 'leer dato de casilla (lista)' para ver cuánto vale.",
+      "La casilla (3, 1) tiene valor 7; márcala con 'marcar elemento encontrado'.",
+      "Luego avanza hasta la meta en (5, 2)."
     ],
-    goalIcon: "🧊",
-    tools: ["robot_move", "robot_turn_left", "robot_turn_right", "robot_repeat"]
+    goalIcon: "🔎",
+    lab: {
+      mode: "linear_search",
+      targetCellKey: "3,1",
+      maxSteps: 14,
+      conditionText: "Leer y marcar la casilla clave (3,1) de valor 7 y llegar a la meta en máximo 14 pasos.",
+      start: { x: 1, y: 1, dir: 1 },
+      goal: { x: 5, y: 2 },
+      cellValues: { "2,1": 3, "3,1": 7, "4,2": 2 },
+      map: [
+        [1, 1, 1, 1, 1, 1, 1],
+        [1, 0, 2, 2, 1, 1, 1],
+        [1, 1, 1, 1, 2, 0, 1],
+        [1, 1, 1, 1, 1, 1, 1],
+        [1, 1, 1, 1, 1, 1, 1],
+        [1, 1, 1, 1, 1, 1, 1],
+        [1, 1, 1, 1, 1, 1, 1]
+      ],
+      tools: ["robot_move", "robot_turn_left", "robot_turn_right", "list_read_cell", "search_mark_found"],
+      messages: {
+        stepLimit: "Superaste los 14 pasos en tu búsqueda.",
+        goalNotReached: "No llegaste a la meta en (5, 2).",
+        missingCondition: "Debes leer la casilla de valor 7 en (3,1) y usar 'marcar elemento encontrado'."
+      }
+    }
   },
   {
     id: 24,
-    level: 3,
-    title: "Construcción mediante Instrucciones",
-    topic: "Automatizar la colocación y modificación de bloques",
-    theory: "Podemos construir automáticamente:\n• Colocar, retirar y reemplazar bloques.\n• Seleccionar materiales.\n• Secuencia de construcción y posición de las estructuras.",
-    dailyExample: "Un albañil que coloca ladrillos uno al lado del otro siguiendo un plano.",
-    questions: [
-      "¿Cómo podemos colocar un bloque mediante código?",
-      "¿Qué diferencia existe entre colocar y reemplazar?",
-      "¿Por qué es importante planificar una construcción?"
+    level: 8,
+    title: "Ordenamiento de información",
+    learningGoal: "Comprender el orden ascendente y descendente, comparar elementos, conocer el intercambio y el método burbuja (Bubble Sort) y detectar si hay orden.",
+    conceptDiscovery: "Ordenar a tus compañeros de menor a mayor estatura comparando de dos en dos y cambiando de lugar a quienes estén al revés es parecido a la burbuja.",
+    theory: "• Ordenar es organizar datos según un criterio, como ascendente (menor a mayor) o descendente (mayor a menor).\n• Ordenar facilita buscar información y comparar resultados.\n• En el ordenamiento por intercambio o método burbuja (Bubble Sort) se comparan pares vecinos y se intercambian si están desordenados.",
+    workedExample: {
+      problem: "Ordenar de menor a mayor el par [9, 4] con intercambio.",
+      steps: "1. Comparamos 9 y 4.\n2. Como 9 > 4, intercambiamos sus posiciones.\n3. La lista queda [4, 9], ya ordenada."
+    },
+    pseudocode: "INICIO\n  ASIGNAR a = 9, b = 4\n  SI a > b ENTONCES\n    INTERCAMBIAR a y b\n  FIN SI\n  ESCRIBIR a, b\nFIN",
+    deskCheck: [
+      { step: "Inicio", state: "a = 9, b = 4", output: "-" },
+      { step: "Intercambio", state: "a = 4, b = 9", output: "4, 9" }
     ],
-    exampleProblem: "Construir una pared utilizando instrucciones.",
-    exampleSteps: "1. Seleccionar el material.\n2. Identificar la posición inicial.\n3. Determinar el largo y la altura.\n4. Programar la colocación.\n5. Ejecutar el algoritmo.\n6. Comprobar la pared construida.",
-    exampleBlocks: ["Colocar bloque", "Establecer posición", "Agente colocar bloque", "Retirar bloque"],
-    challengeTitle: "Reto: Construye una pared automática",
-    objective: "Crear un programa que construya una pared mediante instrucciones.",
-    instructions: "1. Selecciona el material.\n2. Define la posición inicial.\n3. Determina el largo de la pared.\n4. Programa la colocación de los bloques.\n5. Ejecuta el algoritmo.\n6. Comprueba el resultado.",
-    extra: "Construir una pared que tenga dos niveles de altura y una abertura para una puerta.",
+    exampleBlocks: ["intercambiar valores (burbuja)", "avanzar ⬆", "girar izquierda ↺", "girar derecha ↻"],
+    challengeTitle: "Desafío 24: Intercambio de valores al avanzar a la meta",
+    objective: "Llegar a la meta en (5, 4) en máximo 12 pasos realizando al menos un 'intercambiar valores (burbuja)'.",
+    instructions: "1. Usa 'intercambiar valores (burbuja)' durante tu recorrido.\n2. Avanza desde (1, 2) hasta la meta en (5, 4).\n3. Mantente en 12 pasos o menos.\n4. Ejecuta y comprueba.",
+    extra: "¿Por qué el intercambio de dos elementos es la operación base del ordenamiento burbuja?",
     hints: [
-      "Planifica los pasos antes de arrastrar los bloques.",
-      "Usa 'repetir' para no escribir los mismos pasos varias veces.",
-      "Prueba tu código con el botón Ejecutar."
+      "Incluye el bloque 'intercambiar valores (burbuja)' en tu algoritmo.",
+      "La meta está en (5, 4); revisa los giros en el camino.",
+      "No superes los 12 pasos."
     ],
-    goalIcon: "🧱",
-    tools: ["robot_move", "robot_turn_left", "robot_turn_right", "robot_repeat"]
+    goalIcon: "🫧",
+    lab: {
+      mode: "bubble_swap",
+      maxSteps: 12,
+      conditionText: "Ejecutar 'intercambiar valores (burbuja)' y llegar a la meta en máximo 12 pasos.",
+      start: { x: 1, y: 2, dir: 1 },
+      goal: { x: 5, y: 4 },
+      cellValues: {},
+      map: [
+        [1, 1, 1, 1, 1, 1, 1],
+        [1, 1, 1, 1, 1, 1, 1],
+        [1, 0, 0, 0, 1, 1, 1],
+        [1, 1, 1, 0, 0, 1, 1],
+        [1, 1, 1, 1, 0, 0, 1],
+        [1, 1, 1, 1, 1, 1, 1],
+        [1, 1, 1, 1, 1, 1, 1]
+      ],
+      tools: ["robot_move", "robot_turn_left", "robot_turn_right", "sort_swap_step"],
+      messages: {
+        stepLimit: "Excediste los 12 pasos. Optimiza el recorrido.",
+        goalNotReached: "No llegaste a la meta en (5, 4).",
+        missingCondition: "Debes usar el bloque 'intercambiar valores (burbuja)' para completar este tema."
+      }
+    }
   },
+
+  // ================= NIVEL 9: DISEÑO, ANÁLISIS Y OPTIMIZACIÓN DE ALGORITMOS =================
   {
     id: 25,
-    level: 3,
-    title: "Repeticiones y Bucles Anidados",
-    topic: "Construir estructuras utilizando repeticiones",
-    theory: "Un bucle anidado es un bucle dentro de otro bucle:\n• El bucle externo controla las filas.\n• El bucle interno construye cada columna.\n• Permiten crear plataformas y patrones usando muy pocos bloques.",
-    dailyExample: "Llenar una caja de huevos recorriendo cada fila y cada espacio.",
-    questions: [
-      "¿Para qué sirve un bucle?",
-      "¿Qué es un bucle anidado?",
-      "¿Cómo podemos construir una estructura utilizando menos instrucciones?"
+    level: 9,
+    title: "Prueba de escritorio y seguimiento de algoritmos",
+    learningGoal: "Realizar pruebas de escritorio manuales, anotar el cambio de variables en cada paso, armar tablas de seguimiento y probar distintos datos.",
+    conceptDiscovery: "Hacer una prueba de escritorio es como simular una partida anotando en papel cada jugada y cada cambio de puntaje antes de jugarla en la consola.",
+    theory: "• Una prueba de escritorio consiste en ejecutar un algoritmo a mano, paso a paso, siguiendo sus reglas.\n• Permite registrar cómo cambian las variables y qué salidas se producen en cada momento.\n• Probar con diferentes valores de entrada ayuda a verificar si el algoritmo funciona en distintos escenarios.",
+    workedExample: {
+      problem: "Seguir un algoritmo que suma 3 a una variable x que empieza en 2.",
+      steps: "1. x inicia en 2.\n2. x = 2 + 3 -> x vale 5.\n3. Se muestra 5 como salida."
+    },
+    pseudocode: "INICIO\n  ASIGNAR x = 2\n  ASIGNAR x = x + 3\n  ESCRIBIR x\nFIN",
+    deskCheck: [
+      { step: "Asignar x = 2", state: "x = 2", output: "-" },
+      { step: "x = x + 3", state: "x = 5", output: "-" },
+      { step: "ESCRIBIR x", state: "x = 5", output: "5" }
     ],
-    exampleProblem: "Construir una plataforma cuadrada.",
-    exampleSteps: "1. Identificar el tamaño de la plataforma.\n2. Determinar cuántas filas necesita.\n3. Programar el recorrido de cada fila.\n4. Repetir el procedimiento.\n5. Ejecutar la construcción.\n6. Comprobar el resultado.",
-    exampleBlocks: ["Repetir", "Colocar bloque", "Avanzar", "Girar", "Bucles anidados"],
-    challengeTitle: "Reto: Construye una plataforma automática",
-    objective: "Crear una plataforma utilizando bucles.",
-    instructions: "1. Selecciona un material.\n2. Determina el tamaño de la plataforma.\n3. Identifica las instrucciones que se repiten.\n4. Utiliza un bucle para construir una fila.\n5. Utiliza otro bucle para repetir las filas.\n6. Ejecuta el programa y comprueba la estructura.",
-    extra: "Construir una plataforma rectangular con dimensiones diferentes de largo y ancho.",
+    exampleBlocks: ["anotar traza en prueba de escritorio", "avanzar ⬆", "girar izquierda ↺", "girar derecha ↻"],
+    challengeTitle: "Desafío 25: Seguimiento paso a paso con traza",
+    objective: "Llegar a la meta en (4, 1) en máximo 10 pasos registrando al menos una anotación de prueba de escritorio.",
+    instructions: "1. Haz el seguimiento de tu ruta paso a paso.\n2. Usa 'anotar traza en prueba de escritorio'.\n3. Llega a la meta en (4, 1) en 10 pasos o menos.\n4. Ejecuta y verifica.",
+    extra: "Anota en el indicador de posición las coordenadas que visitó el robot.",
     hints: [
-      "Encuentra el patrón que se repite en el camino.",
-      "Usa un bloque 'repetir' para reducir tu código.",
-      "Asegúrate de girar en la dirección correcta."
+      "Usa 'anotar traza en prueba de escritorio' y llega a (4, 1).",
+      "El robot empieza en (1, 4) mirando hacia arriba.",
+      "No superes los 10 pasos."
     ],
-    goalIcon: "🏗️",
-    tools: ["robot_move", "robot_turn_left", "robot_turn_right", "robot_repeat", "robot_if_else_path"]
+    goalIcon: "🧮",
+    lab: {
+      mode: "desk_trace",
+      maxSteps: 10,
+      conditionText: "Anotar traza de prueba de escritorio y llegar a la meta en máximo 10 pasos.",
+      start: { x: 1, y: 4, dir: 0 },
+      goal: { x: 4, y: 1 },
+      cellValues: {},
+      map: [
+        [1, 1, 1, 1, 1, 1, 1],
+        [1, 0, 0, 0, 0, 1, 1],
+        [1, 0, 1, 1, 1, 1, 1],
+        [1, 0, 1, 1, 1, 1, 1],
+        [1, 0, 1, 1, 1, 1, 1],
+        [1, 1, 1, 1, 1, 1, 1],
+        [1, 1, 1, 1, 1, 1, 1]
+      ],
+      tools: ["robot_move", "robot_turn_left", "robot_turn_right", "desk_trace_log"],
+      messages: {
+        stepLimit: "Superaste los 10 pasos en tu prueba de escritorio.",
+        goalNotReached: "No llegaste a la meta en (4, 1).",
+        missingCondition: "Usa 'anotar traza en prueba de escritorio' para registrar el seguimiento."
+      }
+    }
   },
   {
     id: 26,
-    level: 3,
-    title: "Condiciones y Detección de Bloques",
-    topic: "Tomar decisiones según las características del entorno",
-    theory: "El agente puede analizar su entorno:\n• Condiciones Si... entonces y Si... entonces... si no.\n• Detección de bloques e identificación de materiales.\n• Resolución de obstáculos según el resultado.",
-    dailyExample: "Una máquina recicladora que separa plástico y papel automáticamente.",
-    questions: [
-      "¿Qué es una condición?",
-      "¿Cómo podemos identificar un bloque?",
-      "¿Qué sucede cuando una condición no se cumple?"
+    level: 9,
+    title: "Detección y corrección de errores",
+    learningGoal: "Distinguir errores lógicos y de escritura, identificar casos normales y casos borde, detectar ciclos infinitos y corregir fallos.",
+    conceptDiscovery: "Si tu programa funciona bien en casos normales pero falla justo en el límite (como cuando el contador llega a 0), encontraste un caso borde.",
+    theory: "• Un error lógico ocurre cuando el programa corre sin fallar de sintaxis, pero el resultado es incorrecto por mal razonamiento.\n• Los casos normales son situaciones habituales; los casos borde son límites o situaciones especiales (como 0 elementos o una pared justo enfrente).\n• Detectar y corregir fallos (depurar) asegura que la solución sea confiable.",
+    workedExample: {
+      problem: "Detectar por qué un robot choca con un muro al avanzar 4 casillas si solo hay 2 libres.",
+      steps: "1. Caso borde: hay un muro en la tercera casilla.\n2. Avanzar 4 veces rompe la regla del camino.\n3. Corregimos a 2 avances y un giro."
+    },
+    pseudocode: "INICIO\n  REPETIR 2 VECES\n    AVANZAR\n  FIN REPETIR\n  GIRAR derecha\nFIN",
+    deskCheck: [
+      { step: "Error previo", state: "4 avances -> choca en 3", output: "Error WALL" },
+      { step: "Corrección", state: "2 avances + giro", output: "Sin choque" }
     ],
-    exampleProblem: "Un agente debe comprobar si encuentra un bloque determinado antes de realizar una acción.",
-    exampleSteps: "1. Identificar el bloque que debe detectar.\n2. Programar la condición.\n3. Comprobar si el bloque coincide.\n4. Si coincide, ejecutar una acción.\n5. Si no coincide, realizar otra acción.\n6. Ejecutar el programa.",
-    exampleBlocks: ["Si", "Comparación", "Detectar bloque", "Agente", "Colocar bloque"],
-    challengeTitle: "Reto: Identifica y reemplaza bloques",
-    objective: "Programar un agente que identifique un tipo de bloque y realice una acción cuando lo encuentre.",
-    instructions: "1. Selecciona el material que debe identificar.\n2. Configura la condición.\n3. Programa la detección.\n4. Establece la acción cuando se cumpla.\n5. Configura una acción alternativa.\n6. Ejecuta y comprueba.",
-    extra: "Crear un programa que diferencie dos tipos de materiales y realice una acción distinta para cada uno.",
+    exampleBlocks: ["repetir %1 veces", "si hay camino adelante / si no", "avanzar ⬆", "girar izquierda ↺", "girar derecha ↻"],
+    challengeTitle: "Desafío 26: Evita el caso borde del muro en la esquina",
+    objective: "Llegar a la meta en (5, 5) en máximo 12 pasos sin chocar en los giros del borde.",
+    instructions: "1. Cuidado con los giros cerca de los muros.\n2. Usa 'si hay camino adelante / si no' para proteger tus avances.\n3. Llega a (5, 5) en 12 pasos o menos.\n4. Ejecuta y comprueba.",
+    extra: "¿Cuál sería un caso borde en este pasillo?",
     hints: [
-      "Utiliza el bloque 'si hay camino adelante / si no'.",
-      "Envuelve tu condicional dentro de un bloque 'repetir'.",
-      "Revisa qué ocurre en cada rama del condicional."
+      "Usa 'si hay camino adelante / si no' para evitar chocar.",
+      "Revisa la ruta desde (1, 1) hasta (5, 5).",
+      "Mantente en 12 pasos o menos."
     ],
-    goalIcon: "🔍",
-    tools: ["robot_move", "robot_turn_left", "robot_turn_right", "robot_repeat", "robot_if_else_path"]
+    goalIcon: "🛠️",
+    lab: {
+      mode: "if_else",
+      maxSteps: 12,
+      conditionText: "Llegar a la meta en máximo 12 pasos usando 'si hay camino adelante / si no'.",
+      start: { x: 1, y: 1, dir: 1 },
+      goal: { x: 5, y: 5 },
+      cellValues: {},
+      map: [
+        [1, 1, 1, 1, 1, 1, 1],
+        [1, 0, 0, 1, 1, 1, 1],
+        [1, 1, 0, 0, 1, 1, 1],
+        [1, 1, 1, 0, 0, 1, 1],
+        [1, 1, 1, 1, 0, 0, 1],
+        [1, 1, 1, 1, 1, 0, 1],
+        [1, 1, 1, 1, 1, 1, 1]
+      ],
+      tools: ["robot_move", "robot_turn_left", "robot_turn_right", "robot_repeat", "robot_if_else_path"],
+      messages: {
+        stepLimit: "Excediste los 12 pasos. Depura la cantidad de movimientos.",
+        goalNotReached: "No llegaste a la meta en (5, 5).",
+        missingCondition: "Utiliza 'si hay camino adelante / si no' para depurar el avance."
+      }
+    }
   },
   {
     id: 27,
-    level: 3,
-    title: "Variables y Listas de Materiales",
-    topic: "Almacenar y organizar información",
-    theory: "Una variable guarda un solo dato; una lista almacena muchos datos ordenados en posiciones.\n• Agregar y consultar elementos.\n• Longitud de una lista.\n• Recorrido de listas.",
-    dailyExample: "Una lista de compras con todos los productos que necesitas.",
-    questions: [
-      "¿Qué es una variable?",
-      "¿Qué es una lista?",
-      "¿Para qué sirve guardar varios elementos en una misma lista?"
+    level: 9,
+    title: "Eficiencia y optimización de algoritmos",
+    learningGoal: "Diferenciar solución correcta y solución eficiente, comparar algoritmos, entender tiempo y memoria, e introducir Big O: O(1), O(n) y O(n²).",
+    conceptDiscovery: "Buscar un nombre en una hoja suelta toma un instante (O(1)); revisar una lista de n nombres uno por uno crece con n (O(n)); comparar todos contra todos crece mucho más rápido (O(n²)).",
+    theory: "• Un algoritmo correcto resuelve el problema; un algoritmo eficiente lo hace usando pocos pasos o poca memoria.\n• Al crecer el tamaño del problema (n), el número de operaciones puede crecer de distintas maneras.\n• Notación Big O (idea intuitiva): O(1) es tiempo constante, O(n) crece de forma lineal con n y O(n²) crece de forma cuadrática (por ejemplo, bucles anidados sobre n elementos).\n• Optimizar significa reducir trabajo innecesario manteniendo el resultado correcto.",
+    workedExample: {
+      problem: "Comparar avanzar 3 casillas con 3 bloques sueltos vs. usar 'repetir 3 veces'.",
+      steps: "1. Ambos llegan a la meta (ambos son correctos).\n2. Usar 'repetir' reduce instrucciones repetidas y hace el algoritmo más limpio y fácil de mantener."
+    },
+    pseudocode: "INICIO\n  REPETIR 3 VECES\n    AVANZAR\n  FIN REPETIR\nFIN",
+    deskCheck: [
+      { step: "O(1) - Constante", state: "Acceso directo a 1 dato", output: "1 paso" },
+      { step: "O(n) - Lineal", state: "Recorre n elementos", output: "Hasta n pasos" },
+      { step: "O(n²) - Cuadrático", state: "Pares de n elementos", output: "Hasta n*n pasos" }
     ],
-    exampleProblem: "Crear una lista de materiales necesarios para construir una casa (Madera, Piedra, Cristal, Ladrillos).",
-    exampleSteps: "1. Crear una lista.\n2. Agregar los materiales.\n3. Identificar sus posiciones.\n4. Consultar los elementos.\n5. Recorrer la lista.\n6. Mostrar los materiales.",
-    exampleBlocks: ["Crear lista", "Agregar elemento", "Obtener elemento", "Longitud de lista", "Recorrer lista"],
-    challengeTitle: "Reto: Mi inventario de materiales",
-    objective: "Crear una lista de materiales y mostrar sus elementos mediante programación.",
-    instructions: "1. Crea una lista llamada Materiales.\n2. Agrega cinco materiales.\n3. Programa un recorrido de la lista.\n4. Muestra los elementos.\n5. Ejecuta el programa.\n6. Comprueba que todos los materiales aparecen.",
-    extra: "Agregar dos nuevos materiales y mostrar cuántos elementos contiene la lista.",
+    exampleBlocks: ["repetir %1 veces", "avanzar ⬆", "girar izquierda ↺", "girar derecha ↻"],
+    challengeTitle: "Desafío 27: Ruta óptima en máximo 7 pasos",
+    objective: "Llegar a la meta en (5, 3) usando como máximo 7 pasos (eficiencia).",
+    instructions: "1. Busca el camino más corto desde (1, 3) hasta (5, 3).\n2. Usa 'repetir' para optimizar tu código.\n3. Completa en 7 pasos o menos.\n4. Ejecuta y verifica.",
+    extra: "Si el camino tiene 4 casillas, su recorrido lineal es O(n) en el número de casillas.",
     hints: [
-      "Usa bucles y condicionales para completar el recorrido.",
-      "Verifica que no queden bloques desconectados.",
-      "Pulsa Ejecutar para comprobar tu solución."
+      "El camino directo de (1, 3) a (5, 3) toma solo 4 avances.",
+      "Usa 'repetir 4 veces' con 'avanzar ⬆'.",
+      "No te desvíes para mantenerte en 7 pasos o menos."
     ],
-    goalIcon: "🎒",
-    tools: ["robot_move", "robot_turn_left", "robot_turn_right", "robot_repeat", "robot_if_else_path"]
+    goalIcon: "⚡",
+    lab: {
+      mode: "strict_steps",
+      maxSteps: 7,
+      conditionText: "Llegar a la meta en máximo 7 pasos (ruta eficiente).",
+      start: { x: 1, y: 3, dir: 1 },
+      goal: { x: 5, y: 3 },
+      cellValues: {},
+      map: [
+        [1, 1, 1, 1, 1, 1, 1],
+        [1, 0, 0, 0, 0, 0, 1],
+        [1, 0, 1, 1, 1, 0, 1],
+        [1, 0, 0, 0, 0, 0, 1],
+        [1, 1, 1, 1, 1, 1, 1],
+        [1, 1, 1, 1, 1, 1, 1],
+        [1, 1, 1, 1, 1, 1, 1]
+      ],
+      tools: ["robot_move", "robot_turn_left", "robot_turn_right", "robot_repeat"],
+      messages: {
+        stepLimit: "Usaste más de 7 pasos. ¡Optimiza tu ruta para ser más eficiente!",
+        goalNotReached: "No llegaste a la meta en (5, 3).",
+        missingCondition: "Completa la ruta dentro del límite eficiente de 7 pasos."
+      }
+    }
   },
+
+  // ================= NIVEL 10: PROYECTOS Y DESAFÍOS ALGORÍTMICOS =================
   {
     id: 28,
-    level: 3,
-    title: "Funciones y Bloques Personalizados",
-    topic: "Crear instrucciones reutilizables",
-    theory: "Una función es un bloque personalizado que agrupa varias instrucciones bajo un nombre.\n• Definir y ejecutar una función.\n• Reutilizar instrucciones.\n• División de un problema en tareas y mejor organización del código.",
-    dailyExample: "Un botón rápido en el microondas que realiza varios pasos con un solo toque.",
-    questions: [
-      "¿Qué es una función?",
-      "¿Por qué podemos reutilizar una función?",
-      "¿Qué ventajas tiene organizar un programa en diferentes funciones?"
+    level: 10,
+    title: "Diseño de algoritmos para problemas reales",
+    learningGoal: "Analizar problemas reales (gastos, puntajes, registros), definir entradas/procesos/salidas, elegir datos y estructuras, descomponer y escribir pseudocódigo.",
+    conceptDiscovery: "Para administrar los puntajes de un torneo escolar, primero defines qué datos guardas (nombre y puntos), cómo se suman y cómo se muestra la tabla final.",
+    theory: "• Resolver un problema real comienza por comprender bien qué se pide y qué datos existen.\n• Se divide en partes pequeñas, se eligen variables o listas adecuadas y se diseña el algoritmo en pseudocódigo.\n• Combinar operaciones, condiciones y ciclos permite modelar situaciones reales con claridad.",
+    workedExample: {
+      problem: "Calcular el gasto total de 3 compras registradas en una lista.",
+      steps: "1. Entrada: lista de gastos [12, 8, 10], total = 0.\n2. Proceso: sumar cada gasto a total.\n3. Salida: mostrar total = 30."
+    },
+    pseudocode: "INICIO\n  ASIGNAR gastos = [12, 8, 10]\n  ASIGNAR total = 0\n  PARA cada monto EN gastos HACER\n    ASIGNAR total = total + monto\n  FIN PARA\n  ESCRIBIR total\nFIN",
+    deskCheck: [
+      { step: "Monto 12", state: "total = 12", output: "-" },
+      { step: "Monto 8", state: "total = 20", output: "-" },
+      { step: "Monto 10", state: "total = 30", output: "30" }
     ],
-    exampleProblem: "Crear una función llamada ConstruirPared.",
-    exampleSteps: "1. Crear una función.\n2. Asignarle un nombre.\n3. Incorporar las instrucciones de construcción.\n4. Guardar la definición.\n5. Ejecutar la función.\n6. Utilizarla nuevamente.",
-    exampleBlocks: ["Crear función", "Llamar función", "Repetir", "Colocar bloque", "Movimiento del agente"],
-    challengeTitle: "Reto: Crea tu propia construcción automática",
-    objective: "Crear una función que construya una estructura y pueda reutilizarse.",
-    instructions: "1. Crea una función llamada ConstruirPared.\n2. Agrega las instrucciones de construcción.\n3. Ejecuta la función.\n4. Comprueba el resultado.\n5. Vuelve a llamar la función en otra posición.",
-    extra: "Crear una segunda función llamada ConstruirPiso y utilizar ambas funciones para construir una pequeña habitación.",
+    exampleBlocks: ["sumar %1 al valor", "leer dato de casilla (lista)", "avanzar ⬆", "girar izquierda ↺", "girar derecha ↻"],
+    challengeTitle: "Desafío 28: Suma de gastos/puntajes en la ruta",
+    objective: "Acumular un valor total >= 9 pasando por las casillas de datos y llegar a la meta en (5, 4) en máximo 14 pasos.",
+    instructions: "1. Recorre el mapa leyendo los datos o sumando valores hasta alcanzar al menos 9.\n2. Llega a la meta en (5, 4) en 14 pasos o menos.\n3. Ejecuta y comprueba.",
+    extra: "¿Cómo adaptarías esta misma lógica para sumar los puntos de un equipo?",
     hints: [
-      "Agrupa los movimientos repetitivos en un bucle 'repetir'.",
-      "Usa el camino más corto y limpio posible.",
-      "Revisa tu programa antes de ejecutar."
+      "Las casillas con '2' tienen valores (5 y 4) que puedes leer con 'leer dato de casilla (lista)' o sumar con 'sumar al valor'.",
+      "Asegúrate de que 'Valor / Dato' sea >= 9 al llegar a (5, 4).",
+      "No superes los 14 pasos."
     ],
-    goalIcon: "⚙️",
-    tools: ["robot_move", "robot_turn_left", "robot_turn_right", "robot_repeat", "robot_if_else_path"]
+    goalIcon: "🎯",
+    lab: {
+      mode: "variable_target",
+      targetValue: 9,
+      maxSteps: 14,
+      conditionText: "Llegar a la meta en máximo 14 pasos con Valor / Dato >= 9.",
+      start: { x: 1, y: 1, dir: 1 },
+      goal: { x: 5, y: 4 },
+      cellValues: { "2,1": 5, "4,2": 4 },
+      map: [
+        [1, 1, 1, 1, 1, 1, 1],
+        [1, 0, 2, 0, 1, 1, 1],
+        [1, 1, 1, 0, 2, 1, 1],
+        [1, 1, 1, 0, 0, 1, 1],
+        [1, 1, 1, 1, 0, 0, 1],
+        [1, 1, 1, 1, 1, 1, 1],
+        [1, 1, 1, 1, 1, 1, 1]
+      ],
+      tools: ["robot_move", "robot_turn_left", "robot_turn_right", "var_add_value", "list_read_cell"],
+      messages: {
+        stepLimit: "Excediste los 14 pasos permitidos.",
+        goalNotReached: "No llegaste a la meta en (5, 4).",
+        missingCondition: "Necesitas acumular un valor >= 9 antes de llegar a la meta."
+      }
+    }
   },
   {
     id: 29,
-    level: 3,
-    title: "Búsqueda, Optimización y Depuración",
-    topic: "Mejorar los algoritmos y encontrar información",
-    theory: "Optimizar un algoritmo significa reducir instrucciones repetidas para hacerlo más claro y eficiente.\n• Búsqueda de un elemento recorriendo listas y comparando.\n• Identificación de coincidencias.\n• Depuración y eficiencia.",
-    dailyExample: "Encontrar una palabra en un diccionario o tomar el camino más corto a casa.",
-    questions: [
-      "¿Qué significa buscar un elemento?",
-      "¿Cómo podemos encontrar un material dentro de una lista?",
-      "¿Qué significa optimizar un algoritmo?",
-      "¿Por qué debemos corregir errores?"
+    level: 10,
+    title: "Algoritmos de búsqueda y resolución de desafíos",
+    learningGoal: "Repasar búsqueda secuencial, introducir búsqueda binaria en listas ordenadas, comparar ambos enfoques y elegir el algoritmo adecuado.",
+    conceptDiscovery: "Buscar un número en una lista desordenada exige revisar uno por uno; si la lista está ordenada, mirar el medio y descartar la mitad reduce mucho los pasos.",
+    theory: "• La búsqueda secuencial funciona en cualquier lista, orden esté o no, revisando elemento por elemento.\n• La búsqueda binaria divide una lista ORDENADA por la mitad en cada paso, descartando la mitad donde no puede estar el valor.\n• Elegir el algoritmo correcto depende de si los datos están ordenados, su tamaño y el tipo de desafío.",
+    workedExample: {
+      problem: "Buscar el número 18 en la lista ordenada [4, 9, 18, 25, 31].",
+      steps: "1. Miramos el centro (18).\n2. Como 18 es igual al valor buscado, lo encontramos en el primer paso."
+    },
+    pseudocode: "INICIO\n  ASIGNAR ordenada = [4, 9, 18, 25, 31]\n  ASIGNAR buscado = 18\n  REVISAR centro\n  SI centro = buscado ENTONCES\n    ESCRIBIR 'Encontrado'\n  FIN SI\nFIN",
+    deskCheck: [
+      { step: "Paso 1", state: "centro = 18 == buscado", output: "Encontrado" }
     ],
-    exampleProblem: "Buscar un material específico dentro de una lista de elementos.",
-    exampleSteps: "1. Crear una lista de materiales.\n2. Indicar qué material se necesita encontrar.\n3. Recorrer los elementos.\n4. Comparar cada elemento con el buscado.\n5. Mostrar un mensaje cuando exista coincidencia.\n6. Informar cuando no se encuentre.",
-    exampleBlocks: ["Listas", "Recorrer lista", "Comparación", "Si", "Variable de búsqueda", "Mostrar mensaje"],
-    challengeTitle: "Reto: Encuentra el material",
-    objective: "Crear un algoritmo que busque un material dentro de una lista.",
-    instructions: "1. Crea una lista de materiales.\n2. Agrega varios elementos.\n3. Define el material que deseas encontrar.\n4. Recorre la lista y compara los elementos.\n5. Muestra si el material fue encontrado.\n6. Ejecuta y comprueba.",
-    extra: "Analizar un programa de construcción que contiene instrucciones repetidas y mejorarlo utilizando bucles y funciones.",
+    exampleBlocks: ["leer dato de casilla (lista)", "marcar elemento encontrado", "avanzar ⬆", "girar izquierda ↺", "girar derecha ↻"],
+    challengeTitle: "Desafío 29: Localiza el valor objetivo (12) en la ruta",
+    objective: "Encontrar la casilla de valor 12, marcarla y llegar a la meta en (5, 5) en máximo 14 pasos.",
+    instructions: "1. Avanza y revisa las casillas con datos.\n2. Al hallar la casilla de valor 12 en (3, 3), usa 'marcar elemento encontrado'.\n3. Llega a la meta en (5, 5) en 14 pasos o menos.\n4. Ejecuta y verifica.",
+    extra: "¿Por qué la búsqueda binaria requiere que los datos estén ordenados?",
     hints: [
-      "Usa el menor número posible de bloques.",
-      "Combina bucles con condicionales si es necesario.",
-      "Asegúrate de llegar a la meta sin chocar."
+      "Usa 'leer dato de casilla (lista)' en (3, 3) donde está el valor 12 y luego 'marcar elemento encontrado'.",
+      "Continúa hasta la meta en (5, 5).",
+      "Mantente en 14 pasos o menos."
     ],
-    goalIcon: "💡",
-    tools: ["robot_move", "robot_turn_left", "robot_turn_right", "robot_repeat", "robot_if_else_path"]
+    goalIcon: "🧭",
+    lab: {
+      mode: "linear_search",
+      targetCellKey: "3,3",
+      maxSteps: 14,
+      conditionText: "Leer y marcar la casilla objetivo (3,3) de valor 12 y llegar a la meta en máximo 14 pasos.",
+      start: { x: 1, y: 3, dir: 1 },
+      goal: { x: 5, y: 5 },
+      cellValues: { "2,3": 6, "3,3": 12, "4,5": 18 },
+      map: [
+        [1, 1, 1, 1, 1, 1, 1],
+        [1, 1, 1, 1, 1, 1, 1],
+        [1, 1, 1, 1, 1, 1, 1],
+        [1, 0, 2, 2, 0, 1, 1],
+        [1, 1, 1, 1, 0, 1, 1],
+        [1, 1, 1, 1, 2, 0, 1],
+        [1, 1, 1, 1, 1, 1, 1]
+      ],
+      tools: ["robot_move", "robot_turn_left", "robot_turn_right", "list_read_cell", "search_mark_found"],
+      messages: {
+        stepLimit: "Excediste los 14 pasos en este desafío de búsqueda.",
+        goalNotReached: "No llegaste a la meta en (5, 5).",
+        missingCondition: "Debes leer y marcar la casilla (3,3) de valor 12 antes de terminar."
+      }
+    }
   },
   {
     id: 30,
-    level: 3,
-    title: "Proyecto Final del Nivel 3",
-    topic: "Diseño de un proyecto de automatización",
-    theory: "La automatización permite que una computadora o un agente realice tareas complejas siguiendo un algoritmo completo:\n• Coordenadas y movimiento del agente.\n• Construcción automatizada.\n• Repeticiones, condiciones, variables, listas y funciones.\n• Pruebas y depuración.",
-    dailyExample: "Construir automáticamente una pequeña casa utilizando un agente programado.",
-    questions: [
-      "¿Qué es la automatización?",
-      "¿Cómo organizaste las tareas de tu proyecto?",
-      "¿Qué ventajas tuvo usar bucles y funciones?"
+    level: 10,
+    title: "Proyecto final: creación de un sistema algorítmico",
+    learningGoal: "Integrar análisis, datos/estructuras, decisiones, ciclos, pseudocódigo/diagramas, prueba de escritorio, depuración y eficiencia en un proyecto completo.",
+    conceptDiscovery: "Un sistema de registro de estudiantes reúne nombres, calificaciones, promedios, búsqueda y ordenamiento en un plan ordenado y probado.",
+    theory: "• Un proyecto algorítmico completo une todas las fases del pensamiento computacional.\n• Comienza definiendo datos y estructuras (como listas de estudiantes y notas), aplica cálculos, decisiones y ciclos, y se documenta con pseudocódigo y diagramas.\n• Termina comprobando con pruebas de escritorio, corrigiendo errores y analizando cómo mejorar su eficiencia.",
+    workedExample: {
+      problem: "Sistema de consulta de estudiantes: registrar nombres y notas, calcular promedio y mostrar aprobados.",
+      steps: "1. Guardar nombres y calificaciones en listas.\n2. Calcular el promedio de cada estudiante.\n3. Evaluar si promedio >= 11 para mostrar su estado."
+    },
+    pseudocode: "INICIO\n  ASIGNAR nombres = ['Ana', 'Luis']\n  ASIGNAR notas = [16, 10]\n  PARA i DESDE 1 HASTA 2 HACER\n    SI notas[i] >= 11 ENTONCES\n      ESCRIBIR nombres[i], 'Aprobado'\n    SINO\n      ESCRIBIR nombres[i], 'Refuerzo'\n    FIN SI\n  FIN PARA\nFIN",
+    deskCheck: [
+      { step: "i = 1 (Ana)", state: "nota = 16 >= 11", output: "Ana Aprobado" },
+      { step: "i = 2 (Luis)", state: "nota = 10 < 11", output: "Luis Refuerzo" }
     ],
-    exampleProblem: "Proyecto modelo: Constructor Automático.",
-    exampleSteps: "1. Activar el programa.\n2. Posicionar al agente.\n3. Seleccionar los materiales.\n4. Construir las paredes.\n5. Construir el piso.\n6. Construir el techo.\n7. Finalizar la construcción.",
-    exampleBlocks: ["Agente", "Coordenadas", "Funciones", "Repeticiones", "Condiciones", "Materiales"],
-    challengeTitle: "PROYECTO: CONSTRUCTOR AUTOMÁTICO",
-    objective: "Crear un programa que permita construir una estructura en Minecraft utilizando programación por bloques.",
-    instructions: "1. Crear un evento para iniciar el proyecto.\n2. Programar el movimiento del agente.\n3. Utilizar coordenadas para ubicar la construcción.\n4. Seleccionar los materiales.\n5. Construir una estructura mediante instrucciones.\n6. Utilizar al menos un bucle y una función.\n7. Incorporar una condición.\n8. Ejecutar, comprobar y corregir errores.",
-    extra: "Crear una construcción con piso, cuatro paredes, puerta, ventanas, techo y diferentes materiales.",
+    exampleBlocks: ["repetir %1 veces", "si hay camino adelante / si no", "leer dato de casilla (lista)", "ESCRIBIR valor (salida)", "avanzar ⬆", "girar izquierda ↺", "girar derecha ↻"],
+    challengeTitle: "PROYECTO FINAL: META DE GRADUACIÓN",
+    objective: "Completar el reto final en máximo 16 pasos: leer al menos 1 dato de lista, emitir salida y llegar a la meta en (5, 5).",
+    instructions: "1. Recorre el tablero desde (1, 1) hasta la meta en (5, 5).\n2. Usa 'leer dato de casilla (lista)' en alguna casilla de datos y 'ESCRIBIR valor (salida)' al finalizar.\n3. Completa en 16 pasos o menos.\n4. ¡Llega a la meta de graduación!",
+    extra: "Reflexiona sobre cómo usarías algoritmos, variables, condiciones, ciclos y análisis de eficiencia en futuros proyectos.",
     hints: [
-      "¡Última sesión del curso! Aplica todo lo aprendido en los 3 niveles.",
-      "Usa bucles y condicionales en una sola torre conectada.",
-      "Al llegar a la corona habrás completado las 30 sesiones."
+      "Pasa por una casilla de datos (como (2, 1) o (4, 3)) y usa 'leer dato de casilla (lista)'.",
+      "Usa 'ESCRIBIR valor (salida)' y llega a (5, 5) en 16 pasos o menos.",
+      "¡Último reto del curso!"
     ],
     goalIcon: "👑",
-    tools: ["robot_move", "robot_turn_left", "robot_turn_right", "robot_repeat", "robot_if_else_path"]
+    lab: {
+      mode: "capstone_project",
+      maxSteps: 16,
+      conditionText: "Leer dato de lista, emitir salida y llegar a la meta en máximo 16 pasos.",
+      start: { x: 1, y: 1, dir: 1 },
+      goal: { x: 5, y: 5 },
+      cellValues: { "2,1": 15, "4,3": 18 },
+      map: [
+        [1, 1, 1, 1, 1, 1, 1],
+        [1, 0, 2, 0, 1, 1, 1],
+        [1, 1, 1, 0, 1, 1, 1],
+        [1, 1, 1, 0, 2, 1, 1],
+        [1, 1, 1, 1, 0, 0, 1],
+        [1, 1, 1, 1, 1, 0, 1],
+        [1, 1, 1, 1, 1, 1, 1]
+      ],
+      tools: ["robot_move", "robot_turn_left", "robot_turn_right", "robot_repeat", "robot_if_else_path", "list_read_cell", "pseudo_write"],
+      messages: {
+        stepLimit: "Excediste los 16 pasos del proyecto final. Optimiza tu algoritmo.",
+        goalNotReached: "Aún no llegas a la meta en (5, 5).",
+        missingCondition: "Para completar el proyecto final debes leer un dato de lista, usar ESCRIBIR salida y llegar a la meta."
+      }
+    }
   }
 ];
